@@ -12,7 +12,13 @@ const components: Components = {
   ul: ({ node: _node, ...p }) => <ul className="list-disc pl-6 my-4 space-y-1.5 text-white/75" {...p} />,
   ol: ({ node: _node, ...p }) => <ol className="list-decimal pl-6 my-4 space-y-1.5 text-white/75" {...p} />,
   a: ({ node: _node, ...p }) => <a className="text-[#3da3bc] underline underline-offset-2 hover:text-white" target="_blank" rel="noopener noreferrer" {...p} />,
-  blockquote: ({ node: _node, ...p }) => <blockquote className="border-l-2 border-[#ffbd59]/50 pl-4 my-4 text-white/60 italic" {...p} />,
+  // Tips, warnings and recaps: a tinted callout whose first line is its bold title.
+  blockquote: ({ node: _node, ...p }) => (
+    <blockquote
+      className="my-5 rounded-xl border border-[#ffbd59]/20 border-l-4 border-l-[#ffbd59]/70 bg-[#ffbd59]/[0.06] px-5 py-1 [&_p]:my-3 [&_strong:first-child]:text-white"
+      {...p}
+    />
+  ),
   pre: ({ node: _node, ...p }) => <pre className="bg-black/40 border border-white/10 rounded-xl p-4 my-4 overflow-x-auto text-sm text-white/85 [&_code]:bg-transparent [&_code]:p-0" {...p} />,
   code: ({ node: _node, ...p }) => <code className="bg-white/10 rounded px-1.5 py-0.5 text-[0.9em] text-[#ffbd59]/90" {...p} />,
   table: ({ node: _node, ...p }) => <div className="overflow-x-auto my-4"><table className="w-full text-sm text-white/75 border-collapse" {...p} /></div>,

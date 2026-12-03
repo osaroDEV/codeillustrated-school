@@ -10,6 +10,7 @@ const { state, upsert, del, signedFileUrl } = vi.hoisted(() => ({
     user: { id: "u1", email_confirmed_at: "2026-01-01" } as object | null,
     found: null as unknown,
     block: null as null | { lesson_id: string; file_path: string | null },
+    blockCount: 1,
   },
   upsert: vi.fn(async () => ({ error: null })),
   del: vi.fn(),
@@ -21,7 +22,14 @@ vi.mock("@/lib/supabase", () => ({
     from: () => ({
       upsert,
       delete: () => ({ eq: () => ({ eq: del }) }),
-      select: () => ({ eq: () => ({ eq: () => ({ maybeSingle: async () => ({ data: state.block }) }) }) }),
+      select: () => {
+        const query = {
+          eq: () => query,
+          maybeSingle: async () => ({ data: state.block }),
+          then: (resolve: (v: { count: number }) => void) => resolve({ count: state.blockCount }),
+        };
+        return query;
+      },
     }),
   }),
 }));
@@ -36,16 +44,17 @@ vi.mock("@/lib/lessons", () => ({ loadLesson: async () => state.found, signedFil
 const LESSON = "11111111-1111-4111-8111-111111111111";
 const ctx = { params: Promise.resolve({ id: LESSON }) };
 const req = new NextRequest(`https://x.test/api/lessons/${LESSON}/progress`, { method: "POST" });
-const found = (access: string) => ({
+const found = (access: string, seat: { selfPaced?: boolean; material?: string } = {}) => ({
   lesson: { id: LESSON },
   courseId: "c1",
-  seat: { access, source: "manual", cohortId: null },
+  seat: { access, source: "manual", cohortId: null, selfPaced: false, material: access === "none" || access === "lapsed" ? "none" : "full", ...seat },
 });
 
 beforeEach(() => {
   state.user = { id: "u1", email_confirmed_at: "2026-01-01" };
   state.found = found("enrolled");
   state.block = { lesson_id: LESSON, file_path: "lessons/abc-notes.pdf" };
+  state.blockCount = 1;
   upsert.mockClear();
   del.mockReset().mockResolvedValue({ error: null });
   signedFileUrl.mockClear();
@@ -79,6 +88,19 @@ describe("lesson progress", () => {
     expect((await POST(req, ctx)).status).toBe(404);
   });
 
+  it("won't let a self-paced learner finish a lesson that's coming soon", async () => {
+    state.found = found("enrolled", { selfPaced: true });
+    state.blockCount = 0;
+    expect((await POST(req, ctx)).status).toBe(409);
+    expect(upsert).not.toHaveBeenCalled();
+  });
+
+  it("lets a group-class learner finish a lesson with no material", async () => {
+    state.found = found("enrolled", { material: "teaser" });
+    state.blockCount = 0;
+    expect((await POST(req, ctx)).status).toBe(200);
+  });
+
   it("can be undone", async () => {
     expect((await DELETE(req, ctx)).status).toBe(200);
     expect(del).toHaveBeenCalledWith("lesson_id", LESSON);
@@ -102,6 +124,12 @@ describe("lesson files", () => {
 
   it.each(["none", "lapsed"])("refuses %s without creating a link", async (access) => {
     state.found = found(access);
+    expect((await getFile(req, ctx)).status).toBe(403);
+    expect(signedFileUrl).not.toHaveBeenCalled();
+  });
+
+  it("refuses a group-class learner, who only sees the teaser", async () => {
+    state.found = found("enrolled", { material: "teaser" });
     expect((await getFile(req, ctx)).status).toBe(403);
     expect(signedFileUrl).not.toHaveBeenCalled();
   });

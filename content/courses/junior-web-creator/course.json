@@ -1,0 +1,41 @@
+{
+  "modules": [
+    {
+      "title": "HTML: Code Your World",
+      "lessons": [
+        "01-welcome-to-the-web.md",
+        "02-your-first-web-page.md",
+        "03-headings-and-paragraphs.md",
+        "04-text-formatting.md",
+        "05-lists.md",
+        "06-links.md",
+        "07-images.md",
+        "08-tables.md",
+        "09-forms-part-1.md",
+        "10-forms-part-2.md",
+        "11-div-span-and-semantics.md",
+        "12-audio-video-and-embeds.md",
+        "13-attributes-and-accessibility.md",
+        "14-mini-project-plan.md",
+        "15-mini-project-build.md",
+        "16-publishing-and-next-steps.md"
+      ]
+    },
+    {
+      "title": "Creative Styling (CSS)",
+      "lessons": [
+        { "title": "Colors and Layouts with CSS" },
+        { "title": "Working with Images" },
+        { "title": "Responsive Design Basics" }
+      ]
+    },
+    {
+      "title": "Interaction (JavaScript)",
+      "lessons": [
+        { "title": "Intro to JavaScript" },
+        { "title": "Button clicks and Alerts" },
+        { "title": "Small Games" }
+      ]
+    }
+  ]
+}

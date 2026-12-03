@@ -10,6 +10,7 @@ const { state, insert, upsert, update, removeCourseFile } = vi.hoisted(() => ({
   state: {
     user: { id: "u1" } as object | null,
     access: "enrolled",
+    material: "full",
     found: true,
     block: null as unknown,
     existing: null as unknown,
@@ -43,7 +44,7 @@ vi.mock("@/lib/supabase-server", () => ({
   requireStaffApi: async () => ({ user: { id: "staff" }, role: "instructor" }),
 }));
 vi.mock("@/lib/lessons", () => ({
-  loadLesson: async () => (state.found ? { lesson: {}, courseId: "c", seat: { access: state.access } } : null),
+  loadLesson: async () => (state.found ? { lesson: {}, courseId: "c", seat: { access: state.access, material: state.material } } : null),
   removeCourseFile,
 }));
 vi.mock("@/lib/notifications", () => ({ enqueueGradeEmail: vi.fn() }));
@@ -61,6 +62,7 @@ const quiz = [
 beforeEach(() => {
   state.user = { id: "u1" };
   state.access = "enrolled";
+  state.material = "full";
   state.found = true;
   state.existing = null;
   state.staffSubmission = { id: "s1" };
@@ -96,6 +98,12 @@ describe("taking a quiz", () => {
 
   it.each(["none", "lapsed", "preview", "staff"])("refuses %s", async (access) => {
     state.access = access;
+    expect((await takeQuiz(req({ answers: [1, 0] }), ctx)).status).toBe(403);
+    expect(insert).not.toHaveBeenCalled();
+  });
+
+  it("refuses a group-class learner, who only sees the teaser", async () => {
+    state.material = "teaser";
     expect((await takeQuiz(req({ answers: [1, 0] }), ctx)).status).toBe(403);
     expect(insert).not.toHaveBeenCalled();
   });
@@ -145,6 +153,12 @@ describe("handing in an assignment", () => {
   it.each(["none", "lapsed", "preview"])("refuses %s", async (access) => {
     state.access = access;
     expect((await handIn(req({ body: "x", file_path: null }), ctx)).status).toBe(403);
+  });
+
+  it("refuses a group-class learner, who only sees the teaser", async () => {
+    state.material = "teaser";
+    expect((await handIn(req({ body: "x", file_path: null }), ctx)).status).toBe(403);
+    expect(upsert).not.toHaveBeenCalled();
   });
 });
 

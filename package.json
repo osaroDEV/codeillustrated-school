@@ -12,7 +12,8 @@
     "db:start": "supabase start",
     "db:stop": "supabase stop",
     "db:reset": "supabase db reset",
-    "db:push": "supabase db push --linked"
+    "db:push": "supabase db push --linked",
+    "lessons:import": "tsx scripts/import-lessons.ts"
   },
   "dependencies": {
     "@hookform/resolvers": "^3.9.0",
@@ -95,6 +96,7 @@
     "baseline-browser-mapping": "^2.9.9",
     "jsdom": "^25.0.1",
     "supabase": "^2.122.0",
+    "tsx": "4.19.2",
     "vitest": "^4.1.11"
   }
 }

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowRight, CheckCircle2, Circle, Download, ExternalLink, Lock, PlayCircle, Video } from "lucide-react";
+import { ArrowLeft, ArrowRight, CheckCircle2, Circle, Download, ExternalLink, Lock, MessageCircle, PlayCircle, Video } from "lucide-react";
 import { createAdminClient } from "@/lib/supabase";
 import { requireUser } from "@/lib/supabase-server";
 import { canTrackProgress, canViewLesson, storedFileName, videoEmbedUrl } from "@/lib/lesson-access";
@@ -10,10 +10,13 @@ import { joinState } from "@/lib/schedule";
 import { LocalTime } from "@/components/local-time";
 import { CompleteButton } from "@/components/lessons/complete-button";
 import { LessonMarkdown } from "@/components/lessons/lesson-markdown";
+import { LessonTag } from "@/components/lessons/lesson-tag";
 import { QuizBlock } from "@/components/lessons/quiz-block";
 import { AssignmentBlock } from "@/components/lessons/assignment-block";
 import { publicQuiz } from "@/lib/assessments";
 import { getBlockStates, type BlockState } from "@/lib/assessments-server";
+import { WHATSAPP_URL } from "@/components/marketing/ui";
+import { whatsAppLink } from "@/lib/course-finder";
 
 export const metadata: Metadata = { title: "Lesson | Code Illustrated Dashboard" };
 export const dynamic = "force-dynamic";
@@ -59,7 +62,7 @@ export default async function LessonPage({ params }: Params) {
     );
   }
 
-  const [outlines, blocks, classes] = await Promise.all([
+  const [outlines, allBlocks, classes] = await Promise.all([
     getCourseOutlines(admin, user.id, [courseId]),
     getLessonBlocks(admin, lesson.id),
     seat.access !== "enrolled"
@@ -68,6 +71,11 @@ export default async function LessonPage({ params }: Params) {
         ? getLessonRecordings(admin, lesson.id)
         : getLessonClasses(admin, lesson.id, seat.cohortId),
   ]);
+  // Group-class learners get the opening text block as a teaser. The rest of the
+  // material is the self-paced course, and is never sent to their browser.
+  const teaser = seat.material === "teaser";
+  const blocks = teaser ? allBlocks.slice(0, allBlocks[0]?.kind === "text" ? 1 : 0) : allBlocks;
+  const locked = teaser ? allBlocks.slice(blocks.length) : [];
   const states = await getBlockStates(admin, user.id, blocks.filter((b) => b.kind === "quiz" || b.kind === "assignment").map((b) => b.id));
   const modules = outlines.get(courseId) ?? [];
   const flat = modules.flatMap((m) => m.lessons);
@@ -78,7 +86,9 @@ export default async function LessonPage({ params }: Params) {
   const nextHref = next ? lessonHref(courseId, next.id) : null;
   const done = index >= 0 && flat[index].done;
 
-  const empty = blocks.length === 0 && lesson.type !== "live";
+  const empty = allBlocks.length === 0 && lesson.type !== "live";
+  const comingSoon = allBlocks.length === 0 && seat.selfPaced;
+  const showClasses = lesson.type === "live" && !(seat.selfPaced && classes.length === 0);
 
   return (
     <div className="p-6 lg:p-8 max-w-6xl mx-auto">
@@ -98,15 +108,22 @@ export default async function LessonPage({ params }: Params) {
           )}
 
           <div className="mt-6 space-y-6">
-            {lesson.type === "live" && <LiveClasses classes={classes} enrolled={seat.access === "enrolled"} selfPaced={seat.selfPaced} />}
+            {showClasses && <LiveClasses classes={classes} enrolled={seat.access === "enrolled"} selfPaced={seat.selfPaced} />}
             {blocks.map((block) => (
               <Block key={block.id} block={block} lessonTitle={lesson.title} interactive={canTrackProgress(seat.access)} state={states.get(block.id)} />
             ))}
-            {empty && <p className="text-white/40 text-sm">The material for this lesson hasn&apos;t been added yet.</p>}
+            {locked.length > 0 && <LockedMaterial blocks={locked} courseTitle={courseTitle} lessonTitle={lesson.title} />}
+            {comingSoon ? (
+              <p className="p-4 rounded-xl bg-white/[0.04] border border-white/[0.08] text-sm text-white/60">
+                <span className="font-semibold text-white">Coming soon.</span> We&apos;re writing this lesson now. It will appear here as soon as it&apos;s ready.
+              </p>
+            ) : (
+              empty && <p className="text-white/40 text-sm">The material for this lesson hasn&apos;t been added yet.</p>
+            )}
           </div>
 
           <div className="mt-8 pt-6 border-t border-white/[0.08] flex items-center justify-between gap-4 flex-wrap">
-            {canTrackProgress(seat.access) ? <CompleteButton lessonId={lesson.id} done={done} nextHref={nextHref} /> : <span />}
+            {canTrackProgress(seat.access) && !comingSoon ? <CompleteButton lessonId={lesson.id} done={done} nextHref={nextHref} /> : <span />}
             <div className="flex items-center gap-4 text-sm">
               {prev && (
                 <Link href={lessonHref(courseId, prev.id)} className="inline-flex items-center gap-1 text-white/50 hover:text-white">
@@ -122,7 +139,14 @@ export default async function LessonPage({ params }: Params) {
           </div>
         </div>
 
-        <CourseOutline courseId={courseId} modules={modules} currentId={lesson.id} previewOnly={seat.access === "preview"} />
+        <CourseOutline
+          courseId={courseId}
+          modules={modules}
+          currentId={lesson.id}
+          previewOnly={seat.access === "preview"}
+          teaser={teaser}
+          selfPaced={seat.selfPaced}
+        />
       </div>
     </div>
   );
@@ -200,6 +224,40 @@ function Block({
   );
 }
 
+/** What a group-class learner is missing, and how to ask for it. */
+function LockedMaterial({ blocks, courseTitle, lessonTitle }: { blocks: LessonBlock[]; courseTitle: string; lessonTitle: string }) {
+  const count = (kind: LessonBlock["kind"]) => blocks.filter((b) => b.kind === kind).length;
+  const sections = count("text") + count("file") + count("video");
+  const quizzes = count("quiz");
+  const projects = count("assignment");
+  const parts = [
+    sections > 0 && `${sections} more ${sections === 1 ? "section" : "sections"} of notes`,
+    quizzes > 0 && (quizzes === 1 ? "a quiz" : `${quizzes} quizzes`),
+    projects > 0 && (projects === 1 ? "a project" : `${projects} projects`),
+  ].filter(Boolean);
+  const message = `Hi! I'm in the ${courseTitle} group class. I'd like the self-paced notes, starting with "${lessonTitle}".`;
+  return (
+    <div className="p-5 rounded-2xl bg-white/[0.04] border border-white/[0.08]">
+      <div className="flex items-start gap-3">
+        <Lock className="w-5 h-5 text-[#ffbd59] shrink-0 mt-0.5" />
+        <div>
+          <p className="text-white font-semibold">The rest of this lesson is in the self-paced course</p>
+          {parts.length > 0 && <p className="text-white/60 text-sm mt-1">Inside: {parts.join(" · ")}.</p>}
+          <p className="text-white/60 text-sm mt-1">You learn this lesson in your live classes. Want the full notes too? Message us.</p>
+          <a
+            href={whatsAppLink(WHATSAPP_URL, message)}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 mt-4 px-5 py-2.5 rounded-xl text-sm font-semibold text-white bg-gradient-to-r from-[#c31d24] to-[#f5a623]"
+          >
+            <MessageCircle className="w-4 h-4" /> Ask about self-paced notes
+          </a>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 function LiveClasses({ classes, enrolled, selfPaced }: { classes: LessonClass[]; enrolled: boolean; selfPaced: boolean }) {
   if (classes.length === 0 && selfPaced) {
     return (
@@ -254,11 +312,16 @@ function CourseOutline({
   modules,
   currentId,
   previewOnly,
+  teaser,
+  selfPaced,
 }: {
   courseId: string;
   modules: OutlineModule[];
   currentId: string;
   previewOnly: boolean;
+  /** A group-class learner: lessons with material are only a teaser for them. */
+  teaser: boolean;
+  selfPaced: boolean;
 }) {
   return (
     <aside className="bg-white/[0.04] border border-white/[0.08] rounded-2xl p-4 lg:sticky lg:top-6 lg:max-h-[calc(100vh-3rem)] lg:overflow-y-auto">
@@ -285,6 +348,7 @@ function CourseOutline({
                   ) : (
                     <Link href={lessonHref(courseId, l.id)} aria-current={l.id === currentId ? "page" : undefined} className={className}>
                       {icon}<span className="truncate">{l.title}</span>
+                      <LessonTag lesson={l} teaser={teaser} selfPaced={selfPaced} />
                     </Link>
                   )}
                 </li>
