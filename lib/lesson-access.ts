@@ -32,6 +32,20 @@ export function canViewLesson(access: LessonAccess): boolean {
   return access === "staff" || access === "enrolled" || access === "preview";
 }
 
+/**
+ * How much of a lesson's material (its blocks) this viewer gets. The material
+ * is the self-paced course: group-class learners see a teaser (the first text
+ * block) and learn the rest in class. A free-preview lesson is open in full to
+ * everyone who can open it.
+ */
+export type MaterialAccess = "full" | "teaser" | "none";
+
+export function materialAccess(access: LessonAccess, selfPaced: boolean, isPreview: boolean): MaterialAccess {
+  if (access === "staff" || access === "preview") return "full";
+  if (access !== "enrolled") return "none";
+  return selfPaced || isPreview ? "full" : "teaser";
+}
+
 /** Only learners with a seat build up progress; previews and staff don't. */
 export function canTrackProgress(access: LessonAccess): boolean {
   return access === "enrolled";

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { canTrackProgress, canViewLesson, lessonAccess, storagePath, storedFileName, videoEmbedUrl } from "./lesson-access";
+import { canTrackProgress, canViewLesson, lessonAccess, materialAccess, storagePath, storedFileName, videoEmbedUrl } from "./lesson-access";
 
 const now = new Date("2026-11-10T12:00:00Z");
 const base = { isStaff: false, enrollment: null, subscription: null, isPreview: false, now };
@@ -51,6 +51,27 @@ describe("lessonAccess", () => {
   it("only tracks learners with a seat", () => {
     expect(canTrackProgress("enrolled")).toBe(true);
     expect(canTrackProgress("staff")).toBe(false);
+  });
+});
+
+describe("materialAccess", () => {
+  it("opens the full material to staff and free-preview visitors", () => {
+    expect(materialAccess("staff", false, false)).toBe("full");
+    expect(materialAccess("preview", false, true)).toBe("full");
+  });
+
+  it("opens the full material to self-paced subscribers", () => {
+    expect(materialAccess("enrolled", true, false)).toBe("full");
+  });
+
+  it("gives group-class learners a teaser, except on a free-preview lesson", () => {
+    expect(materialAccess("enrolled", false, false)).toBe("teaser");
+    expect(materialAccess("enrolled", false, true)).toBe("full");
+  });
+
+  it("gives nothing without a current seat", () => {
+    expect(materialAccess("lapsed", true, false)).toBe("none");
+    expect(materialAccess("none", false, false)).toBe("none");
   });
 });
 

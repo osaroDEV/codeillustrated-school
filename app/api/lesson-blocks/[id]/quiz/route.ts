@@ -34,6 +34,9 @@ export async function POST(req: NextRequest, { params }: Params) {
   if (!canTrackProgress(found.seat.access)) {
     return NextResponse.json({ error: "You need a current place on this course." }, { status: 403 });
   }
+  if (found.seat.material !== "full") {
+    return NextResponse.json({ error: "This is part of the self-paced course." }, { status: 403 });
+  }
 
   const questions = block.quiz as QuizQuestion[];
   if (body.data.answers.length !== questions.length) {

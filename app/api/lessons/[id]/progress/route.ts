@@ -18,13 +18,18 @@ async function gate(id: string) {
   if (!canTrackProgress(found.seat.access)) {
     return { response: NextResponse.json({ error: "You need a current place on this course." }, { status: 403 }) };
   }
-  return { admin, userId: auth.user.id, lessonId: found.lesson.id };
+  return { admin, userId: auth.user.id, lessonId: found.lesson.id, selfPaced: found.seat.selfPaced };
 }
 
 // POST — mark the lesson complete. Marking it twice changes nothing.
+// A self-paced learner can't finish a lesson whose material isn't written yet.
 export async function POST(_req: NextRequest, { params }: Params) {
   const g = await gate((await params).id);
   if (g.response) return g.response;
+  if (g.selfPaced) {
+    const { count } = await g.admin.from("lesson_blocks").select("id", { count: "exact", head: true }).eq("lesson_id", g.lessonId);
+    if (!count) return NextResponse.json({ error: "This lesson is coming soon." }, { status: 409 });
+  }
   const { error } = await g.admin
     .from("lesson_progress")
     .upsert({ user_id: g.userId, lesson_id: g.lessonId }, { onConflict: "user_id,lesson_id", ignoreDuplicates: true });

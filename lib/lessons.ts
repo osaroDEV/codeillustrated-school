@@ -3,7 +3,7 @@ import type { createAdminClient } from "./supabase";
 import type { SubscriptionState } from "./billing";
 import type { QuizQuestion } from "./assessments";
 import { getRole } from "./supabase-server";
-import { COURSE_FILES_BUCKET, lessonAccess, storedFileName, type LessonAccess } from "./lesson-access";
+import { COURSE_FILES_BUCKET, lessonAccess, materialAccess, storedFileName, type LessonAccess, type MaterialAccess } from "./lesson-access";
 
 // Server-side data for the lesson player. Lesson content, video links and file
 // paths are read here with the service role, and only returned after the
@@ -21,6 +21,8 @@ export interface OutlineLesson {
   title: string;
   type: LessonType;
   is_preview: boolean;
+  /** Whether the lesson has any material (blocks) yet. */
+  hasMaterial: boolean;
   done: boolean;
 }
 
@@ -36,6 +38,8 @@ export interface CourseSeat {
   cohortId: string | null;
   /** Subscribed to lessons and recordings only, with no live classes. */
   selfPaced: boolean;
+  /** How much of the lesson material this seat opens: see materialAccess. */
+  material: MaterialAccess;
 }
 
 /** The user's standing in a course, for a lesson that is or isn't a preview. */
@@ -62,11 +66,13 @@ export async function courseSeat(
     isPreview,
   });
   const subscription = enrollment?.subscriptions as unknown as { offerings: { kind: string } | null } | null;
+  const selfPaced = enrollment?.source === "subscription" && subscription?.offerings?.kind === "self_paced";
   return {
     access,
     source: enrollment?.source ?? null,
     cohortId: enrollment?.cohort_id ?? null,
-    selfPaced: enrollment?.source === "subscription" && subscription?.offerings?.kind === "self_paced",
+    selfPaced,
+    material: materialAccess(access, selfPaced, isPreview),
   };
 }
 
@@ -137,7 +143,7 @@ export async function getCourseOutlines(
   const [{ data: modules }, { data: completed }, { data: attended }] = await Promise.all([
     admin
       .from("course_modules")
-      .select("id, course_id, title, position, lessons(id, title, type, position, is_preview, is_published)")
+      .select("id, course_id, title, position, lessons(id, title, type, position, is_preview, is_published, lesson_blocks(count))")
       .in("course_id", courseIds)
       .order("position"),
     admin.from("lesson_progress").select("lesson_id").eq("user_id", userId),
@@ -158,13 +164,26 @@ export async function getCourseOutlines(
     id: string;
     course_id: string;
     title: string;
-    lessons: (Omit<OutlineLesson, "done"> & { position: number; is_published: boolean })[] | null;
+    lessons:
+      | (Omit<OutlineLesson, "done" | "hasMaterial"> & {
+          position: number;
+          is_published: boolean;
+          lesson_blocks: { count: number }[] | null;
+        })[]
+      | null;
   };
   for (const m of (modules ?? []) as unknown as Row[]) {
     const lessons = (m.lessons ?? [])
       .filter((l) => l.is_published)
       .sort((a, b) => a.position - b.position)
-      .map(({ id, title, type, is_preview }) => ({ id, title, type, is_preview, done: done.has(id) }));
+      .map(({ id, title, type, is_preview, lesson_blocks }) => ({
+        id,
+        title,
+        type,
+        is_preview,
+        hasMaterial: (lesson_blocks?.[0]?.count ?? 0) > 0,
+        done: done.has(id),
+      }));
     if (lessons.length === 0) continue;
     outlines.set(m.course_id, [...(outlines.get(m.course_id) ?? []), { id: m.id, title: m.title, lessons }]);
   }

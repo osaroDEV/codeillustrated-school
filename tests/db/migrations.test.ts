@@ -804,8 +804,11 @@ describe("lesson blocks", () => {
     const migration = readFileSync(join(MIGRATIONS, FILE), "utf8");
     await db.exec(migration);
     await db.exec(migration);
-    // Re-running restored this migration's version of replace_lesson_blocks.
-    await db.exec(readFileSync(join(MIGRATIONS, "20261113000000_assessments_and_certificates.sql"), "utf8"));
+    // Re-running restored this migration's version of replace_lesson_blocks,
+    // so apply the later ones that redefine functions again too.
+    for (const later of ["20261113000000_assessments_and_certificates.sql", "20261203000000_self_paced_material.sql"]) {
+      await db.exec(readFileSync(join(MIGRATIONS, later), "utf8"));
+    }
     const rows = await blocks(OLD);
     expect(rows.map((b) => [b.position, b.kind])).toEqual([[1, "video"], [2, "file"], [3, "text"]]);
     expect(rows[1].file_path).toBe("lessons/old.pdf");
@@ -979,8 +982,12 @@ describe("assessments and completion", () => {
   const SESS2 = "83000000-0000-4000-8000-000000000002";
   const QUIZ = "84000000-0000-4000-8000-000000000001";
   const TASK = "84000000-0000-4000-8000-000000000002";
-  const A = "00000000-0000-4000-8000-0000000000f1";
-  const B = "00000000-0000-4000-8000-0000000000f2";
+  const A = "00000000-0000-4000-8000-0000000000f1"; // self-paced subscriber
+  const B = "00000000-0000-4000-8000-0000000000f2"; // group-class learner
+  const G = "00000000-0000-4000-8000-0000000000f3"; // group-class learner
+  const SP_OFFER = "85000000-0000-4000-8000-000000000001";
+  const SP_PLAN = "85000000-0000-4000-8000-000000000002";
+  const SP_SUB = "85000000-0000-4000-8000-000000000003";
 
   const replace = (lesson: string, blocks: unknown[]) =>
     sql<{ r: string[] }>(`select public.replace_lesson_blocks('${lesson}', '${JSON.stringify(blocks).replace(/'/g, "''")}'::jsonb) as r`);
@@ -996,15 +1003,19 @@ describe("assessments and completion", () => {
 
   beforeAll(async () => {
     await sql(`
-      insert into auth.users (id, email, raw_user_meta_data) values ('${A}', 'a@x.test', '{"full_name":"Ada Obi"}'), ('${B}', 'b@x.test', '{}');
+      insert into auth.users (id, email, raw_user_meta_data) values ('${A}', 'a@x.test', '{"full_name":"Ada Obi"}'), ('${B}', 'b@x.test', '{}'), ('${G}', 'g@x.test', '{}');
       insert into public.courses (id, slug, title, is_published) values ('${C}', '${C}', 'Phase Six', true);
       insert into public.course_modules (id, course_id, title, position) values ('${M}', '${C}', 'M', 1);
       insert into public.lessons (id, module_id, title, position, type) values ('${L1}', '${M}', 'One', 1, 'text'), ('${L2}', '${M}', 'Two', 2, 'text');
       insert into public.lesson_blocks (id, lesson_id, position, kind, quiz) values ('${QUIZ}', '${L1}', 1, 'quiz', '[{"question":"Q","options":["a","b"],"correct":1}]');
       insert into public.lesson_blocks (id, lesson_id, position, kind, content) values ('${TASK}', '${L1}', 2, 'assignment', 'Do it');
       insert into public.cohorts (id, course_id, name) values ('${KID}', '${C}', 'K');
-      insert into public.enrollments (user_id, course_id) values ('${A}', '${C}');
-      insert into public.enrollments (user_id, course_id, cohort_id) values ('${B}', '${C}', '${KID}');
+      insert into public.offerings (id, course_id, kind, price_usd, price_ngn) values ('${SP_OFFER}', '${C}', 'self_paced', 10, 15000);
+      insert into public.payment_plans (id, offering_id, currency, amount, "interval", flw_plan_id) values ('${SP_PLAN}', '${SP_OFFER}', 'USD', 10, 'monthly', 91);
+      insert into public.subscriptions (id, user_id, course_id, offering_id, plan_id, currency, amount, customer_email, first_tx_ref, current_period_end)
+        values ('${SP_SUB}', '${A}', '${C}', '${SP_OFFER}', '${SP_PLAN}', 'USD', 10, 'a@x.test', 'sp_phase6', now() + interval '1 month');
+      insert into public.enrollments (user_id, course_id, source, subscription_id) values ('${A}', '${C}', 'subscription', '${SP_SUB}');
+      insert into public.enrollments (user_id, course_id, cohort_id) values ('${B}', '${C}', '${KID}'), ('${G}', '${C}', '${KID}');
       update public.profiles set full_name = 'Ada Obi' where id = '${A}';
     `);
   });
@@ -1049,6 +1060,24 @@ describe("assessments and completion", () => {
     const e = await enrolment(A);
     expect(e.status).toBe("completed");
     expect(e.completed_at).not.toBeNull();
+  });
+
+  it("doesn't hold a group-class learner back on quizzes they only see a teaser of", async () => {
+    const [{ r }] = await sql<{ r: { items_total: number } }>(`select public.course_requirements('${G}', '${C}', '${KID}') as r`);
+    expect(r).toMatchObject({ items_total: 0 });
+    await finishLessons(G);
+    expect((await enrolment(G)).status).toBe("completed");
+  });
+
+  it("counts the quizzes and projects for a self-paced subscriber", async () => {
+    const [{ r }] = await sql<{ r: { items_total: number; items_passed: number } }>(
+      `select public.course_requirements('${A}', '${C}', null) as r`
+    );
+    expect(r).toMatchObject({ items_total: 2, items_passed: 2 });
+  });
+
+  it("keeps the self-paced check away from API clients", async () => {
+    await expect(sql(`select public.is_self_paced('${A}', '${C}')`, as("authenticated", A))).rejects.toThrow(/permission denied/);
   });
 
   it("doesn't take a completion back when the course changes", async () => {

@@ -32,6 +32,9 @@ export async function POST(req: NextRequest, { params }: Params) {
   if (!canTrackProgress(found.seat.access)) {
     return NextResponse.json({ error: "You need a current place on this course." }, { status: 403 });
   }
+  if (found.seat.material !== "full") {
+    return NextResponse.json({ error: "This is part of the self-paced course." }, { status: 403 });
+  }
 
   // A learner can only attach what they uploaded to their own folder.
   const { file_path } = body.data;

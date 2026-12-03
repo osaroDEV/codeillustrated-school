@@ -8,6 +8,7 @@ import { ClaimCertificateButton } from "@/components/certificates/claim-button";
 import { getLearnerSessions, type LearnerSession } from "@/lib/cohorts";
 import { nextSessionAt } from "@/lib/schedule";
 import { hasSeatAccess, type SubscriptionState } from "@/lib/billing";
+import { LessonTag } from "@/components/lessons/lesson-tag";
 import { getCourseOutlines, getCourseRecordings, getCourseResources, type CourseRecording, type CourseResource, type OutlineModule } from "@/lib/lessons";
 import Link from "next/link";
 import { COURSE_FINDER_PATH } from "@/lib/routes";
@@ -274,6 +275,7 @@ export default async function CoursesPage() {
                                   >
                                     {l.done ? <CheckCircle2 className="w-4 h-4 text-green-400 shrink-0" /> : <Circle className="w-4 h-4 text-white/25 shrink-0" />}
                                     <span className="truncate">{l.title}</span>
+                                    <LessonTag lesson={l} teaser={!selfPaced} selfPaced={selfPaced} />
                                   </Link>
                                 </li>
                               ))}

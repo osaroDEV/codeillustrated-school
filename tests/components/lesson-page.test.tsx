@@ -5,7 +5,7 @@ import LessonPage from "@/app/dashboard/courses/[courseId]/lessons/[lessonId]/pa
 import type { LessonBlock } from "@/lib/lessons";
 
 const { state, getLessonBlocks, getLessonClasses, getLessonRecordings, getBlockStates } = vi.hoisted(() => ({
-  state: { access: "enrolled", type: "text", selfPaced: false, blocks: [] as unknown[] },
+  state: { access: "enrolled", type: "text", selfPaced: false, material: "full", blocks: [] as unknown[] },
   getLessonBlocks: vi.fn(),
   getLessonClasses: vi.fn(),
   getLessonRecordings: vi.fn(),
@@ -29,7 +29,7 @@ vi.mock("@/lib/lessons", () => ({
   loadLesson: async () => ({
     lesson: { id: "l1", title: "Lesson one", type: state.type, is_preview: false, is_published: true, duration_min: null },
     courseId: "c1",
-    seat: { access: state.access, source: "manual", cohortId: null, selfPaced: state.selfPaced },
+    seat: { access: state.access, source: "manual", cohortId: null, selfPaced: state.selfPaced, material: state.material },
   }),
   getCourseOutlines: async () => new Map(),
   getLessonClasses,
@@ -57,6 +57,7 @@ beforeEach(() => {
   state.access = "enrolled";
   state.type = "text";
   state.selfPaced = false;
+  state.material = "full";
   getLessonClasses.mockReset().mockResolvedValue([]);
   getLessonRecordings.mockReset().mockResolvedValue([]);
   getBlockStates.mockReset().mockResolvedValue(new Map());
@@ -136,10 +137,54 @@ describe("lesson page", () => {
     expect(html).not.toContain("/api/sessions/");
   });
 
-  it("doesn't promise self-paced subscribers a recording", async () => {
+  it("gives self-paced subscribers the notes without a live-class notice", async () => {
     state.type = "live";
     state.selfPaced = true;
-    expect(await render()).toContain("If a recording is shared");
+    const html = await render();
+    expect(html).toContain("Closing words");
+    expect(html).not.toContain("taught in our live classes");
+  });
+
+  it("tells self-paced subscribers an unwritten lesson is coming soon, with nothing to tick", async () => {
+    state.type = "live";
+    state.selfPaced = true;
+    state.blocks = [];
+    const html = await render();
+    expect(html).toContain("Coming soon.");
+    expect(html).not.toContain("Mark complete");
+  });
+
+  describe("for a group-class learner", () => {
+    beforeEach(() => {
+      state.type = "live";
+      state.material = "teaser";
+      state.blocks = [
+        block({ id: "t1", content: "Intro words" }),
+        block({ id: "t2", content: "Secret notes" }),
+        block({ id: "t3", content: "More notes" }),
+        block({ id: "q1", kind: "quiz", title: "Check", quiz: [{ question: "Hidden question", options: ["a", "b"], correct: 0 }] }),
+        block({ id: "a1", kind: "assignment", title: "Project", content: "Hidden brief" }),
+      ];
+    });
+
+    it("shows only the opening block, then what the self-paced notes hold", async () => {
+      const html = await render();
+      expect(html).toContain("Intro words");
+      for (const hidden of ["Secret notes", "More notes", "Hidden question", "Hidden brief"]) expect(html).not.toContain(hidden);
+      expect(html).toContain("2 more sections of notes · a quiz · a project");
+      expect(html).toContain("wa.me");
+    });
+
+    it("keeps their live classes", async () => {
+      expect(await render()).toContain("taught live");
+    });
+
+    it("shows no teaser when the lesson doesn't open with text", async () => {
+      state.blocks = [block({ id: "q1", kind: "quiz", title: "Check", quiz: [{ question: "Hidden question", options: ["a", "b"], correct: 0 }] })];
+      const html = await render();
+      expect(html).not.toContain("Hidden question");
+      expect(html).toContain("a quiz");
+    });
   });
 
   it("keeps the live class notice alongside blocks", async () => {

@@ -32,7 +32,7 @@ export async function GET(_req: NextRequest, { params }: Params) {
 
   const found = await loadLesson(admin, user, block.lesson_id);
   if (!found) return NextResponse.json({ error: "File not found" }, { status: 404 });
-  if (!canViewLesson(found.seat.access)) {
+  if (!canViewLesson(found.seat.access) || found.seat.material !== "full") {
     return NextResponse.json({ error: "You don't have access to this file." }, { status: 403 });
   }
 

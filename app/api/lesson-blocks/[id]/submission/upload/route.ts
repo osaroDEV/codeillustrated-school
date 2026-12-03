@@ -28,6 +28,9 @@ export async function POST(req: NextRequest, { params }: Params) {
   if (!canTrackProgress(found.seat.access)) {
     return NextResponse.json({ error: "You need a current place on this course." }, { status: 403 });
   }
+  if (found.seat.material !== "full") {
+    return NextResponse.json({ error: "This is part of the self-paced course." }, { status: 403 });
+  }
 
   const path = storagePath(`submissions/${block.id}/${auth.user.id}`, body.data.file_name, randomBytes(6).toString("hex"));
   const { data, error } = await admin.storage.from(COURSE_FILES_BUCKET).createSignedUploadUrl(path);
