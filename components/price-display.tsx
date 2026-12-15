@@ -9,6 +9,11 @@ interface PriceDisplayProps {
   className?: string;
   showPeriod?: boolean;
   period?: "mo" | "yr";
+  /**
+   * Plain text after the amount, such as "/month". Kept in here so it never
+   * shows on its own while the currency is still loading.
+   */
+  suffix?: string;
 }
 
 export function PriceDisplay({
@@ -16,6 +21,7 @@ export function PriceDisplay({
   className,
   showPeriod = true,
   period = "mo",
+  suffix,
 }: PriceDisplayProps) {
   const { currency, symbol, isLoading } = useCurrency();
 
@@ -23,15 +29,25 @@ export function PriceDisplay({
 
   if (isLoading) {
     return (
-      <span className={cn("animate-pulse bg-slate-200 rounded h-8 w-24 inline-block", className)} />
+      <span className={cn("animate-pulse bg-slate-200 rounded h-8 w-24 inline-block", className)}>
+        <span className="sr-only">Loading price</span>
+      </span>
     );
   }
 
-  return (
+  const figure = (
     <span className={cn("font-black", className)}>
       {symbol}
       {amount.toLocaleString()}
       {showPeriod && <span className="text-sm font-medium text-slate-500 ml-1">/{period}</span>}
     </span>
+  );
+  return suffix ? (
+    <>
+      {figure}
+      {suffix}
+    </>
+  ) : (
+    figure
   );
 }

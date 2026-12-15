@@ -54,7 +54,7 @@
 
 ### Required Variables
 ✅ No environment variables required for currency feature
-✅ Uses free ipapi.co service (no API key needed)
+✅ Uses the country Vercel adds to each request (`/api/geo`, no API key needed)
 
 ### Optional Variables
 ```env
@@ -146,7 +146,6 @@ If issues arise:
 ### After Deployment, Monitor:
 
 1. **API Usage**
-   - Check ipapi.co usage (should be < 1,000/day)
    - Monitor for rate limit errors
 
 2. **User Experience**

@@ -7,9 +7,9 @@ This feature automatically detects the user's geographical location and displays
 ## How It Works
 
 ### 1. Location Detection
-The system uses the **ipapi.co** free API to detect the user's country based on their IP address.
-- **No API key required**
-- **Free tier**: 1,000 requests per day
+The browser asks our own `/api/geo`, which returns the country Vercel adds to every request (`x-vercel-ip-country`).
+- **No API key or outside service**, and no request limit
+- **Local development** has no such header, so prices show in USD
 - **Fallback**: Defaults to USD if detection fails
 
 ### 2. Automatic Currency Selection
@@ -224,7 +224,7 @@ interface PriceValue {
 
 ## Environment Variables
 
-No environment variables are required for the basic implementation. The feature works out of the box using the free ipapi.co service.
+No environment variables are required for the basic implementation. The feature uses the country header Vercel adds.
 
 Optional (for custom geolocation services):
 ```env
@@ -258,7 +258,7 @@ useCurrencyStore.getState().setCurrency('USD'); // Switch to Dollars
 
 ### Location Detection Fails
 - Check network connection
-- Verify ipapi.co is accessible
+- Open `/api/geo` and check it returns a country
 - System automatically falls back to USD
 
 ### Currency Not Persisting
@@ -268,9 +268,6 @@ useCurrencyStore.getState().setCurrency('USD'); // Switch to Dollars
 
 ## API Rate Limits
 
-**ipapi.co Free Tier**:
-- 1,000 requests per day
-- No API key required
-- Automatic IP-based detection
+None: the country comes from Vercel (`/api/geo`).
 
 Since currency preference is cached, each user triggers only ONE API call, making this solution scalable for most applications.

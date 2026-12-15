@@ -41,7 +41,7 @@ describe("setCurrency", () => {
 
 describe("detectAndSetCurrency", () => {
   it("sets NGN when geolocation resolves to Nigeria", async () => {
-    detectUserLocation.mockResolvedValue({ country_code: "NG", country_name: "Nigeria" });
+    detectUserLocation.mockResolvedValue({ country_code: "NG" });
     await useCurrency.getState().detectAndSetCurrency();
     const state = useCurrency.getState();
     expect(state.currency).toBe("NGN");
@@ -52,7 +52,6 @@ describe("detectAndSetCurrency", () => {
   it("sets USD when geolocation resolves to a non-Nigeria country", async () => {
     detectUserLocation.mockResolvedValue({
       country_code: "US",
-      country_name: "United States",
     });
     await useCurrency.getState().detectAndSetCurrency();
     const state = useCurrency.getState();
@@ -72,7 +71,7 @@ describe("detectAndSetCurrency", () => {
 
   it("leaves isLoading true only until detection resolves", async () => {
     expect(useCurrency.getState().isLoading).toBe(true);
-    detectUserLocation.mockResolvedValue({ country_code: "US", country_name: "United States" });
+    detectUserLocation.mockResolvedValue({ country_code: "US" });
     await useCurrency.getState().detectAndSetCurrency();
     expect(useCurrency.getState().isLoading).toBe(false);
   });

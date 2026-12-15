@@ -8,7 +8,7 @@ import type { Course, OfferingKind, PriceTier } from "@/lib/course-types";
 import { useCurrency } from "@/hooks/use-currency";
 import { PriceDisplay } from "./price-display";
 import { buttonClass, WHATSAPP_URL } from "@/components/marketing/ui";
-import { COURSE_FINDER_PATH, signupPath } from "@/lib/routes";
+import { freeClassPath, signupPath } from "@/lib/routes";
 import { cn } from "@/lib/utils";
 
 /**
@@ -190,8 +190,8 @@ export function EnrollOptions({
           <Check className="h-5 w-5 text-accent-500" aria-hidden="true" />
           <span>
             Free first class, no card needed:{" "}
-            <Link href={COURSE_FINDER_PATH} className="font-semibold text-accent-500 underline-offset-4 hover:underline">
-              try it
+            <Link href={freeClassPath(course.slug)} className="font-semibold text-accent-500 underline-offset-4 hover:underline">
+              book it
             </Link>
           </span>
         </li>

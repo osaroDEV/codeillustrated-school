@@ -4,6 +4,7 @@ import { ageGroup, displayAge, lowestMonthlyPrice } from "@/lib/course-groups";
 import { GROUP_STYLES } from "@/components/course-card-styles";
 import { SectionHeading } from "@/components/marketing/ui";
 import { PriceDisplay } from "./price-display";
+import { PriceKind } from "./price-kind";
 import { cn } from "@/lib/utils";
 
 /** Home page course cards. The whole card links to the course. */
@@ -41,8 +42,8 @@ export default function Courses({ courses }: { courses: Course[] }) {
                   <p className="flex-grow text-base leading-relaxed text-ink-muted">{course.description}</p>
                   <span className={cn("flex items-center justify-between gap-3 border-t pt-3.5", style.line)}>
                     <span className="text-[15px] text-ink-muted">
-                      from <PriceDisplay price={lowestMonthlyPrice(course)} showPeriod={false} className="text-lg font-bold text-ink" />
-                      /month
+                      <PriceDisplay price={lowestMonthlyPrice(course)} showPeriod={false} suffix="/month" className="text-lg font-bold text-ink" />
+                      <PriceKind course={course} />
                     </span>
                     <span className="font-semibold text-accent-500">View course →</span>
                   </span>

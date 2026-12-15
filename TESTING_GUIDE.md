@@ -303,7 +303,7 @@ testCurrency();
 1. Check VPN connection
 2. Clear localStorage and refresh
 3. Check network tab for API call
-4. Verify ipapi.co is accessible
+4. Open `/api/geo` and check it returns a country (locally it's always empty, so USD)
 
 ### Issue: Prices not updating after currency change
 **Solution:**
@@ -317,13 +317,6 @@ testCurrency();
 2. Disable incognito/private mode
 3. Check for extensions blocking localStorage
 4. Verify localStorage quota not exceeded
-
-### Issue: API rate limit reached
-**Solution:**
-1. ipapi.co free tier: 1,000 requests/day
-2. Clear localStorage to reduce repeated calls
-3. Consider upgrading ipapi.co plan
-4. Check for infinite loops in detection code
 
 ---
 

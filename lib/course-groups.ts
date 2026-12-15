@@ -63,3 +63,14 @@ export function lowestMonthlyPrice(course: Pick<Course, "offerings" | "price">):
     ngn: Math.min(...prices.map((p) => p.ngn)),
   };
 }
+
+/**
+ * Which way of taking the course lowestMonthlyPrice() is for, so a card can
+ * say so. Null when there's only one way to buy it, or no single cheapest.
+ */
+export function lowestPriceKind(course: Pick<Course, "offerings">): OfferingKind | null {
+  const priced = (course.offerings ?? []).filter((o) => isPriced(o.price));
+  if (priced.length < 2) return null;
+  const [first, second] = [...priced].sort((a, b) => a.price.ngn - b.price.ngn);
+  return first.price.ngn < second.price.ngn && priced.every((o) => first.price.usd <= o.price.usd) ? first.kind : null;
+}

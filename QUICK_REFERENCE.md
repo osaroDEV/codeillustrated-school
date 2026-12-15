@@ -115,7 +115,7 @@ const { currency } = useCurrency();
 ## 📍 How It Works
 
 1. **First Visit:**
-   - Detects country via IP (ipapi.co)
+   - Detects country via IP (`/api/geo`, from Vercel's country header)
    - Sets currency: NG → NGN, Others → USD
    - Saves to localStorage
 

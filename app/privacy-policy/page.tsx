@@ -33,7 +33,7 @@ export default function PrivacyPolicy() {
           Privacy Policy
         </h1>
         <div className="prose prose-blue max-w-none text-muted-foreground">
-          <p className="mb-4">Last updated: February 21, 2026</p>
+          <p className="mb-4">Last updated: December 15, 2026</p>
           <p className="mb-6">
             At Code Illustrated Online School, accessible from
             codeillustrated.com, one of our main priorities is the privacy of
@@ -57,6 +57,13 @@ export default function PrivacyPolicy() {
               Payment information (processed securely by our payment providers)
             </li>
           </ul>
+          <p className="mb-6">
+            If you choose to sign in with Google, Google shares your name, email
+            address and profile picture with us, and we use them only to create
+            and run your account. If you book a free class online, you book it
+            through Google Calendar, and the details you enter there are shared
+            with us so we can run the class.
+          </p>
 
           <h2 className="text-2xl font-bold text-foreground mt-8 mb-4">
             How We Use Your Information

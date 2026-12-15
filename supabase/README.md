@@ -46,6 +46,18 @@ Every account must click an emailed link before it can sign in:
 - **Account pages** live at `/login`, `/signup`, `/forgot-password`, `/reset-password` and `/verify-email`. The old `/auth/<page>` addresses redirect there permanently. `/auth/confirm` stays where it is, because the email templates and the redirect URLs below point at it.
 - **Returning to a course:** a visitor who signs up from a course page has that page saved as `next_path` in their account metadata, and `/auth/confirm` sends them back to it after verification.
 
+### Google sign-in
+
+"Continue with Google" on `/login` and `/signup` returns through `/auth/callback`, so it needs no verification email. For each hosted project:
+
+1. In Google Cloud, create an OAuth client (Web application). Its authorised redirect URI is `https://<project ref>.supabase.co/auth/v1/callback`.
+2. In Supabase → Authentication → Sign In / Providers → Google, turn it on and paste the client ID and secret. In URL Configuration, add `<site>/auth/callback` to the redirect URLs.
+3. Set `NEXT_PUBLIC_GOOGLE_SIGN_IN=on` (Vercel, or `.env.local`) and redeploy. The button stays hidden without it.
+
+## Free class booking
+
+`/free-class` embeds a Google Calendar appointment schedule. Set `NEXT_PUBLIC_FREE_CLASS_BOOKING_URL` to its full booking page address, `https://calendar.google.com/calendar/…/appointments/…` (the short `calendar.app.google` link can't be embedded), and redeploy. Without it, the site offers WhatsApp instead.
+
 ## Rolling out to the hosted project
 
 1. **Configure auth on the hosted project** in Dashboard → Authentication. Don't use `supabase config push`: it would copy the local `localhost` site URL from `config.toml` onto the hosted project.

@@ -5,7 +5,7 @@ import { ageGroup, displayAge, moduleName } from "@/lib/course-groups";
 import { reviewForCourse } from "@/lib/reviews";
 import { CourseIcon } from "@/components/course-icon";
 import { buttonClass, CheckItem, Eyebrow, Faq, SectionHeading, WHATSAPP_URL } from "@/components/marketing/ui";
-import { COURSE_FINDER_PATH } from "@/lib/routes";
+import { freeClassPath } from "@/lib/routes";
 import { cn } from "@/lib/utils";
 import { EnrollOptions } from "./enroll-options";
 
@@ -117,14 +117,14 @@ function Breadcrumb({ title, className }: { title: string; className: string }) 
   );
 }
 
-function HeroActions({ light }: { light: boolean }) {
+function HeroActions({ light, slug }: { light: boolean; slug: string }) {
   return (
     <div className="flex flex-wrap items-center gap-x-7 gap-y-4 pt-1.5">
       <a href="#enroll" className={buttonClass("primary", true, "px-10")}>
         Enrol
       </a>
       <Link
-        href={COURSE_FINDER_PATH}
+        href={freeClassPath(slug)}
         className={cn(
           "inline-flex min-h-[44px] items-center text-base font-bold underline-offset-4 hover:underline",
           light ? "text-ink" : "text-white"
@@ -161,7 +161,7 @@ function PlayfulHero({ course, age }: { course: Course; age: string }) {
               {course.title}
             </h1>
             <p className="max-w-[560px] text-lg leading-normal text-[#3a2a00] sm:text-[21px]">{course.fullDescription}</p>
-            <HeroActions light />
+            <HeroActions light slug={course.slug} />
           </div>
 
           <div aria-hidden="true" className="flex min-w-0 flex-[1_1_400px] justify-center">
@@ -220,7 +220,7 @@ function CalmHero({ course, age }: { course: Course; age: string }) {
             </ul>
             <h1 className="font-heading text-[44px] font-extrabold leading-[1.02] tracking-tight sm:text-[64px]">{course.title}</h1>
             <p className="max-w-[580px] text-lg leading-normal text-[#cfe1e6] sm:text-[21px]">{course.fullDescription}</p>
-            <HeroActions light={false} />
+            <HeroActions light={false} slug={course.slug} />
           </div>
 
           <div aria-hidden="true" className="min-w-0 flex-[1_1_420px]">
