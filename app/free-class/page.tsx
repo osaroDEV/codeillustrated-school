@@ -92,7 +92,7 @@ export default async function FreeClassPage({
               <iframe
                 src={freeClassEmbedUrl(bookingUrl)}
                 title="Choose a time for your free first class"
-                className="block h-[760px] w-full border-0"
+                className="block h-[1200px] w-full border-0 md:h-[760px]"
               />
               <p className="border-t border-surface-line px-6 py-4 text-center text-[15px] text-ink-muted">
                 Calendar not showing?{" "}
