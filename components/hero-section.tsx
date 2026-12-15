@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { buttonClass } from "@/components/marketing/ui";
-import { COURSE_FINDER_PATH } from "@/lib/routes";
+import { COURSE_FINDER_PATH, FREE_CLASS_PATH } from "@/lib/routes";
 
 // Figures used across the site (the About page has the same ones).
 const PROOF = [
@@ -31,7 +31,12 @@ export function HeroSection() {
               Find your course
               <ArrowRight className="h-5 w-5" aria-hidden="true" />
             </Link>
-            <p className="text-[15px] text-ink-muted">3 quick questions · then a free first class</p>
+            <p className="text-[15px] text-ink-muted">
+              3 quick questions · or{" "}
+              <Link href={FREE_CLASS_PATH} className="font-semibold text-accent-500 underline-offset-4 hover:underline">
+                book a free first class
+              </Link>
+            </p>
           </div>
           <p className="text-[15px] text-ink-muted">
             or{" "}

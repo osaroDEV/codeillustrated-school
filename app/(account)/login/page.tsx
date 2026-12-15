@@ -4,9 +4,11 @@ import { useState, Suspense } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { BrandLogo } from "@/components/brand-logo";
-import { FORGOT_PASSWORD_PATH, signupPath } from "@/lib/routes";
+import { FORGOT_PASSWORD_PATH } from "@/lib/routes";
 import { signIn } from "@/lib/auth";
 import { ResendVerification } from "@/components/auth/resend-verification";
+import { AccountTabs } from "@/components/auth/account-tabs";
+import { GoogleButton } from "@/components/auth/google-button";
 import { useCaptcha } from "@/components/auth/captcha";
 import { Eye, EyeOff, Loader2 } from "lucide-react";
 import { safeRedirectPath } from "@/lib/utils";
@@ -16,7 +18,7 @@ function LoginForm() {
   const searchParams = useSearchParams();
   const redirectTo = safeRedirectPath(searchParams.get("redirectTo"), "/dashboard");
   // Keep the visitor's place when they move between login and signup.
-  const signupHref = signupPath(redirectTo === "/dashboard" ? null : redirectTo);
+  const returnTo = redirectTo === "/dashboard" ? null : redirectTo;
 
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -25,7 +27,9 @@ function LoginForm() {
   const [error, setError] = useState(
     searchParams.get("error") === "link_invalid"
       ? "That verification link is invalid or has expired. Sign in to request a new one."
-      : ""
+      : searchParams.get("error") === "google"
+        ? "Google sign-in didn't finish. Please try again, or use your email and password."
+        : ""
   );
   const [unverified, setUnverified] = useState(false);
   const captcha = useCaptcha();
@@ -84,6 +88,7 @@ function LoginForm() {
 
         {/* Card */}
         <div className="bg-white/[0.04] border border-white/10 rounded-2xl p-8 backdrop-blur-sm shadow-2xl">
+          <AccountTabs current="login" redirectTo={returnTo} />
           <h1 className="text-2xl font-bold text-white mb-1">Welcome back</h1>
           <p className="text-white/50 text-sm mb-8">Sign in to access your learner dashboard</p>
 
@@ -102,6 +107,8 @@ function LoginForm() {
               <ResendVerification email={email.trim()} />
             </div>
           )}
+
+          <GoogleButton redirectTo={returnTo} />
 
           <form onSubmit={handleLogin} className="space-y-5">
             <div>
@@ -168,13 +175,6 @@ function LoginForm() {
               )}
             </button>
           </form>
-
-          <p className="text-center text-white/40 text-sm mt-6">
-            New to Code Illustrated?{" "}
-            <Link href={signupHref} className="text-[#ffbd59] hover:text-[#f5a623] font-medium transition-colors">
-              Create your account
-            </Link>
-          </p>
         </div>
 
         <p className="text-center text-white/25 text-xs mt-6">

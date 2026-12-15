@@ -9,6 +9,12 @@ export const FORGOT_PASSWORD_PATH = "/forgot-password";
 export const RESET_PASSWORD_PATH = "/reset-password";
 export const VERIFY_EMAIL_PATH = "/verify-email";
 export const COURSE_FINDER_PATH = "/start";
+export const FREE_CLASS_PATH = "/free-class";
+
+/** Where Google sign-in comes back to (app/auth/callback/route.ts). */
+export const AUTH_CALLBACK_PATH = "/auth/callback";
+/** Holds the page to return to while the visitor is away at Google. */
+export const OAUTH_NEXT_COOKIE = "ci_oauth_next";
 
 export const ACCOUNT_PATHS = [
   LOGIN_PATH,
@@ -35,6 +41,10 @@ export const loginPath = (redirectTo?: string | null) => withRedirect(LOGIN_PATH
 
 /** The signup page, returning to `redirectTo` (a path on this site) once verified. */
 export const signupPath = (redirectTo?: string | null) => withRedirect(SIGNUP_PATH, redirectTo);
+
+/** The free class booking page, for a course when one is already chosen. */
+export const freeClassPath = (courseSlug?: string | null) =>
+  courseSlug ? `${FREE_CLASS_PATH}?course=${encodeURIComponent(courseSlug)}` : FREE_CLASS_PATH;
 
 export const verifyEmailPath = (email: string | null | undefined) =>
   `${VERIFY_EMAIL_PATH}?email=${encodeURIComponent(email ?? "")}`;

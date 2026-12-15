@@ -1,4 +1,6 @@
+import { AUTH_CALLBACK_PATH, OAUTH_NEXT_COOKIE } from "./routes";
 import { supabase } from "./supabase";
+import { safeRedirectPath } from "./utils";
 
 // Convention throughout this file: Supabase errors are swallowed and mapped
 // to null (or []), not thrown — callers can't distinguish "not found" from
@@ -23,6 +25,22 @@ export async function signOut() {
 /** `captchaToken` is required once CAPTCHA protection is on in Supabase (see lib/turnstile.ts). */
 export async function signIn(email: string, password: string, captchaToken?: string) {
   return supabase.auth.signInWithPassword({ email, password, options: { captchaToken } });
+}
+
+/**
+ * Starts Google sign-in, which also creates the account on a first visit. The
+ * browser leaves for Google and comes back through /auth/callback, which reads
+ * the page to return to from a short-lived cookie: Supabase only allows exact
+ * redirect addresses, so it can't travel in the URL.
+ */
+export async function signInWithGoogle(redirectTo?: string | null) {
+  const next = safeRedirectPath(redirectTo, "");
+  const secure = window.location.protocol === "https:" ? "; secure" : "";
+  document.cookie = `${OAUTH_NEXT_COOKIE}=${encodeURIComponent(next)}; path=/; max-age=${next ? 600 : 0}; samesite=lax${secure}`;
+  return supabase.auth.signInWithOAuth({
+    provider: "google",
+    options: { redirectTo: `${window.location.origin}${AUTH_CALLBACK_PATH}` },
+  });
 }
 
 export async function signUp(email: string, password: string) {

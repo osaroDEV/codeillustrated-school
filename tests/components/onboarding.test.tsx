@@ -100,7 +100,21 @@ describe("course finder", () => {
     );
   });
 
-  it("shows the same 'from' price as /courses: the cheapest way to take the course", async () => {
+  it("books the free class on the site once the booking calendar is set up", async () => {
+    vi.stubEnv("NEXT_PUBLIC_FREE_CLASS_BOOKING_URL", "https://calendar.google.com/calendar/appointments/schedules/abc");
+    try {
+      await act(async () => root.render(<CourseFinder courses={courses} />));
+      await click("My child");
+      await click("Brand new");
+      await click("Not sure yet");
+      expect(links()).toContainEqual(["Book your free class", "/free-class?course=junior-web-creator"]);
+      expect(links().find(([text]) => text === "Or message us on WhatsApp")?.[1]).toContain("https://wa.me/");
+    } finally {
+      vi.unstubAllEnvs();
+    }
+  });
+
+  it("shows the cheapest way to take the course, and says which way it is", async () => {
     const withSelfPaced = [
       {
         ...courses[0],
@@ -114,7 +128,8 @@ describe("course finder", () => {
     await click("My child");
     await click("Brand new");
     await click("Not sure yet");
-    expect(host.textContent).toContain("from $30/mo");
+    expect(host.textContent).toContain("$30/moSelf-paced");
+    expect(host.textContent).not.toContain("from $");
     expect(host.textContent).not.toContain("$50");
   });
 });

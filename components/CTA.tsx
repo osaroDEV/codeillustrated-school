@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { buttonClass, WHATSAPP_URL } from "@/components/marketing/ui";
-import { COURSE_FINDER_PATH } from "@/lib/routes";
+import { COURSE_FINDER_PATH, FREE_CLASS_PATH } from "@/lib/routes";
 
 export default function CTA() {
   return (
@@ -19,6 +19,12 @@ export default function CTA() {
           <div className="relative flex flex-col items-start gap-3.5">
             <Link href={COURSE_FINDER_PATH} className={buttonClass("white", true)}>
               Find your course
+            </Link>
+            <Link
+              href={FREE_CLASS_PATH}
+              className="inline-flex min-h-[44px] items-center text-[17px] font-bold text-white underline underline-offset-4 hover:text-[#ffe9ea]"
+            >
+              Book your free class
             </Link>
             <a
               href={WHATSAPP_URL}

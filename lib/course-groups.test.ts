@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { STATIC_COURSES } from "./course-catalog";
-import { ageGroup, displayAge, isPlayful, lowestMonthlyPrice, moduleName, monthlyPrice } from "./course-groups";
+import { ageGroup, displayAge, isPlayful, lowestMonthlyPrice, lowestPriceKind, moduleName, monthlyPrice } from "./course-groups";
 import type { Course } from "./course-types";
 
 const byId = (id: string) => STATIC_COURSES.find((c) => c.id === id)!;
@@ -61,5 +61,21 @@ describe("prices", () => {
     const c = course([{ kind: "cohort_group", price: { usd: 50, ngn: 70000 } }]);
     expect(monthlyPrice(c, "cohort_group")).toEqual({ usd: 50, ngn: 70000 });
     expect(monthlyPrice(c, "self_paced")).toBeUndefined();
+  });
+});
+
+describe("lowestPriceKind", () => {
+  const offering = (kind: "cohort_group" | "self_paced", usd: number, ngn: number) => ({ kind, price: { usd, ngn } });
+  const kind = (...offerings: ReturnType<typeof offering>[]) => lowestPriceKind({ offerings } as Pick<Course, "offerings">);
+
+  it("names the cheaper option when a course has both", () => {
+    expect(kind(offering("cohort_group", 50, 75000), offering("self_paced", 30, 45000))).toBe("self_paced");
+  });
+
+  it("says nothing with one option, a tie, or a different cheapest per currency", () => {
+    expect(kind(offering("cohort_group", 50, 75000))).toBeNull();
+    expect(kind(offering("cohort_group", 50, 75000), offering("self_paced", 0, 0))).toBeNull();
+    expect(kind(offering("cohort_group", 50, 75000), offering("self_paced", 50, 75000))).toBeNull();
+    expect(kind(offering("cohort_group", 25, 75000), offering("self_paced", 30, 45000))).toBeNull();
   });
 });

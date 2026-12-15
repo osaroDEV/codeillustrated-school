@@ -142,8 +142,7 @@ function PricePill({ label, labelClass, price }: { label: string; labelClass: st
     <span className="flex flex-col rounded-[14px] bg-white px-4 py-3.5">
       <span className={cn("text-[13px] font-semibold", labelClass)}>{label}</span>
       <span className="text-[15px] text-ink-muted">
-        from <PriceDisplay price={price} showPeriod={false} className="text-xl font-bold text-ink" />
-        /mo
+        <PriceDisplay price={price} showPeriod={false} suffix="/mo" className="text-xl font-bold text-ink" />
       </span>
     </span>
   );

@@ -3,9 +3,10 @@
 import { Suspense, useEffect, useRef, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { ResendVerification } from "@/components/auth/resend-verification";
+import { AccountTabs } from "@/components/auth/account-tabs";
+import { GoogleButton } from "@/components/auth/google-button";
 import { useCaptcha } from "@/components/auth/captcha";
 import { HONEYPOT_FIELD } from "@/lib/signup-guard";
-import Link from "next/link";
 import { BrandLogo } from "@/components/brand-logo";
 import { loginPath } from "@/lib/routes";
 import { safeRedirectPath } from "@/lib/utils";
@@ -20,7 +21,8 @@ function SignupForm() {
   const searchParams = useSearchParams();
   const redirectTo = safeRedirectPath(searchParams.get("redirectTo"), "/dashboard");
   // Keep the visitor's place when they move between login and signup.
-  const loginHref = loginPath(redirectTo === "/dashboard" ? null : redirectTo);
+  const returnTo = redirectTo === "/dashboard" ? null : redirectTo;
+  const loginHref = loginPath(returnTo);
   // Signed out visitors are sent here from a course's Subscribe button.
   const fromCourse = redirectTo.startsWith("/courses/");
 
@@ -126,6 +128,7 @@ function SignupForm() {
           {/* Register */}
           {step === "register" && (
             <>
+              <AccountTabs current="signup" redirectTo={returnTo} />
               <div className="flex items-center gap-3 mb-6">
                 <div className="w-10 h-10 bg-[#c31d24]/15 rounded-xl flex items-center justify-center">
                   <User className="w-5 h-5 text-[#c31d24]" />
@@ -145,6 +148,8 @@ function SignupForm() {
                   {error}
                 </div>
               )}
+
+              <GoogleButton redirectTo={returnTo} />
 
               <form onSubmit={handleRegister} className="space-y-4">
                 <div>
@@ -307,13 +312,6 @@ function SignupForm() {
             </div>
           )}
         </div>
-
-        <p className="text-center text-white/25 text-xs mt-6">
-          Already have an account?{" "}
-          <Link href={loginHref} className="text-white/40 hover:text-white transition-colors underline">
-            Sign in
-          </Link>
-        </p>
       </div>
     </div>
   );

@@ -1,30 +1,21 @@
 export interface LocationData {
   country_code: string;
-  country_name: string;
-  city?: string;
 }
 
 export async function detectUserLocation(): Promise<LocationData> {
   try {
-    // ipapi.co is free/keyless but rate-limited; failures here should
-    // degrade gracefully rather than block pricing/currency logic.
-    const response = await fetch("https://ipapi.co/json/");
+    // Our own endpoint, which reads the country Vercel adds to each request.
+    // Prices stay hidden until this settles, so it never waits long.
+    const response = await fetch("/api/geo", { signal: AbortSignal.timeout(3000) });
     if (!response.ok) {
       throw new Error("Failed to fetch location data");
     }
     const data = await response.json();
-    return {
-      country_code: data.country_code,
-      country_name: data.country_name,
-      city: data.city,
-    };
+    return { country_code: data.country || "US" };
   } catch (error) {
     console.error("Geolocation error:", error);
     // Fallback to a default (non-Nigeria)
-    return {
-      country_code: "US",
-      country_name: "United States",
-    };
+    return { country_code: "US" };
   }
 }
 

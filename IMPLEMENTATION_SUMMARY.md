@@ -19,7 +19,7 @@ Automatic currency switching system that detects user location and displays pric
 
 1. **lib/geolocation.ts**
    - Location detection utility
-   - Uses ipapi.co free API
+   - Uses `/api/geo` (the country Vercel adds to each request)
    - Functions: `detectUserLocation()`, `isNigeria()`
 
 2. **hooks/use-currency.ts**
@@ -119,7 +119,7 @@ Approximate conversion rate: $1 ≈ ₦1,500
 
 1. **First Visit**:
    - CurrencyProvider calls `detectAndSetCurrency()`
-   - API call to ipapi.co detects country
+   - A call to `/api/geo` detects country
    - Currency set to NGN (Nigeria) or USD (others)
    - Preference saved to localStorage
 
@@ -184,7 +184,7 @@ const response = await fetch('https://your-api.com/location');
 
 ### Always shows USD
 - Check network connection
-- Verify ipapi.co is accessible
+- Open `/api/geo` and check it returns a country
 - Check browser console for errors
 - Default is USD if detection fails
 
@@ -197,12 +197,10 @@ const response = await fetch('https://your-api.com/location');
 The system works out of the box with no configuration:
 - No API keys required
 - No environment variables needed
-- Uses free ipapi.co service
+- Uses Vercel's country header
 
 ## Next Steps
 
 1. Test in production with real users
-2. Monitor API usage (should be <1,000/day)
-3. Consider upgrading ipapi.co for higher traffic
-4. Add analytics to track currency preferences
-5. Consider manual currency switcher for user override
+2. Add analytics to track currency preferences
+3. Consider manual currency switcher for user override

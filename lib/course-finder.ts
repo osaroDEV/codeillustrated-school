@@ -87,12 +87,14 @@ export function recommendCourses(courses: Course[], answers: FinderAnswers, limi
  * The WhatsApp message for booking the free first class, pre-filled from the
  * finder's answers and the top match, e.g. "Hi! I'd like to book a free first
  * class for Junior Web Creator. It's for my child, who is brand new to coding."
+ * Without answers (the finder was skipped) it only names the course.
  */
 export function freeClassMessage(
-  answers: Pick<FinderAnswers, "learner" | "experience">,
+  answers: Pick<FinderAnswers, "learner" | "experience"> | null,
   courseTitle?: string
 ): string {
   const opening = `Hi! I'd like to book a free first class${courseTitle ? ` for ${courseTitle}` : ""}.`;
+  if (!answers) return opening;
   const isNew = answers.experience === "new";
   if (answers.learner === "adult") {
     return `${opening} ${isNew ? "I'm brand new to coding." : "I have some coding experience."}`;

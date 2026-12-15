@@ -5,6 +5,7 @@ import Link from "next/link";
 import {
   ArrowLeft,
   ArrowRight,
+  CalendarDays,
   Code2,
   HelpCircle,
   MessageCircle,
@@ -22,8 +23,11 @@ import { CourseIcon } from "@/components/course-icon";
 import { GROUP_STYLES } from "@/components/course-card-styles";
 import { buttonClass, Eyebrow, WHATSAPP_URL } from "@/components/marketing/ui";
 import { PriceDisplay } from "@/components/price-display";
+import { PriceKind } from "@/components/price-kind";
 import { ageGroup, displayAge, lowestMonthlyPrice, type AgeGroup } from "@/lib/course-groups";
 import type { Course, OfferingKind } from "@/lib/course-types";
+import { freeClassBookingUrl } from "@/lib/free-class";
+import { freeClassPath } from "@/lib/routes";
 import {
   buyableKinds,
   freeClassMessage,
@@ -246,7 +250,8 @@ function Results({
 }) {
   const picks = recommendCourses(courses, answers);
   const formatLabel = answers.format === "any" ? null : KIND_LABEL[answers.format];
-  const bookingLink = whatsAppLink(WHATSAPP_URL, freeClassMessage(answers, picks[0]?.course.title));
+  const canBookOnline = freeClassBookingUrl() !== null;
+  const whatsAppBooking = whatsAppLink(WHATSAPP_URL, freeClassMessage(answers, picks[0]?.course.title));
 
   return (
     <section aria-labelledby="results-title">
@@ -308,12 +313,31 @@ function Results({
           <h3 className="font-heading text-2xl font-extrabold leading-tight text-white sm:text-[32px]">
             Try your first class free
           </h3>
-          <p className="text-[17px] leading-relaxed text-[#ffe9ea]">No card needed. Message us on WhatsApp to book it.</p>
+          <p className="text-[17px] leading-relaxed text-[#ffe9ea]">
+            {canBookOnline ? "No card needed. Pick a time that suits you." : "No card needed. Message us on WhatsApp to book it."}
+          </p>
         </div>
-        <a href={bookingLink} target="_blank" rel="noreferrer" className={buttonClass("white", false, "w-full px-5 text-base sm:w-auto sm:px-7 sm:text-[17px]")}>
-          <MessageCircle className="h-5 w-5" aria-hidden="true" />
-          Book a free class on WhatsApp
-        </a>
+        {canBookOnline ? (
+          <div className="flex w-full flex-col items-center gap-2 sm:w-auto">
+            <Link href={freeClassPath(picks[0]?.course.slug)} className={buttonClass("white", false, "w-full px-5 text-base sm:w-auto sm:px-7 sm:text-[17px]")}>
+              <CalendarDays className="h-5 w-5" aria-hidden="true" />
+              Book your free class
+            </Link>
+            <a
+              href={whatsAppBooking}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex min-h-[44px] items-center text-[15px] font-medium text-white underline underline-offset-4 hover:text-[#ffe9ea]"
+            >
+              Or message us on WhatsApp
+            </a>
+          </div>
+        ) : (
+          <a href={whatsAppBooking} target="_blank" rel="noreferrer" className={buttonClass("white", false, "w-full px-5 text-base sm:w-auto sm:px-7 sm:text-[17px]")}>
+            <MessageCircle className="h-5 w-5" aria-hidden="true" />
+            Book a free class on WhatsApp
+          </a>
+        )}
       </div>
 
       <div className="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-[15px]">
@@ -396,8 +420,8 @@ function ResultCard({
 
       <div className={cn("mt-auto flex flex-wrap items-center justify-between gap-4 border-t pt-5", style.line)}>
         <p className="text-[15px] text-ink-muted">
-          from <PriceDisplay price={lowestMonthlyPrice(course)} showPeriod={false} className="text-xl font-bold text-ink" />
-          /mo
+          <PriceDisplay price={lowestMonthlyPrice(course)} showPeriod={false} suffix="/mo" className="text-xl font-bold text-ink" />
+          <PriceKind course={course} />
         </p>
         <Link href={`/courses/${course.slug}#enroll`} className={buttonClass("primary", false, "whitespace-nowrap")}>
           View course &amp; enrol
