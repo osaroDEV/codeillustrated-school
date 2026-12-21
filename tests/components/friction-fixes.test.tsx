@@ -3,6 +3,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 
 import FreeClassPage from "@/app/free-class/page";
 import CTA from "@/components/CTA";
+import { HeroSection } from "@/components/hero-section";
 import { AccountTabs } from "@/components/auth/account-tabs";
 import { GoogleButton } from "@/components/auth/google-button";
 import { PriceDisplay } from "@/components/price-display";
@@ -89,5 +90,17 @@ describe("home page red box", () => {
     expect(el.textContent).not.toContain("three quick questions");
     expect(el.textContent).toContain("No credit card required");
     expect(links.some((a) => a.getAttribute("href")?.startsWith("https://wa.me/"))).toBe(true);
+  });
+});
+
+describe("home page hero", () => {
+  it("offers the course finder and an advisor on WhatsApp, and nothing else", () => {
+    const el = dom(renderToStaticMarkup(<HeroSection />));
+    const links = Array.from(el.querySelectorAll("a"));
+    expect(links.map((a) => a.textContent)).toEqual(["Find your course", "Talk to an Advisor"]);
+    expect(links[0].getAttribute("href")).toBe("/start");
+    expect(links[1].getAttribute("href")).toMatch(/^https:\/\/wa\.me\/\d+\?text=/);
+    expect(el.textContent).not.toContain("quick questions");
+    expect(el.textContent).not.toContain("browse all courses");
   });
 });

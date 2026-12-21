@@ -1,7 +1,10 @@
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
-import { buttonClass } from "@/components/marketing/ui";
-import { COURSE_FINDER_PATH, FREE_CLASS_PATH } from "@/lib/routes";
+import { ArrowRight, MessageCircle } from "lucide-react";
+import { buttonClass, WHATSAPP_URL } from "@/components/marketing/ui";
+import { whatsAppLink } from "@/lib/course-finder";
+import { COURSE_FINDER_PATH } from "@/lib/routes";
+
+const ADVISOR_LINK = whatsAppLink(WHATSAPP_URL, "Hi! I'd like to talk to an advisor about which course is right for me.");
 
 // Figures used across the site (the About page has the same ones).
 const PROOF = [
@@ -26,24 +29,21 @@ export function HeroSection() {
             Live group classes or self-paced lessons, from a child&apos;s first website to an adult&apos;s first developer
             job. Start with a free interactive class. No card needed.
           </p>
-          <div className="flex flex-wrap items-center gap-x-7 gap-y-4 pt-2">
+          <div className="flex flex-col gap-3 pt-2 sm:flex-row sm:items-center sm:gap-4">
             <Link href={COURSE_FINDER_PATH} className={buttonClass("primary", true)}>
               Find your course
               <ArrowRight className="h-5 w-5" aria-hidden="true" />
             </Link>
-            <p className="text-[15px] text-ink-muted">
-              3 quick questions · or{" "}
-              <Link href={FREE_CLASS_PATH} className="font-semibold text-accent-500 underline-offset-4 hover:underline">
-                book a free first class
-              </Link>
-            </p>
+            <a
+              href={ADVISOR_LINK}
+              target="_blank"
+              rel="noreferrer"
+              className={buttonClass("white", true, "border-2 border-primary-500")}
+            >
+              <MessageCircle className="h-5 w-5" aria-hidden="true" />
+              Talk to an Advisor
+            </a>
           </div>
-          <p className="text-[15px] text-ink-muted">
-            or{" "}
-            <Link href="/courses" className="font-semibold text-accent-500 underline-offset-4 hover:underline">
-              browse all courses
-            </Link>
-          </p>
         </div>
 
         <HeroVisual />
