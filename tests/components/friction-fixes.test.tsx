@@ -2,6 +2,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 import FreeClassPage from "@/app/free-class/page";
+import CTA from "@/components/CTA";
 import { AccountTabs } from "@/components/auth/account-tabs";
 import { GoogleButton } from "@/components/auth/google-button";
 import { PriceDisplay } from "@/components/price-display";
@@ -74,5 +75,19 @@ describe("card prices", () => {
     expect(text()).toBe("$50/mo");
     currency.value = { currency: "USD", symbol: "$", isLoading: true };
     expect(text()).not.toContain("/mo");
+  });
+});
+
+describe("home page red box", () => {
+  it("leads with booking the free class", () => {
+    const el = dom(renderToStaticMarkup(<CTA />));
+    const links = Array.from(el.querySelectorAll("a"));
+    const book = links.filter((a) => a.textContent === "Book your free class");
+    expect(book).toHaveLength(1);
+    expect(book[0].getAttribute("href")).toBe("/free-class");
+    expect(el.textContent).not.toContain("Find your course");
+    expect(el.textContent).not.toContain("three quick questions");
+    expect(el.textContent).toContain("No credit card required");
+    expect(links.some((a) => a.getAttribute("href")?.startsWith("https://wa.me/"))).toBe(true);
   });
 });

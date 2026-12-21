@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { buttonClass, WHATSAPP_URL } from "@/components/marketing/ui";
-import { COURSE_FINDER_PATH, FREE_CLASS_PATH } from "@/lib/routes";
+import { FREE_CLASS_PATH } from "@/lib/routes";
 
 export default function CTA() {
   return (
@@ -13,17 +13,11 @@ export default function CTA() {
               Start with a free interactive class
             </h2>
             <p className="text-lg leading-relaxed text-[#ffe9ea] sm:text-[19px]">
-              No credit card required. Answer three quick questions and we&apos;ll match you to the right course.
+              No credit card required. Pick a time that suits you for a live one-to-one class with a tutor.
             </p>
           </div>
           <div className="relative flex flex-col items-start gap-3.5">
-            <Link href={COURSE_FINDER_PATH} className={buttonClass("white", true)}>
-              Find your course
-            </Link>
-            <Link
-              href={FREE_CLASS_PATH}
-              className="inline-flex min-h-[44px] items-center text-[17px] font-bold text-white underline underline-offset-4 hover:text-[#ffe9ea]"
-            >
+            <Link href={FREE_CLASS_PATH} className={buttonClass("white", true)}>
               Book your free class
             </Link>
             <a
