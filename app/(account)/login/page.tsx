@@ -69,12 +69,12 @@ function LoginForm() {
     <div className="min-h-screen flex items-center justify-center px-4 relative overflow-hidden">
       {/* Background glows */}
       <div className="absolute inset-0 pointer-events-none">
-        <div className="absolute -top-40 -left-40 w-96 h-96 bg-[#c31d24]/20 rounded-full blur-3xl" />
-        <div className="absolute -bottom-40 -right-40 w-96 h-96 bg-[#1a596c]/20 rounded-full blur-3xl" />
+        <div className="absolute -top-40 -left-40 w-96 h-96 bg-surface-crimson rounded-full blur-3xl" />
+        <div className="absolute -bottom-40 -right-40 w-96 h-96 bg-surface-teal rounded-full blur-3xl" />
         <div
           className="absolute inset-0 opacity-[0.03]"
           style={{
-            backgroundImage: `radial-gradient(circle at 1px 1px, white 1px, transparent 0)`,
+            backgroundImage: `radial-gradient(circle at 1px 1px, #1d2a30 1px, transparent 0)`,
             backgroundSize: "40px 40px",
           }}
         />
@@ -83,22 +83,22 @@ function LoginForm() {
       <div className="w-full max-w-md relative z-10">
         {/* Logo */}
         <div className="text-center mb-8">
-          <BrandLogo href="/" size={56} priority />
+          <BrandLogo href="/" size={56} tone="light" priority />
         </div>
 
         {/* Card */}
-        <div className="bg-white/[0.04] border border-white/10 rounded-2xl p-8 backdrop-blur-sm shadow-2xl">
+        <div className="bg-white border border-surface-line rounded-2xl p-8 backdrop-blur-sm shadow-2xl">
           <AccountTabs current="login" redirectTo={returnTo} />
-          <h1 className="text-2xl font-bold text-white mb-1">Welcome back</h1>
-          <p className="text-white/50 text-sm mb-8">Sign in to access your learner dashboard</p>
+          <h1 className="text-2xl font-bold text-ink mb-1">Welcome back</h1>
+          <p className="text-ink-muted text-sm mb-8">Sign in to access your learner dashboard</p>
 
           {notice && !error && (
-            <div className="mb-6 px-4 py-3 bg-green-500/10 border border-green-500/20 rounded-lg text-green-400 text-sm">
+            <div className="mb-6 px-4 py-3 bg-green-50 border border-green-200 rounded-lg text-green-700 text-sm">
               {notice}
             </div>
           )}
           {error && (
-            <div className="mb-6 px-4 py-3 bg-red-500/10 border border-red-500/20 rounded-lg text-red-400 text-sm">
+            <div className="mb-6 px-4 py-3 bg-red-50 border border-red-200 rounded-lg text-red-600 text-sm">
               {error}
             </div>
           )}
@@ -112,7 +112,7 @@ function LoginForm() {
 
           <form onSubmit={handleLogin} className="space-y-5">
             <div>
-              <label className="block text-white/70 text-sm font-medium mb-2">
+              <label className="block text-ink text-sm font-medium mb-2">
                 Email address
               </label>
               <input
@@ -122,16 +122,16 @@ function LoginForm() {
                 onChange={(e) => setEmail(e.target.value)}
                 required
                 placeholder="you@example.com"
-                className="w-full bg-white/[0.06] border border-white/10 rounded-xl px-4 py-3 text-white placeholder-white/25 text-sm focus:outline-none focus:border-[#c31d24]/60 focus:bg-white/[0.08] transition-all"
+                className="w-full bg-surface-mist border border-surface-line rounded-xl px-4 py-3 text-ink placeholder:text-ink-subtle/70 text-sm focus:outline-none focus:border-primary-500 focus:bg-surface-mist transition-all"
               />
             </div>
 
             <div>
               <div className="flex items-center justify-between mb-2">
-                <label className="text-white/70 text-sm font-medium">Password</label>
+                <label className="text-ink text-sm font-medium">Password</label>
                 <Link
                   href={FORGOT_PASSWORD_PATH}
-                  className="text-white/40 hover:text-white/70 text-xs transition-colors"
+                  className="text-ink-subtle hover:text-ink text-xs transition-colors"
                 >
                   Forgot password?
                 </Link>
@@ -144,12 +144,12 @@ function LoginForm() {
                   onChange={(e) => setPassword(e.target.value)}
                   required
                   placeholder="••••••••"
-                  className="w-full bg-white/[0.06] border border-white/10 rounded-xl px-4 py-3 pr-12 text-white placeholder-white/25 text-sm focus:outline-none focus:border-[#c31d24]/60 focus:bg-white/[0.08] transition-all"
+                  className="w-full bg-surface-mist border border-surface-line rounded-xl px-4 py-3 pr-12 text-ink placeholder:text-ink-subtle/70 text-sm focus:outline-none focus:border-primary-500 focus:bg-surface-mist transition-all"
                 />
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
-                  className="absolute right-4 top-1/2 -translate-y-1/2 text-white/40 hover:text-white/70 transition-colors"
+                  className="absolute right-4 top-1/2 -translate-y-1/2 text-ink-subtle hover:text-ink transition-colors"
                 >
                   {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                 </button>
@@ -157,13 +157,13 @@ function LoginForm() {
             </div>
 
             {captcha.widget}
-            {captcha.error && <p className="text-red-400 text-xs text-center">{captcha.error}</p>}
+            {captcha.error && <p className="text-red-600 text-xs text-center">{captcha.error}</p>}
 
             <button
               id="login-submit"
               type="submit"
               disabled={loading || !captcha.ready}
-              className="w-full bg-gradient-to-r from-[#c31d24] to-[#e53535] hover:from-[#b01a20] hover:to-[#c31d24] text-white font-semibold py-3 rounded-xl transition-all duration-200 flex items-center justify-center gap-2 shadow-lg shadow-[#c31d24]/25 disabled:opacity-60 disabled:cursor-not-allowed"
+              className="w-full bg-primary-500 hover:bg-primary-700 text-white font-semibold py-3 rounded-full transition-all duration-200 flex items-center justify-center gap-2 disabled:opacity-60 disabled:cursor-not-allowed"
             >
               {loading ? (
                 <>
@@ -177,7 +177,7 @@ function LoginForm() {
           </form>
         </div>
 
-        <p className="text-center text-white/25 text-xs mt-6">
+        <p className="text-center text-ink-subtle text-xs mt-6">
           © {new Date().getFullYear()} Code Illustrated Online School
         </p>
       </div>
@@ -188,10 +188,10 @@ function LoginForm() {
 export default function LoginPage() {
   return (
     <Suspense fallback={
-      <div className="min-h-screen flex items-center justify-center px-4 relative overflow-hidden bg-[#0a0a0f]">
+      <div className="min-h-screen flex items-center justify-center px-4 relative overflow-hidden bg-surface-mist">
         <div className="text-center flex flex-col items-center gap-3">
-          <Loader2 className="w-8 h-8 text-[#c31d24] animate-spin" />
-          <p className="text-white/40 text-sm">Loading login portal...</p>
+          <Loader2 className="w-8 h-8 text-primary-500 animate-spin" />
+          <p className="text-ink-subtle text-sm">Loading login portal...</p>
         </div>
       </div>
     }>

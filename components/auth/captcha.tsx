@@ -67,7 +67,7 @@ export function useCaptcha(): Captcha {
         if (cancelled || !container.current || !window.turnstile) return;
         widgetId.current = window.turnstile.render(container.current, {
           sitekey: siteKey,
-          theme: "dark",
+          theme: "light",
           callback: (t: string) => {
             setToken(t);
             setError("");

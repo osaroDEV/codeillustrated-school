@@ -106,12 +106,12 @@ function SignupForm() {
     <div className="min-h-screen flex items-center justify-center px-4 py-12 relative overflow-hidden">
       {/* Background */}
       <div className="absolute inset-0 pointer-events-none">
-        <div className="absolute -top-40 -right-40 w-96 h-96 bg-[#1a596c]/20 rounded-full blur-3xl" />
-        <div className="absolute -bottom-40 -left-40 w-96 h-96 bg-[#c31d24]/15 rounded-full blur-3xl" />
+        <div className="absolute -top-40 -right-40 w-96 h-96 bg-surface-teal rounded-full blur-3xl" />
+        <div className="absolute -bottom-40 -left-40 w-96 h-96 bg-surface-crimson rounded-full blur-3xl" />
         <div
           className="absolute inset-0 opacity-[0.03]"
           style={{
-            backgroundImage: `radial-gradient(circle at 1px 1px, white 1px, transparent 0)`,
+            backgroundImage: `radial-gradient(circle at 1px 1px, #1d2a30 1px, transparent 0)`,
             backgroundSize: "40px 40px",
           }}
         />
@@ -120,22 +120,22 @@ function SignupForm() {
       <div className="w-full max-w-md relative z-10">
         {/* Logo */}
         <div className="text-center mb-8">
-          <BrandLogo href="/" size={56} priority />
+          <BrandLogo href="/" size={56} tone="light" priority />
         </div>
 
         {/* Card */}
-        <div className="bg-white/[0.04] border border-white/10 rounded-2xl p-8 backdrop-blur-sm shadow-2xl">
+        <div className="bg-white border border-surface-line rounded-2xl p-8 backdrop-blur-sm shadow-2xl">
           {/* Register */}
           {step === "register" && (
             <>
               <AccountTabs current="signup" redirectTo={returnTo} />
               <div className="flex items-center gap-3 mb-6">
-                <div className="w-10 h-10 bg-[#c31d24]/15 rounded-xl flex items-center justify-center">
-                  <User className="w-5 h-5 text-[#c31d24]" />
+                <div className="w-10 h-10 bg-surface-crimson rounded-xl flex items-center justify-center">
+                  <User className="w-5 h-5 text-primary-500" />
                 </div>
                 <div>
-                  <h1 className="text-xl font-bold text-white">Create your account</h1>
-                  <p className="text-white/40 text-xs">
+                  <h1 className="text-xl font-bold text-ink">Create your account</h1>
+                  <p className="text-ink-subtle text-xs">
                     {fromCourse
                       ? "Then you'll come back to the course to finish enrolling"
                       : "Free to create. You choose a course next."}
@@ -144,7 +144,7 @@ function SignupForm() {
               </div>
 
               {error && (
-                <div className="mb-5 px-4 py-3 bg-red-500/10 border border-red-500/20 rounded-lg text-red-400 text-sm">
+                <div className="mb-5 px-4 py-3 bg-red-50 border border-red-200 rounded-lg text-red-600 text-sm">
                   {error}
                 </div>
               )}
@@ -153,9 +153,9 @@ function SignupForm() {
 
               <form onSubmit={handleRegister} className="space-y-4">
                 <div>
-                  <label className="block text-white/70 text-sm font-medium mb-2">Full name</label>
+                  <label className="block text-ink text-sm font-medium mb-2">Full name</label>
                   <div className="relative">
-                    <User className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-white/30" />
+                    <User className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-ink-subtle" />
                     <input
                       id="signup-fullname"
                       type="text"
@@ -163,15 +163,15 @@ function SignupForm() {
                       onChange={(e) => setFullName(e.target.value)}
                       required
                       placeholder="Jane Doe"
-                      className="w-full bg-white/[0.06] border border-white/10 rounded-xl px-4 py-3 pl-11 text-white placeholder-white/25 text-sm focus:outline-none focus:border-[#c31d24]/60 focus:bg-white/[0.08] transition-all"
+                      className="w-full bg-surface-mist border border-surface-line rounded-xl px-4 py-3 pl-11 text-ink placeholder:text-ink-subtle/70 text-sm focus:outline-none focus:border-primary-500 focus:bg-surface-mist transition-all"
                     />
                   </div>
                 </div>
 
                 <div>
-                  <label className="block text-white/70 text-sm font-medium mb-2">Email address</label>
+                  <label className="block text-ink text-sm font-medium mb-2">Email address</label>
                   <div className="relative">
-                    <Mail className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-white/30" />
+                    <Mail className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-ink-subtle" />
                     <input
                       id="signup-email"
                       type="email"
@@ -179,15 +179,15 @@ function SignupForm() {
                       onChange={(e) => setEmail(e.target.value)}
                       required
                       placeholder="you@example.com"
-                      className="w-full bg-white/[0.06] border border-white/10 rounded-xl px-4 py-3 pl-11 text-white placeholder-white/25 text-sm focus:outline-none focus:border-[#c31d24]/60 focus:bg-white/[0.08] transition-all"
+                      className="w-full bg-surface-mist border border-surface-line rounded-xl px-4 py-3 pl-11 text-ink placeholder:text-ink-subtle/70 text-sm focus:outline-none focus:border-primary-500 focus:bg-surface-mist transition-all"
                     />
                   </div>
                 </div>
 
                 <div>
-                  <label className="block text-white/70 text-sm font-medium mb-2">Password</label>
+                  <label className="block text-ink text-sm font-medium mb-2">Password</label>
                   <div className="relative">
-                    <Lock className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-white/30" />
+                    <Lock className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-ink-subtle" />
                     <input
                       id="signup-password"
                       type={showPassword ? "text" : "password"}
@@ -195,12 +195,12 @@ function SignupForm() {
                       onChange={(e) => setPassword(e.target.value)}
                       required
                       placeholder="Min. 8 characters"
-                      className="w-full bg-white/[0.06] border border-white/10 rounded-xl px-4 py-3 pl-11 pr-12 text-white placeholder-white/25 text-sm focus:outline-none focus:border-[#c31d24]/60 focus:bg-white/[0.08] transition-all"
+                      className="w-full bg-surface-mist border border-surface-line rounded-xl px-4 py-3 pl-11 pr-12 text-ink placeholder:text-ink-subtle/70 text-sm focus:outline-none focus:border-primary-500 focus:bg-surface-mist transition-all"
                     />
                     <button
                       type="button"
                       onClick={() => setShowPassword(!showPassword)}
-                      className="absolute right-4 top-1/2 -translate-y-1/2 text-white/40 hover:text-white/70 transition-colors"
+                      className="absolute right-4 top-1/2 -translate-y-1/2 text-ink-subtle hover:text-ink transition-colors"
                     >
                       {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                     </button>
@@ -208,9 +208,9 @@ function SignupForm() {
                 </div>
 
                 <div>
-                  <label className="block text-white/70 text-sm font-medium mb-2">Confirm password</label>
+                  <label className="block text-ink text-sm font-medium mb-2">Confirm password</label>
                   <div className="relative">
-                    <Lock className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-white/30" />
+                    <Lock className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-ink-subtle" />
                     <input
                       id="signup-confirm-password"
                       type={showPassword ? "text" : "password"}
@@ -218,7 +218,7 @@ function SignupForm() {
                       onChange={(e) => setConfirmPassword(e.target.value)}
                       required
                       placeholder="Repeat password"
-                      className="w-full bg-white/[0.06] border border-white/10 rounded-xl px-4 py-3 pl-11 text-white placeholder-white/25 text-sm focus:outline-none focus:border-[#c31d24]/60 focus:bg-white/[0.08] transition-all"
+                      className="w-full bg-surface-mist border border-surface-line rounded-xl px-4 py-3 pl-11 text-ink placeholder:text-ink-subtle/70 text-sm focus:outline-none focus:border-primary-500 focus:bg-surface-mist transition-all"
                     />
                   </div>
                 </div>
@@ -239,9 +239,9 @@ function SignupForm() {
 
                 {showInvite ? (
                   <div>
-                    <label className="block text-white/70 text-sm font-medium mb-2">Invite code (optional)</label>
+                    <label className="block text-ink text-sm font-medium mb-2">Invite code (optional)</label>
                     <div className="relative">
-                      <Key className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-white/30" />
+                      <Key className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-ink-subtle" />
                       <input
                         id="invite-code-input"
                         type="text"
@@ -249,7 +249,7 @@ function SignupForm() {
                         onChange={(e) => setInviteCode(e.target.value.toUpperCase())}
                         placeholder="e.g. CILEARN-A1B2C3"
                         maxLength={20}
-                        className="w-full bg-white/[0.06] border border-white/10 rounded-xl px-4 py-3 pl-11 text-white placeholder-white/25 text-sm tracking-widest font-mono focus:outline-none focus:border-[#ffbd59]/50 focus:bg-white/[0.08] transition-all uppercase"
+                        className="w-full bg-surface-mist border border-surface-line rounded-xl px-4 py-3 pl-11 text-ink placeholder:text-ink-subtle/70 text-sm tracking-widest font-mono focus:outline-none focus:border-surface-amber-line focus:bg-surface-mist transition-all uppercase"
                       />
                     </div>
                   </div>
@@ -257,20 +257,20 @@ function SignupForm() {
                   <button
                     type="button"
                     onClick={() => setShowInvite(true)}
-                    className="text-[#ffbd59] hover:text-[#f5a623] text-xs font-medium transition-colors"
+                    className="text-secondary-700 hover:text-secondary-800 text-xs font-medium transition-colors"
                   >
                     Have an invite or scholarship code?
                   </button>
                 )}
 
                 {captcha.widget}
-                {captcha.error && <p className="text-red-400 text-xs text-center">{captcha.error}</p>}
+                {captcha.error && <p className="text-red-600 text-xs text-center">{captcha.error}</p>}
 
                 <button
                   id="signup-submit"
                   type="submit"
                   disabled={loading || !captcha.ready}
-                  className="w-full bg-gradient-to-r from-[#c31d24] to-[#e53535] hover:from-[#b01a20] hover:to-[#c31d24] text-white font-semibold py-3 rounded-xl transition-all duration-200 flex items-center justify-center gap-2 shadow-lg shadow-[#c31d24]/25 disabled:opacity-60 disabled:cursor-not-allowed mt-2"
+                  className="w-full bg-primary-500 hover:bg-primary-700 text-white font-semibold py-3 rounded-full transition-all duration-200 flex items-center justify-center gap-2 disabled:opacity-60 disabled:cursor-not-allowed mt-2"
                 >
                   {loading ? (
                     <><Loader2 className="w-4 h-4 animate-spin" /> Creating account...</>
@@ -285,16 +285,16 @@ function SignupForm() {
           {/* Success */}
           {step === "success" && (
             <div className="text-center py-4">
-              <div className="w-20 h-20 bg-green-500/15 rounded-full flex items-center justify-center mx-auto mb-6">
-                <CheckCircle2 className="w-10 h-10 text-green-400" />
+              <div className="w-20 h-20 bg-green-50 rounded-full flex items-center justify-center mx-auto mb-6">
+                <CheckCircle2 className="w-10 h-10 text-green-700" />
               </div>
-              <h1 className="text-2xl font-bold text-white mb-2">Check your inbox</h1>
-              <p className="text-white/50 text-sm mb-2">
+              <h1 className="text-2xl font-bold text-ink mb-2">Check your inbox</h1>
+              <p className="text-ink-muted text-sm mb-2">
                 Your account has been created
                 {enrolled ? " and you’ve been enrolled in your course" : ""}. We&apos;ve sent a
-                verification link to <span className="text-white">{email}</span>.
+                verification link to <span className="text-ink">{email}</span>.
               </p>
-              <p className="text-white/50 text-sm mb-6">
+              <p className="text-ink-muted text-sm mb-6">
                 {fromCourse
                   ? "Click it to activate your account. It brings you straight back to the course to finish enrolling."
                   : "Click it to activate your account. It takes you to your dashboard, where you can choose your course."}
@@ -305,7 +305,7 @@ function SignupForm() {
               <button
                 id="go-to-dashboard-btn"
                 onClick={() => router.push(loginHref)}
-                className="w-full bg-gradient-to-r from-[#c31d24] to-[#e53535] text-white font-semibold py-3 rounded-xl transition-all duration-200 flex items-center justify-center gap-2 shadow-lg shadow-[#c31d24]/25"
+                className="w-full bg-primary-500 text-white font-semibold py-3 rounded-full transition-all duration-200 flex items-center justify-center gap-2"
               >
                 Go to Login <ArrowRight className="w-4 h-4" />
               </button>
@@ -322,7 +322,7 @@ export default function SignupPage() {
     <Suspense
       fallback={
         <div className="min-h-screen flex items-center justify-center">
-          <Loader2 className="w-8 h-8 text-[#c31d24] animate-spin" />
+          <Loader2 className="w-8 h-8 text-primary-500 animate-spin" />
         </div>
       }
     >
