@@ -46,9 +46,10 @@ export function AdminShell({
 
   return (
     <div className="min-h-screen">
-      <header className="border-b border-white/[0.08] bg-[#0d0d14]/80 backdrop-blur sticky top-0 z-10">
+      <header className="border-b border-surface-line bg-white/90 backdrop-blur sticky top-0 z-10">
         <div className="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between gap-4">
           <BrandLogo
+            tone="light"
             href={role === "admin" ? "/admin" : "/admin/cohorts"}
             size={44}
             subtitle={role === "admin" ? "Admin panel" : "Teaching"}
@@ -56,14 +57,14 @@ export function AdminShell({
           <div className="flex items-center gap-5">
             <Link
               href="/dashboard"
-              className="flex items-center gap-2 text-white/40 hover:text-white text-sm transition-colors"
+              className="flex items-center gap-2 text-ink-subtle hover:text-ink text-sm transition-colors"
             >
               <LayoutDashboard className="w-4 h-4" /> <span className="hidden sm:inline">Dashboard</span>
             </Link>
             <button
               id="admin-signout-btn"
               onClick={handleSignOut}
-              className="flex items-center gap-2 text-white/40 hover:text-red-400 text-sm transition-colors"
+              className="flex items-center gap-2 text-ink-subtle hover:text-red-600 text-sm transition-colors"
             >
               <LogOut className="w-4 h-4" /> <span className="hidden sm:inline">Sign out</span>
             </button>
@@ -72,7 +73,7 @@ export function AdminShell({
       </header>
 
       <div className="max-w-6xl mx-auto px-6 py-8">
-        <nav className="flex items-center gap-1 bg-white/[0.04] border border-white/[0.08] rounded-2xl p-1 mb-8 w-fit max-w-full overflow-x-auto">
+        <nav className="flex items-center gap-1 bg-white border border-surface-line rounded-2xl p-1 mb-8 w-fit max-w-full overflow-x-auto">
           {nav.map((item) => {
             const active = pathname === item.href || pathname.startsWith(`${item.href}/`);
             return (
@@ -80,7 +81,7 @@ export function AdminShell({
                 key={item.href}
                 href={item.href}
                 className={`flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-medium whitespace-nowrap transition-all duration-200 ${
-                  active ? "bg-white/10 text-white shadow-sm" : "text-white/40 hover:text-white"
+                  active ? "bg-surface-crimson text-primary-700" : "text-ink-subtle hover:text-ink hover:bg-surface-mist"
                 }`}
               >
                 <item.icon className="w-4 h-4" />

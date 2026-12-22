@@ -16,9 +16,9 @@ export interface AssignmentState {
 }
 
 const STATUS = {
-  submitted: { label: "Waiting for review", className: "bg-blue-500/15 text-blue-300" },
-  passed: { label: "Passed", className: "bg-green-500/15 text-green-400" },
-  needs_work: { label: "Needs more work", className: "bg-[#ffbd59]/15 text-[#ffbd59]" },
+  submitted: { label: "Waiting for review", className: "bg-blue-50 text-blue-300" },
+  passed: { label: "Passed", className: "bg-green-50 text-green-700" },
+  needs_work: { label: "Needs more work", className: "bg-surface-amber text-secondary-700" },
 };
 
 export function AssignmentBlock({
@@ -84,11 +84,11 @@ export function AssignmentBlock({
   }
 
   return (
-    <section data-assignment className="p-5 rounded-2xl bg-white/[0.04] border border-white/[0.08]">
+    <section data-assignment className="p-5 rounded-2xl bg-white border border-surface-line">
       <div className="flex items-start justify-between gap-3 flex-wrap">
         <div>
-          <h2 className="text-white font-semibold">{title || "Assignment"}</h2>
-          <p className="text-white/40 text-xs mt-0.5">{required ? "Required to complete the course" : "Optional"}</p>
+          <h2 className="text-ink font-semibold">{title || "Assignment"}</h2>
+          <p className="text-ink-subtle text-xs mt-0.5">{required ? "Required to complete the course" : "Optional"}</p>
         </div>
         {submission && (
           <span className={`text-xs font-semibold px-3 py-1 rounded-full ${STATUS[submission.status].className}`}>
@@ -101,14 +101,14 @@ export function AssignmentBlock({
       <div className="mt-2">{children}</div>
 
       {submission?.feedback && (
-        <div className="mt-4 bg-[#ffbd59]/5 border border-[#ffbd59]/15 rounded-xl p-4">
-          <p className="text-[#ffbd59] text-xs font-semibold uppercase tracking-wider mb-1.5">Feedback</p>
-          <p className="text-white/70 text-sm whitespace-pre-wrap">{submission.feedback}</p>
+        <div className="mt-4 bg-surface-amber border border-surface-amber-line rounded-xl p-4">
+          <p className="text-secondary-700 text-xs font-semibold uppercase tracking-wider mb-1.5">Feedback</p>
+          <p className="text-ink text-sm whitespace-pre-wrap">{submission.feedback}</p>
         </div>
       )}
 
       {!interactive ? (
-        <p className="text-white/40 text-xs mt-4">Only learners with a place on this course can hand this in.</p>
+        <p className="text-ink-subtle text-xs mt-4">Only learners with a place on this course can hand this in.</p>
       ) : (
         <div className="mt-4 space-y-3">
           <textarea
@@ -118,9 +118,9 @@ export function AssignmentBlock({
             disabled={locked}
             onChange={(e) => setBody(e.target.value)}
             placeholder="Write your answer here"
-            className="w-full bg-white/[0.06] border border-white/10 rounded-xl px-3 py-2 text-white text-sm placeholder-white/25 focus:outline-none resize-y disabled:opacity-60"
+            className="w-full bg-surface-mist border border-surface-line rounded-xl px-3 py-2 text-ink text-sm placeholder:text-ink-subtle/70 focus:outline-none resize-y disabled:opacity-60"
           />
-          {filePath && <p className="text-white/60 text-xs">Attached: {storedFileName(filePath)}</p>}
+          {filePath && <p className="text-ink-muted text-xs">Attached: {storedFileName(filePath)}</p>}
           {!locked && (
             <div className="flex items-center gap-3 flex-wrap">
               <input
@@ -133,10 +133,10 @@ export function AssignmentBlock({
                   if (file) attach(file);
                 }}
               />
-              <button type="button" disabled={busy} onClick={() => input.current?.click()} className="inline-flex items-center gap-1.5 text-xs text-white/50 hover:text-white">
+              <button type="button" disabled={busy} onClick={() => input.current?.click()} className="inline-flex items-center gap-1.5 text-xs text-ink-muted hover:text-ink">
                 <Paperclip className="w-3.5 h-3.5" /> {filePath ? "Replace file" : "Attach a file"}
               </button>
-              <button onClick={submit} disabled={busy || (!body.trim() && !filePath)} className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold text-white bg-white/10 hover:bg-white/15 border border-white/10 disabled:opacity-50">
+              <button onClick={submit} disabled={busy || (!body.trim() && !filePath)} className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold text-ink bg-surface-line hover:bg-surface-line border border-surface-line disabled:opacity-50">
                 {busy && <Loader2 className="w-4 h-4 animate-spin" />}
                 {submission ? "Hand in again" : "Hand in"}
               </button>
@@ -144,7 +144,7 @@ export function AssignmentBlock({
           )}
         </div>
       )}
-      {error && <p className="text-red-400 text-xs mt-2">{error}</p>}
+      {error && <p className="text-red-600 text-xs mt-2">{error}</p>}
     </section>
   );
 }

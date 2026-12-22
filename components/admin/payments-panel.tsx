@@ -55,17 +55,17 @@ export interface Unplaced {
 }
 
 const SUB_BADGE: Record<AdminSubscription["status"], string> = {
-  active: "bg-green-500/15 text-green-400",
-  past_due: "bg-[#ffbd59]/15 text-[#ffbd59]",
-  cancelled: "bg-white/10 text-white/50",
-  expired: "bg-white/10 text-white/30",
+  active: "bg-green-50 text-green-700",
+  past_due: "bg-surface-amber text-secondary-700",
+  cancelled: "bg-surface-line text-ink-muted",
+  expired: "bg-surface-line text-ink-subtle",
 };
 const CHARGE_BADGE: Record<AdminCharge["status"], string> = {
-  paid: "bg-green-500/15 text-green-400",
-  pending: "bg-[#ffbd59]/15 text-[#ffbd59]",
-  failed: "bg-red-500/15 text-red-400",
-  cancelled: "bg-white/10 text-white/40",
-  refunded: "bg-[#3da3bc]/15 text-[#3da3bc]",
+  paid: "bg-green-50 text-green-700",
+  pending: "bg-surface-amber text-secondary-700",
+  failed: "bg-red-50 text-red-600",
+  cancelled: "bg-surface-line text-ink-subtle",
+  refunded: "bg-surface-teal text-accent-500",
 };
 const DATE = { day: "numeric", month: "short", year: "numeric" } as const;
 
@@ -121,18 +121,18 @@ export function PaymentsPanel({
         ))}
       </div>
 
-      <div className="flex gap-1 bg-white/[0.04] border border-white/[0.08] rounded-2xl p-1 mb-6 w-fit max-w-full overflow-x-auto">
+      <div className="flex gap-1 bg-white border border-surface-line rounded-2xl p-1 mb-6 w-fit max-w-full overflow-x-auto">
         {tabs.map((t) => (
           <button
             key={t.key}
             onClick={() => setTab(t.key)}
             className={`flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-medium whitespace-nowrap ${
-              tab === t.key ? "bg-white/10 text-white" : "text-white/40 hover:text-white"
+              tab === t.key ? "bg-surface-line text-ink" : "text-ink-subtle hover:text-ink"
             }`}
           >
             {t.label}
             {t.count > 0 && (
-              <span className={`text-xs px-1.5 py-0.5 rounded-full ${t.key === "attention" ? "bg-[#ffbd59]/20 text-[#ffbd59]" : "bg-white/10 text-white/40"}`}>
+              <span className={`text-xs px-1.5 py-0.5 rounded-full ${t.key === "attention" ? "bg-surface-amber text-secondary-700" : "bg-surface-line text-ink-subtle"}`}>
                 {t.count}
               </span>
             )}
@@ -142,22 +142,22 @@ export function PaymentsPanel({
 
       {loadError && <div className={`${errorClass} mb-4`}>{loadError}</div>}
       {error && <div className={`${errorClass} mb-4`}>{error}</div>}
-      {message && <p className="text-green-400 text-sm mb-4">{message}</p>}
+      {message && <p className="text-green-700 text-sm mb-4">{message}</p>}
 
       {tab === "attention" && (
         <div className="space-y-6">
           <section>
-            <h3 className="text-white font-semibold mb-1">Paid, waiting for a cohort ({unplaced.length})</h3>
-            <p className="text-white/40 text-xs mb-3">Place these learners from the course&apos;s cohort page.</p>
+            <h3 className="text-ink font-semibold mb-1">Paid, waiting for a cohort ({unplaced.length})</h3>
+            <p className="text-ink-subtle text-xs mb-3">Place these learners from the course&apos;s cohort page.</p>
             {unplaced.length === 0 ? (
               <Empty text="Everyone who has paid is in a cohort." />
             ) : (
-              <div className={`${cardClass} divide-y divide-white/[0.06]`}>
+              <div className={`${cardClass} divide-y divide-surface-line`}>
                 {unplaced.map((u) => (
                   <div key={u.id} className="flex items-center gap-3 px-4 py-3">
                     <div className="flex-1 min-w-0">
-                      <p className="text-white text-sm truncate">{u.learner}</p>
-                      <p className="text-white/40 text-xs truncate">
+                      <p className="text-ink text-sm truncate">{u.learner}</p>
+                      <p className="text-ink-subtle text-xs truncate">
                         {u.course} · since <LocalTime iso={u.enrolled_at} format={DATE} />
                       </p>
                     </div>
@@ -169,24 +169,24 @@ export function PaymentsPanel({
           </section>
 
           <section>
-            <h3 className="text-white font-semibold mb-1">Payment issues ({events.length})</h3>
-            <p className="text-white/40 text-xs mb-3">
+            <h3 className="text-ink font-semibold mb-1">Payment issues ({events.length})</h3>
+            <p className="text-ink-subtle text-xs mb-3">
               Charges we couldn&apos;t match to a subscription, charges that didn&apos;t match their order, and
               duplicate purchases that need a refund in the Flutterwave dashboard.
             </p>
             {events.length === 0 ? (
               <Empty text="No payment issues." />
             ) : (
-              <div className={`${cardClass} divide-y divide-white/[0.06]`}>
+              <div className={`${cardClass} divide-y divide-surface-line`}>
                 {events.map((e) => (
                   <div key={e.id} className="flex items-start gap-3 px-4 py-3">
-                    <AlertTriangle className="w-4 h-4 text-[#ffbd59] mt-0.5 flex-shrink-0" />
+                    <AlertTriangle className="w-4 h-4 text-secondary-700 mt-0.5 flex-shrink-0" />
                     <div className="flex-1 min-w-0">
-                      <p className="text-white text-sm">
-                        {e.outcome.replace(/_/g, " ")} <span className="text-white/30">· {e.event}</span>
+                      <p className="text-ink text-sm">
+                        {e.outcome.replace(/_/g, " ")} <span className="text-ink-subtle">· {e.event}</span>
                       </p>
-                      {e.detail && <p className="text-white/50 text-xs break-words">{e.detail}</p>}
-                      <p className="text-white/30 text-[11px] mt-0.5 break-all">
+                      {e.detail && <p className="text-ink-muted text-xs break-words">{e.detail}</p>}
+                      <p className="text-ink-subtle text-[11px] mt-0.5 break-all">
                         <LocalTime iso={e.created_at} /> {e.flw_transaction_id && `· Flutterwave #${e.flw_transaction_id}`}{" "}
                         {e.tx_ref && `· ${e.tx_ref}`}
                       </p>
@@ -203,14 +203,14 @@ export function PaymentsPanel({
         subscriptions.length === 0 ? (
           <Empty text="No subscriptions yet." />
         ) : (
-          <div className={`${cardClass} divide-y divide-white/[0.06]`}>
+          <div className={`${cardClass} divide-y divide-surface-line`}>
             {subscriptions.map((s) => (
               <div key={s.id} className="flex items-center gap-3 px-4 py-3 flex-wrap">
                 <div className="flex-1 min-w-[12rem]">
-                  <p className="text-white text-sm truncate">
-                    {s.learner} <span className="text-white/30 text-xs">{s.email}</span>
+                  <p className="text-ink text-sm truncate">
+                    {s.learner} <span className="text-ink-subtle text-xs">{s.email}</span>
                   </p>
-                  <p className="text-white/40 text-xs">
+                  <p className="text-ink-subtle text-xs">
                     {s.course}{s.selfPaced ? " (self-paced)" : ""} · {formatMoney(s.amount, s.currency)}/{s.interval === "yearly" ? "yr" : "mo"} · paid to <LocalTime iso={s.current_period_end} format={DATE} />
                   </p>
                 </div>
@@ -238,15 +238,15 @@ export function PaymentsPanel({
         charges.length === 0 ? (
           <Empty text="No charges yet." />
         ) : (
-          <div className={`${cardClass} divide-y divide-white/[0.06]`}>
+          <div className={`${cardClass} divide-y divide-surface-line`}>
             {charges.map((c) => (
               <div key={c.id} className="flex items-center gap-3 px-4 py-3 flex-wrap">
                 <div className="flex-1 min-w-[12rem]">
-                  <p className="text-white text-sm truncate">
+                  <p className="text-ink text-sm truncate">
                     {formatMoney(c.amount, c.currency)} · {c.learner}{" "}
-                    <span className="text-white/30 text-xs">{c.is_renewal ? "renewal" : "first payment"}</span>
+                    <span className="text-ink-subtle text-xs">{c.is_renewal ? "renewal" : "first payment"}</span>
                   </p>
-                  <p className="text-white/40 text-xs truncate">
+                  <p className="text-ink-subtle text-xs truncate">
                     {c.course} · <LocalTime iso={c.at} /> {c.failure_reason && `· ${c.failure_reason}`}
                   </p>
                 </div>
@@ -283,12 +283,12 @@ export function PaymentsPanel({
 function Stat({ label, value }: { label: string; value: string }) {
   return (
     <div className={`${cardClass} p-4`}>
-      <p className="text-white/40 text-xs">{label}</p>
-      <p className="text-white text-2xl font-bold mt-1">{value}</p>
+      <p className="text-ink-subtle text-xs">{label}</p>
+      <p className="text-ink text-2xl font-bold mt-1">{value}</p>
     </div>
   );
 }
 
 function Empty({ text }: { text: string }) {
-  return <div className="text-center py-8 text-white/30 text-sm border border-white/[0.08] rounded-2xl">{text}</div>;
+  return <div className="text-center py-8 text-ink-subtle text-sm border border-surface-line rounded-2xl">{text}</div>;
 }

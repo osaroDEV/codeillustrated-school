@@ -33,14 +33,14 @@ export function CompleteButton({ lessonId, done, nextHref }: { lessonId: string;
         disabled={busy}
         className={`inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold transition-all disabled:opacity-60 ${
           done
-            ? "bg-green-500/15 text-green-400 border border-green-500/25 hover:bg-green-500/20"
-            : "bg-gradient-to-r from-[#c31d24] to-[#f5a623] text-white hover:opacity-90"
+            ? "bg-green-50 text-green-700 border border-green-500/25 hover:bg-green-500/20"
+            : "bg-primary-500 text-white hover:bg-primary-700"
         }`}
       >
         {busy ? <Loader2 className="w-4 h-4 animate-spin" /> : done ? <CheckCircle2 className="w-4 h-4" /> : <Circle className="w-4 h-4" />}
         {done ? "Completed" : nextHref ? "Mark complete and continue" : "Mark complete"}
       </button>
-      {error && <p className="text-red-400 text-xs mt-2">{error}</p>}
+      {error && <p className="text-red-600 text-xs mt-2">{error}</p>}
     </div>
   );
 }

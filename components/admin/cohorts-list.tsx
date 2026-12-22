@@ -20,9 +20,9 @@ export interface CohortListItem {
 }
 
 export const STATUS_BADGE: Record<CohortListItem["status"], string> = {
-  planned: "bg-[#ffbd59]/15 text-[#ffbd59]",
-  running: "bg-green-500/15 text-green-400",
-  finished: "bg-white/10 text-white/40",
+  planned: "bg-surface-amber text-secondary-700",
+  running: "bg-green-50 text-green-700",
+  finished: "bg-surface-line text-ink-subtle",
 };
 
 export function CohortsList({
@@ -70,7 +70,7 @@ export function CohortsList({
   return (
     <div>
       <div className="flex items-center justify-between mb-4">
-        <h2 className="text-white font-semibold">{isAdmin ? "All cohorts" : "Your cohorts"}</h2>
+        <h2 className="text-ink font-semibold">{isAdmin ? "All cohorts" : "Your cohorts"}</h2>
         {isAdmin && !creating && (
           <button onClick={() => setCreating(true)} className={primaryButtonClass} disabled={courses.length === 0}>
             <Plus className="w-4 h-4" /> New cohort
@@ -86,7 +86,7 @@ export function CohortsList({
             <label className={labelClass} htmlFor="cohort-course">Course</label>
             <select id="cohort-course" value={form.course_id} onChange={set("course_id")} className={inputClass}>
               {courses.map((c) => (
-                <option key={c.id} value={c.id} className="bg-[#0d0d14]">{c.title}</option>
+                <option key={c.id} value={c.id} className="bg-white">{c.title}</option>
               ))}
             </select>
           </div>
@@ -97,9 +97,9 @@ export function CohortsList({
           <div>
             <label className={labelClass} htmlFor="cohort-instructor">Instructor</label>
             <select id="cohort-instructor" value={form.instructor_id} onChange={set("instructor_id")} className={inputClass}>
-              <option value="" className="bg-[#0d0d14]">Not assigned</option>
+              <option value="" className="bg-white">Not assigned</option>
               {staff.map((s) => (
-                <option key={s.id} value={s.id} className="bg-[#0d0d14]">{s.name}</option>
+                <option key={s.id} value={s.id} className="bg-white">{s.name}</option>
               ))}
             </select>
           </div>
@@ -124,7 +124,7 @@ export function CohortsList({
             <button type="submit" disabled={saving} className={primaryButtonClass}>
               {saving ? <Loader2 className="w-4 h-4 animate-spin" /> : <Plus className="w-4 h-4" />} Create cohort
             </button>
-            <button type="button" onClick={() => setCreating(false)} className="text-white/40 hover:text-white text-sm px-4">
+            <button type="button" onClick={() => setCreating(false)} className="text-ink-subtle hover:text-ink text-sm px-4">
               Cancel
             </button>
           </div>
@@ -132,7 +132,7 @@ export function CohortsList({
       )}
 
       {cohorts.length === 0 ? (
-        <div className="text-center py-12 text-white/30 text-sm border border-white/[0.08] rounded-2xl">
+        <div className="text-center py-12 text-ink-subtle text-sm border border-surface-line rounded-2xl">
           {isAdmin ? "No cohorts yet. Create one to start scheduling classes." : "You haven't been assigned a cohort yet."}
         </div>
       ) : (
@@ -141,29 +141,29 @@ export function CohortsList({
             <Link
               key={c.id}
               href={`/admin/cohorts/${c.id}`}
-              className={`${cardClass} flex items-center gap-4 p-5 hover:border-white/[0.15] transition-all`}
+              className={`${cardClass} flex items-center gap-4 p-5 hover:border-accent-200 transition-all`}
             >
               <div className="flex-1 min-w-0">
                 <div className="flex items-center gap-2 flex-wrap">
-                  <p className="text-white font-semibold">{c.name}</p>
+                  <p className="text-ink font-semibold">{c.name}</p>
                   <span className={`text-[10px] font-medium px-2 py-0.5 rounded-full capitalize ${STATUS_BADGE[c.status]}`}>
                     {c.status}
                   </span>
                 </div>
-                <p className="text-white/40 text-xs mt-0.5">{c.course_title}</p>
-                <div className="flex items-center gap-4 mt-2 text-xs text-white/40 flex-wrap">
+                <p className="text-ink-subtle text-xs mt-0.5">{c.course_title}</p>
+                <div className="flex items-center gap-4 mt-2 text-xs text-ink-subtle flex-wrap">
                   <span className="flex items-center gap-1.5">
                     <Users className="w-3.5 h-3.5" /> {c.members}
                     {c.capacity ? ` / ${c.capacity}` : ""} learners
                   </span>
                   {c.next_session && (
                     <span className="flex items-center gap-1.5">
-                      <CalendarDays className="w-3.5 h-3.5 text-[#ffbd59]" /> Next: <LocalTime iso={c.next_session} />
+                      <CalendarDays className="w-3.5 h-3.5 text-secondary-700" /> Next: <LocalTime iso={c.next_session} />
                     </span>
                   )}
                 </div>
               </div>
-              <ChevronRight className="w-4 h-4 text-white/30" />
+              <ChevronRight className="w-4 h-4 text-ink-subtle" />
             </Link>
           ))}
         </div>

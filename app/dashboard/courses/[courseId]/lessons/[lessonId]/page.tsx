@@ -41,10 +41,10 @@ export default async function LessonPage({ params }: Params) {
     const lapsedSubscription = seat.access === "lapsed" && seat.source === "subscription";
     return (
       <div className="p-6 lg:p-8 max-w-xl mx-auto">
-        <div className="text-center py-14 px-6 bg-white/[0.04] border border-white/[0.08] rounded-2xl">
-          <Lock className="w-10 h-10 text-white/25 mx-auto mb-4" />
-          <h1 className="text-white font-bold text-lg">{lesson.title}</h1>
-          <p className="text-white/50 text-sm mt-2">
+        <div className="text-center py-14 px-6 bg-white border border-surface-line rounded-2xl">
+          <Lock className="w-10 h-10 text-ink-subtle mx-auto mb-4" />
+          <h1 className="text-ink font-bold text-lg">{lesson.title}</h1>
+          <p className="text-ink-muted text-sm mt-2">
             {seat.access === "none"
               ? `Enrol in ${courseTitle} to open this lesson.`
               : lapsedSubscription
@@ -53,7 +53,7 @@ export default async function LessonPage({ params }: Params) {
           </p>
           <Link
             href={seat.access === "none" && course ? `/courses/${course.slug}#enroll` : lapsedSubscription ? "/dashboard/billing" : "/contact-us"}
-            className="inline-block mt-5 px-5 py-2.5 rounded-xl text-sm font-semibold text-white bg-gradient-to-r from-[#c31d24] to-[#f5a623]"
+            className="inline-block mt-5 px-5 py-2.5 rounded-full text-sm font-semibold text-white bg-primary-500 hover:bg-primary-700 transition-colors"
           >
             {seat.access === "none" ? "See enrolment options" : lapsedSubscription ? "Go to billing" : "Contact us"}
           </Link>
@@ -92,17 +92,17 @@ export default async function LessonPage({ params }: Params) {
 
   return (
     <div className="p-6 lg:p-8 max-w-6xl mx-auto">
-      <Link href="/dashboard/courses" className="inline-flex items-center gap-1.5 text-white/40 hover:text-white text-xs mb-4">
+      <Link href="/dashboard/courses" className="inline-flex items-center gap-1.5 text-ink-subtle hover:text-ink text-xs mb-4">
         <ArrowLeft className="w-3.5 h-3.5" /> My Courses
       </Link>
 
       <div className="grid lg:grid-cols-[1fr_300px] gap-8 items-start">
         <div className="min-w-0">
-          <p className="text-[#3da3bc] text-xs font-semibold">{courseTitle}</p>
-          <h1 className="text-2xl sm:text-3xl font-bold text-white mt-1">{lesson.title}</h1>
-          {lesson.duration_min && <p className="text-white/40 text-sm mt-1">{lesson.duration_min} minutes</p>}
+          <p className="text-accent-500 text-xs font-semibold">{courseTitle}</p>
+          <h1 className="font-heading text-2xl sm:text-3xl font-extrabold tracking-tight text-ink mt-1">{lesson.title}</h1>
+          {lesson.duration_min && <p className="text-ink-subtle text-sm mt-1">{lesson.duration_min} minutes</p>}
           {seat.access === "preview" && (
-            <p className="mt-3 inline-block text-xs font-semibold text-[#ffbd59] bg-[#ffbd59]/10 border border-[#ffbd59]/25 rounded-full px-3 py-1">
+            <p className="mt-3 inline-block text-xs font-semibold text-secondary-700 bg-surface-amber border border-surface-amber-line rounded-full px-3 py-1">
               Free preview
             </p>
           )}
@@ -114,24 +114,24 @@ export default async function LessonPage({ params }: Params) {
             ))}
             {locked.length > 0 && <LockedMaterial blocks={locked} courseTitle={courseTitle} lessonTitle={lesson.title} />}
             {comingSoon ? (
-              <p className="p-4 rounded-xl bg-white/[0.04] border border-white/[0.08] text-sm text-white/60">
-                <span className="font-semibold text-white">Coming soon.</span> We&apos;re writing this lesson now. It will appear here as soon as it&apos;s ready.
+              <p className="p-4 rounded-xl bg-white border border-surface-line text-sm text-ink-muted">
+                <span className="font-semibold text-ink">Coming soon.</span> We&apos;re writing this lesson now. It will appear here as soon as it&apos;s ready.
               </p>
             ) : (
-              empty && <p className="text-white/40 text-sm">The material for this lesson hasn&apos;t been added yet.</p>
+              empty && <p className="text-ink-subtle text-sm">The material for this lesson hasn&apos;t been added yet.</p>
             )}
           </div>
 
-          <div className="mt-8 pt-6 border-t border-white/[0.08] flex items-center justify-between gap-4 flex-wrap">
+          <div className="mt-8 pt-6 border-t border-surface-line flex items-center justify-between gap-4 flex-wrap">
             {canTrackProgress(seat.access) && !comingSoon ? <CompleteButton lessonId={lesson.id} done={done} nextHref={nextHref} /> : <span />}
             <div className="flex items-center gap-4 text-sm">
               {prev && (
-                <Link href={lessonHref(courseId, prev.id)} className="inline-flex items-center gap-1 text-white/50 hover:text-white">
+                <Link href={lessonHref(courseId, prev.id)} className="inline-flex items-center gap-1 text-ink-muted hover:text-ink">
                   <ArrowLeft className="w-4 h-4" /> Previous
                 </Link>
               )}
               {next && (
-                <Link href={lessonHref(courseId, next.id)} className="inline-flex items-center gap-1 text-white/50 hover:text-white">
+                <Link href={lessonHref(courseId, next.id)} className="inline-flex items-center gap-1 text-ink-muted hover:text-ink">
                   Next <ArrowRight className="w-4 h-4" />
                 </Link>
               )}
@@ -192,7 +192,7 @@ function Block({
     return (
       <a
         href={`/api/lesson-blocks/${block.id}/file`}
-        className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold text-white bg-white/10 hover:bg-white/15 border border-white/10"
+        className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold text-ink bg-surface-line hover:bg-surface-line border border-surface-line"
       >
         <Download className="w-4 h-4" /> {block.title || storedFileName(block.file_path ?? "")}
       </a>
@@ -203,14 +203,14 @@ function Block({
   const embed = videoEmbedUrl(link);
   if (!embed) {
     return (
-      <a href={link} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-[#3da3bc] hover:text-white text-sm">
+      <a href={link} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-accent-500 hover:text-ink text-sm">
         <PlayCircle className="w-4 h-4" /> {block.title || "Watch the video"} <ExternalLink className="w-3.5 h-3.5" />
       </a>
     );
   }
   return (
     <figure>
-      <div className="aspect-video rounded-2xl overflow-hidden bg-black border border-white/10">
+      <div className="aspect-video rounded-2xl overflow-hidden bg-black border border-surface-line">
         <iframe
           src={embed}
           title={block.title || lessonTitle}
@@ -219,7 +219,7 @@ function Block({
           allowFullScreen
         />
       </div>
-      {block.title && <figcaption className="text-white/50 text-sm mt-2">{block.title}</figcaption>}
+      {block.title && <figcaption className="text-ink-muted text-sm mt-2">{block.title}</figcaption>}
     </figure>
   );
 }
@@ -237,18 +237,18 @@ function LockedMaterial({ blocks, courseTitle, lessonTitle }: { blocks: LessonBl
   ].filter(Boolean);
   const message = `Hi! I'm in the ${courseTitle} group class. I'd like the self-paced notes, starting with "${lessonTitle}".`;
   return (
-    <div className="p-5 rounded-2xl bg-white/[0.04] border border-white/[0.08]">
+    <div className="p-5 rounded-2xl bg-white border border-surface-line">
       <div className="flex items-start gap-3">
-        <Lock className="w-5 h-5 text-[#ffbd59] shrink-0 mt-0.5" />
+        <Lock className="w-5 h-5 text-secondary-700 shrink-0 mt-0.5" />
         <div>
-          <p className="text-white font-semibold">The rest of this lesson is in the self-paced course</p>
-          {parts.length > 0 && <p className="text-white/60 text-sm mt-1">Inside: {parts.join(" · ")}.</p>}
-          <p className="text-white/60 text-sm mt-1">You learn this lesson in your live classes. Want the full notes too? Message us.</p>
+          <p className="text-ink font-semibold">The rest of this lesson is in the self-paced course</p>
+          {parts.length > 0 && <p className="text-ink-muted text-sm mt-1">Inside: {parts.join(" · ")}.</p>}
+          <p className="text-ink-muted text-sm mt-1">You learn this lesson in your live classes. Want the full notes too? Message us.</p>
           <a
             href={whatsAppLink(WHATSAPP_URL, message)}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 mt-4 px-5 py-2.5 rounded-xl text-sm font-semibold text-white bg-gradient-to-r from-[#c31d24] to-[#f5a623]"
+            className="inline-flex items-center gap-2 mt-4 px-5 py-2.5 rounded-full text-sm font-semibold text-white bg-primary-500 hover:bg-primary-700 transition-colors"
           >
             <MessageCircle className="w-4 h-4" /> Ask about self-paced notes
           </a>
@@ -261,19 +261,19 @@ function LockedMaterial({ blocks, courseTitle, lessonTitle }: { blocks: LessonBl
 function LiveClasses({ classes, enrolled, selfPaced }: { classes: LessonClass[]; enrolled: boolean; selfPaced: boolean }) {
   if (classes.length === 0 && selfPaced) {
     return (
-      <div className="flex items-center gap-3 p-4 rounded-xl bg-white/[0.04] border border-white/[0.08] text-sm text-white/60">
-        <Video className="w-5 h-5 text-[#3da3bc] shrink-0" />
+      <div className="flex items-center gap-3 p-4 rounded-xl bg-white border border-surface-line text-sm text-ink-muted">
+        <Video className="w-5 h-5 text-accent-500 shrink-0" />
         <span>This lesson is taught in our live classes. If a recording is shared, it will appear here.</span>
       </div>
     );
   }
   if (classes.length === 0) {
     return (
-      <div className="flex items-center gap-3 p-4 rounded-xl bg-white/[0.04] border border-white/[0.08] text-sm text-white/60">
-        <Video className="w-5 h-5 text-[#3da3bc] shrink-0" />
+      <div className="flex items-center gap-3 p-4 rounded-xl bg-white border border-surface-line text-sm text-ink-muted">
+        <Video className="w-5 h-5 text-accent-500 shrink-0" />
         <span>
           This lesson is taught live.{" "}
-          {enrolled && <Link href="/dashboard/schedule" className="text-[#3da3bc] underline underline-offset-2">See your class schedule</Link>}
+          {enrolled && <Link href="/dashboard/schedule" className="text-accent-500 underline underline-offset-2">See your class schedule</Link>}
         </span>
       </div>
     );
@@ -283,19 +283,19 @@ function LiveClasses({ classes, enrolled, selfPaced }: { classes: LessonClass[];
       {classes.map((c) => {
         const state = joinState(c);
         return (
-          <div key={c.id} className="flex items-center justify-between gap-3 flex-wrap p-4 rounded-xl bg-white/[0.04] border border-white/[0.08]">
+          <div key={c.id} className="flex items-center justify-between gap-3 flex-wrap p-4 rounded-xl bg-white border border-surface-line">
             <div>
-              <p className="text-white text-sm font-medium">{c.title || "Live class"}</p>
-              <LocalTime iso={c.starts_at} className="text-white/50 text-xs" />
+              <p className="text-ink text-sm font-medium">{c.title || "Live class"}</p>
+              <LocalTime iso={c.starts_at} className="text-ink-muted text-xs" />
             </div>
             <div className="flex items-center gap-3 text-sm">
               {state === "open" && !selfPaced && (
-                <a href={`/api/sessions/${c.id}/join`} className="px-4 py-2 rounded-xl font-semibold text-white bg-gradient-to-r from-[#c31d24] to-[#f5a623]">
+                <a href={`/api/sessions/${c.id}/join`} className="px-4 py-2 rounded-full font-semibold text-white bg-primary-500 hover:bg-primary-700 transition-colors">
                   Join class
                 </a>
               )}
               {c.recording_url && /^https?:\/\//i.test(c.recording_url) && (
-                <a href={c.recording_url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-[#3da3bc] hover:text-white">
+                <a href={c.recording_url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-accent-500 hover:text-ink">
                   <PlayCircle className="w-4 h-4" /> Watch recording
                 </a>
               )}
@@ -324,22 +324,22 @@ function CourseOutline({
   selfPaced: boolean;
 }) {
   return (
-    <aside className="bg-white/[0.04] border border-white/[0.08] rounded-2xl p-4 lg:sticky lg:top-6 lg:max-h-[calc(100vh-3rem)] lg:overflow-y-auto">
+    <aside className="bg-white border border-surface-line rounded-2xl p-4 lg:sticky lg:top-6 lg:max-h-[calc(100vh-3rem)] lg:overflow-y-auto">
       {modules.map((m) => (
         <div key={m.id} className="mb-4 last:mb-0">
-          <p className="text-white/40 text-[11px] uppercase tracking-wider mb-2">{m.title}</p>
+          <p className="text-ink-subtle text-[11px] uppercase tracking-wider mb-2">{m.title}</p>
           <ul className="space-y-0.5">
             {m.lessons.map((l) => {
               const locked = previewOnly && !l.is_preview;
               const icon = locked ? (
-                <Lock className="w-3.5 h-3.5 text-white/20 shrink-0" />
+                <Lock className="w-3.5 h-3.5 text-ink-subtle/40 shrink-0" />
               ) : l.done ? (
-                <CheckCircle2 className="w-3.5 h-3.5 text-green-400 shrink-0" />
+                <CheckCircle2 className="w-3.5 h-3.5 text-green-700 shrink-0" />
               ) : (
-                <Circle className="w-3.5 h-3.5 text-white/25 shrink-0" />
+                <Circle className="w-3.5 h-3.5 text-ink-subtle shrink-0" />
               );
               const className = `flex items-center gap-2 px-2 py-1.5 rounded-lg text-sm ${
-                l.id === currentId ? "bg-white/10 text-white" : locked ? "text-white/30" : "text-white/60 hover:text-white hover:bg-white/[0.05]"
+                l.id === currentId ? "bg-surface-line text-ink" : locked ? "text-ink-subtle" : "text-ink-muted hover:text-ink hover:bg-surface-mist"
               }`;
               return (
                 <li key={l.id}>

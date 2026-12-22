@@ -40,31 +40,31 @@ export default async function SchedulePage({
   return (
     <div className="p-6 lg:p-8 max-w-4xl mx-auto">
       <div className="mb-8">
-        <h1 className="text-3xl font-bold text-white">Schedule</h1>
-        <p className="text-white/40 text-sm mt-1">Your live classes, recordings and attendance</p>
+        <h1 className="font-heading text-3xl font-extrabold tracking-tight text-ink">Schedule</h1>
+        <p className="text-ink-subtle text-sm mt-1">Your live classes, recordings and attendance</p>
       </div>
 
       {join && JOIN_MESSAGES[join] && (
-        <div className="mb-6 px-4 py-3 rounded-xl bg-[#ffbd59]/10 border border-[#ffbd59]/30 text-[#ffbd59] text-sm">
+        <div className="mb-6 px-4 py-3 rounded-xl bg-surface-amber border border-surface-amber-line text-secondary-700 text-sm">
           {JOIN_MESSAGES[join]}
         </div>
       )}
       {loadError && (
-        <div className="mb-6 px-4 py-3 rounded-xl bg-red-500/10 border border-red-500/30 text-red-400 text-sm">
+        <div className="mb-6 px-4 py-3 rounded-xl bg-red-50 border border-red-200 text-red-600 text-sm">
           We couldn&apos;t load your schedule. Please refresh the page.
         </div>
       )}
 
       <section className="mb-10">
-        <h2 className="text-lg font-semibold text-white mb-4 flex items-center gap-2">
-          <CalendarDays className="w-4 h-4 text-[#ffbd59]" /> Upcoming classes
+        <h2 className="font-heading text-lg font-bold text-ink mb-4 flex items-center gap-2">
+          <CalendarDays className="w-4 h-4 text-secondary-700" /> Upcoming classes
         </h2>
         <UpcomingSessions sessions={sessions} courseTitles={courseTitles} />
       </section>
 
       <section>
-        <h2 className="text-lg font-semibold text-white mb-4 flex items-center gap-2">
-          <History className="w-4 h-4 text-[#3da3bc]" /> Past classes
+        <h2 className="font-heading text-lg font-bold text-ink mb-4 flex items-center gap-2">
+          <History className="w-4 h-4 text-accent-500" /> Past classes
         </h2>
         <PastSessions sessions={sessions} courseTitles={courseTitles} />
       </section>

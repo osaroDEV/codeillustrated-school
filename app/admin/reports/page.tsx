@@ -74,15 +74,15 @@ export default async function ReportsPage() {
           ))}
         </div>
       ) : (
-        <p className="text-white/30 text-sm">No payments yet.</p>
+        <p className="text-ink-subtle text-sm">No payments yet.</p>
       )}
 
       <section>
-        <h2 className="text-white font-semibold mb-3">Courses</h2>
+        <h2 className="text-ink font-semibold mb-3">Courses</h2>
         <div className={`${cardClass} p-4 overflow-x-auto`}>
-          <table className="w-full text-sm text-white/75">
+          <table className="w-full text-sm text-ink">
             <thead>
-              <tr className="text-white/40 text-xs text-left">
+              <tr className="text-ink-subtle text-xs text-left">
                 <th scope="col" className={th}>Course</th>
                 <th scope="col" className={th}>Enrolled</th>
                 <th scope="col" className={th}>Completed</th>
@@ -94,8 +94,8 @@ export default async function ReportsPage() {
             </thead>
             <tbody>
               {report.courses.map((c) => (
-                <tr key={c.id} className="border-t border-white/[0.06]">
-                  <td className={`${td} text-white`}>{c.title}</td>
+                <tr key={c.id} className="border-t border-surface-line">
+                  <td className={`${td} text-ink`}>{c.title}</td>
                   <td className={td}>{c.enrolled}</td>
                   <td className={td}>{c.completed}</td>
                   <td className={td}>{percent(c.completionRate)}</td>
@@ -107,17 +107,17 @@ export default async function ReportsPage() {
             </tbody>
           </table>
         </div>
-        <p className="text-white/30 text-xs mt-2">
+        <p className="text-ink-subtle text-xs mt-2">
           Yearly plans count as one-twelfth a month. Churn is subscriptions that ended in the last {CHURN_WINDOW_DAYS} days, as a share of those plus current subscribers.
         </p>
       </section>
 
       <section>
-        <h2 className="text-white font-semibold mb-3">Revenue by course</h2>
+        <h2 className="text-ink font-semibold mb-3">Revenue by course</h2>
         <div className={`${cardClass} p-4 overflow-x-auto`}>
-          <table className="w-full text-sm text-white/75">
+          <table className="w-full text-sm text-ink">
             <thead>
-              <tr className="text-white/40 text-xs text-left">
+              <tr className="text-ink-subtle text-xs text-left">
                 <th scope="col" className={th}>Course</th>
                 <th scope="col" className={th}>Subscriptions</th>
                 <th scope="col" className={th}>Certificates (one-off)</th>
@@ -125,8 +125,8 @@ export default async function ReportsPage() {
             </thead>
             <tbody>
               {report.courses.map((c) => (
-                <tr key={c.id} className="border-t border-white/[0.06]">
-                  <td className={`${td} text-white`}>{c.title}</td>
+                <tr key={c.id} className="border-t border-surface-line">
+                  <td className={`${td} text-ink`}>{c.title}</td>
                   <td className={td}>{money(c.subscriptionRevenue)}</td>
                   <td className={td}>{money(c.oneOffRevenue)}</td>
                 </tr>
@@ -134,18 +134,18 @@ export default async function ReportsPage() {
             </tbody>
           </table>
         </div>
-        <p className="text-white/30 text-xs mt-2">Refunded payments are left out.</p>
+        <p className="text-ink-subtle text-xs mt-2">Refunded payments are left out.</p>
       </section>
 
       <section>
-        <h2 className="text-white font-semibold mb-3">Attendance by cohort</h2>
+        <h2 className="text-ink font-semibold mb-3">Attendance by cohort</h2>
         {report.cohorts.length === 0 ? (
-          <p className="text-white/30 text-sm">No cohorts yet.</p>
+          <p className="text-ink-subtle text-sm">No cohorts yet.</p>
         ) : (
           <div className={`${cardClass} p-4 overflow-x-auto`}>
-            <table className="w-full text-sm text-white/75">
+            <table className="w-full text-sm text-ink">
               <thead>
-                <tr className="text-white/40 text-xs text-left">
+                <tr className="text-ink-subtle text-xs text-left">
                   <th scope="col" className={th}>Cohort</th>
                   <th scope="col" className={th}>Course</th>
                   <th scope="col" className={th}>Learners</th>
@@ -155,8 +155,8 @@ export default async function ReportsPage() {
               </thead>
               <tbody>
                 {report.cohorts.map((c) => (
-                  <tr key={c.id} className="border-t border-white/[0.06]">
-                    <td className={`${td} text-white`}>{c.name}</td>
+                  <tr key={c.id} className="border-t border-surface-line">
+                    <td className={`${td} text-ink`}>{c.name}</td>
                     <td className={td}>{c.course}</td>
                     <td className={td}>{c.learners}</td>
                     <td className={td}>{c.pastClasses}</td>
@@ -175,8 +175,8 @@ export default async function ReportsPage() {
 function Stat({ label, value }: { label: string; value: string }) {
   return (
     <div className={`${cardClass} p-4`}>
-      <p className="text-white/40 text-xs">{label}</p>
-      <p className="text-white text-xl font-bold mt-1">{value}</p>
+      <p className="text-ink-subtle text-xs">{label}</p>
+      <p className="text-ink text-xl font-bold mt-1">{value}</p>
     </div>
   );
 }

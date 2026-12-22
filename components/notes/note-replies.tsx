@@ -28,6 +28,7 @@ export function NoteReplies({
   /** Defaults to refreshing the page. */
   onPosted?: () => void;
 }) {
+
   const router = useRouter();
   const [body, setBody] = useState("");
   const [busy, setBusy] = useState(false);
@@ -56,14 +57,14 @@ export function NoteReplies({
   }
 
   return (
-    <div className="mt-3 pt-3 border-t border-white/[0.08] space-y-2">
+    <div className="mt-3 pt-3 border-t border-surface-amber-line space-y-2">
       {ordered.map((r) => (
         <div key={r.id}>
-          <p className="text-white/35 text-[10px]">
+          <p className="text-ink-subtle text-[10px]">
             {r.author_id === ownerId ? ownerLabel : staffLabel} ·{" "}
             {new Date(r.created_at).toLocaleDateString("en-GB", { day: "numeric", month: "short" })}
           </p>
-          <p className="text-white/65 text-xs leading-relaxed whitespace-pre-wrap">{r.body}</p>
+          <p className="text-ink-muted text-xs leading-relaxed whitespace-pre-wrap">{r.body}</p>
         </div>
       ))}
       <form onSubmit={send} className="flex items-end gap-2">
@@ -73,13 +74,13 @@ export function NoteReplies({
           value={body}
           onChange={(e) => setBody(e.target.value)}
           placeholder="Write a reply"
-          className="flex-1 bg-white/[0.06] border border-white/10 rounded-lg px-2.5 py-1.5 text-white text-xs placeholder-white/25 focus:outline-none resize-y"
+          className="flex-1 border rounded-lg px-2.5 py-1.5 text-xs focus:outline-none resize-y bg-white border-surface-line text-ink placeholder:text-ink-subtle/70 focus:border-accent-500"
         />
-        <button type="submit" aria-label="Send reply" disabled={busy || !body.trim()} className="p-2 rounded-lg bg-white/10 hover:bg-white/15 text-white disabled:opacity-40">
+        <button type="submit" aria-label="Send reply" disabled={busy || !body.trim()} className="p-2 rounded-lg disabled:opacity-40 bg-accent-500 hover:bg-accent-700 text-white">
           {busy ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Send className="w-3.5 h-3.5" />}
         </button>
       </form>
-      {error && <p className="text-red-400 text-xs">{error}</p>}
+      {error && <p className="text-red-600 text-xs">{error}</p>}
     </div>
   );
 }

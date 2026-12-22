@@ -67,18 +67,18 @@ export default async function BillingPage() {
   return (
     <div className="p-6 lg:p-8 max-w-4xl mx-auto">
       <div className="mb-8">
-        <h1 className="text-3xl font-bold text-white">Billing</h1>
-        <p className="text-white/40 text-sm mt-1">Your course subscriptions and payments</p>
+        <h1 className="font-heading text-3xl font-extrabold tracking-tight text-ink">Billing</h1>
+        <p className="text-ink-subtle text-sm mt-1">Your course subscriptions and payments</p>
       </div>
 
       <section className="mb-10">
-        <h2 className="text-lg font-semibold text-white mb-4 flex items-center gap-2">
-          <CreditCard className="w-4 h-4 text-[#ffbd59]" /> Subscriptions
+        <h2 className="font-heading text-lg font-bold text-ink mb-4 flex items-center gap-2">
+          <CreditCard className="w-4 h-4 text-secondary-700" /> Subscriptions
         </h2>
         {subscriptions.length === 0 ? (
-          <div className="bg-white/[0.04] border border-white/[0.08] rounded-2xl p-6 text-center text-white/40 text-sm">
+          <div className="bg-white border border-surface-line rounded-2xl p-6 text-center text-ink-subtle text-sm">
             You don&apos;t have any subscriptions.{" "}
-            <Link href="/courses" className="text-[#ffbd59] hover:text-[#f5a623]">Browse courses →</Link>
+            <Link href="/courses" className="text-secondary-700 hover:text-secondary-800">Browse courses →</Link>
           </div>
         ) : (
           <div className="space-y-3">
@@ -86,17 +86,17 @@ export default async function BillingPage() {
               const covers = subscriptionCovers(s);
               const live = s.status === "active" || s.status === "past_due";
               return (
-                <div key={s.id} className="bg-white/[0.04] border border-white/[0.08] rounded-2xl p-5">
+                <div key={s.id} className="bg-white border border-surface-line rounded-2xl p-5">
                   <div className="flex items-start justify-between gap-4 flex-wrap">
                     <div>
-                      <p className="text-white font-semibold">{s.courses?.title ?? s.course_id}</p>
-                      <p className="text-white/40 text-sm">{formatMoney(s.amount, s.currency)} / {intervalNoun(s.payment_plans?.interval)} · card
+                      <p className="text-ink font-semibold">{s.courses?.title ?? s.course_id}</p>
+                      <p className="text-ink-subtle text-sm">{formatMoney(s.amount, s.currency)} / {intervalNoun(s.payment_plans?.interval)} · card
                         {s.offerings?.kind === "self_paced" && " · Self-paced"}
                       </p>
                     </div>
                     <StatusBadge status={s.status} covers={covers} />
                   </div>
-                  <p className="text-white/50 text-sm mt-3">
+                  <p className="text-ink-muted text-sm mt-3">
                     {s.status === "active" && (
                       <>Renews on <LocalTime iso={s.current_period_end} format={DATE} />.</>
                     )}
@@ -119,7 +119,7 @@ export default async function BillingPage() {
                     {!live && (
                       <Link
                         href={`/courses/${s.courses?.slug ?? s.course_id}#enroll`}
-                        className="text-sm font-medium text-[#ffbd59] hover:text-[#f5a623]"
+                        className="text-sm font-medium text-secondary-700 hover:text-secondary-800"
                       >
                         Subscribe again →
                       </Link>
@@ -133,27 +133,27 @@ export default async function BillingPage() {
       </section>
 
       <section>
-        <h2 className="text-lg font-semibold text-white mb-4 flex items-center gap-2">
-          <Receipt className="w-4 h-4 text-[#3da3bc]" /> Payments
+        <h2 className="font-heading text-lg font-bold text-ink mb-4 flex items-center gap-2">
+          <Receipt className="w-4 h-4 text-accent-500" /> Payments
         </h2>
         {(orders ?? []).length === 0 ? (
-          <div className="bg-white/[0.04] border border-white/[0.08] rounded-2xl p-6 text-center text-white/40 text-sm">
+          <div className="bg-white border border-surface-line rounded-2xl p-6 text-center text-ink-subtle text-sm">
             No payments yet.
           </div>
         ) : (
-          <div className="bg-white/[0.04] border border-white/[0.08] rounded-2xl divide-y divide-white/[0.06]">
+          <div className="bg-white border border-surface-line rounded-2xl divide-y divide-surface-line">
             {((orders ?? []) as unknown as Order[]).map((o) => (
               <div key={o.id} className="flex items-center gap-4 px-5 py-3">
                 <div className="flex-1 min-w-0">
-                  <p className="text-white/80 text-sm truncate">
+                  <p className="text-ink text-sm truncate">
                     {o.courses?.title ?? "Course"} {o.is_renewal ? "· monthly renewal" : "· first payment"}
                   </p>
-                  {o.paid_at && <LocalTime iso={o.paid_at} format={DATE} className="text-white/30 text-xs" />}
+                  {o.paid_at && <LocalTime iso={o.paid_at} format={DATE} className="text-ink-subtle text-xs" />}
                 </div>
-                <span className="text-white text-sm font-medium">
+                <span className="text-ink text-sm font-medium">
                   {formatMoney(o.amount_paid ?? o.amount, o.currency)}
                 </span>
-                {o.status === "refunded" && <span className="text-xs text-[#3da3bc]">Refunded</span>}
+                {o.status === "refunded" && <span className="text-xs text-accent-500">Refunded</span>}
               </div>
             ))}
           </div>
@@ -165,10 +165,10 @@ export default async function BillingPage() {
 
 function StatusBadge({ status, covers }: { status: Sub["status"]; covers: boolean }) {
   const styles: Record<Sub["status"], string> = {
-    active: "bg-green-500/15 text-green-400",
-    past_due: "bg-[#ffbd59]/15 text-[#ffbd59]",
-    cancelled: covers ? "bg-white/10 text-white/60" : "bg-white/10 text-white/40",
-    expired: "bg-white/10 text-white/40",
+    active: "bg-green-50 text-green-700",
+    past_due: "bg-surface-amber text-secondary-700",
+    cancelled: covers ? "bg-surface-line text-ink-muted" : "bg-surface-line text-ink-subtle",
+    expired: "bg-surface-line text-ink-subtle",
   };
   const label = { active: "Active", past_due: "Payment due", cancelled: "Cancelled", expired: "Ended" }[status];
   return <span className={`text-xs font-semibold px-3 py-1 rounded-full ${styles[status]}`}>{label}</span>;

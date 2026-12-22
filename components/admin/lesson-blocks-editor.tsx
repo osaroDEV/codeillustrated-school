@@ -107,17 +107,17 @@ export function LessonBlocksEditor({
     });
   }
 
-  const iconButton = "p-1.5 rounded-lg text-white/40 hover:text-white hover:bg-white/10 disabled:opacity-30 disabled:hover:bg-transparent";
+  const iconButton = "p-1.5 rounded-lg text-ink-subtle hover:text-ink hover:bg-surface-mist disabled:opacity-30 disabled:hover:bg-transparent";
 
   return (
     <div className="space-y-2">
       {blocks.map((b, i) => {
         const Icon = ICON[b.kind];
         return (
-          <div key={b.key} data-block={b.kind} className="border border-white/[0.08] rounded-xl p-3 bg-white/[0.02]">
+          <div key={b.key} data-block={b.kind} className="border border-surface-line rounded-xl p-3 bg-surface-mist/60">
             <div className="flex items-center gap-2 mb-2">
-              <Icon className="w-3.5 h-3.5 text-[#3da3bc]" />
-              <span className="flex-1 text-xs text-white/60">{LABEL[b.kind]}</span>
+              <Icon className="w-3.5 h-3.5 text-accent-500" />
+              <span className="flex-1 text-xs text-ink-muted">{LABEL[b.kind]}</span>
               <button type="button" aria-label="Move block up" disabled={i === 0} onClick={() => move(i, -1)} className={iconButton}>
                 <ArrowUp className="w-3 h-3" />
               </button>
@@ -151,7 +151,7 @@ export function LessonBlocksEditor({
                   className={inputClass}
                 />
                 <input aria-label="Video caption" value={b.title} onChange={(e) => patch(b.key, { title: e.target.value })} placeholder="Caption (optional)" className={inputClass} />
-                <p className="text-white/30 text-[11px]">YouTube and Vimeo play inside the lesson. Other links open in a new tab.</p>
+                <p className="text-ink-subtle text-[11px]">YouTube and Vimeo play inside the lesson. Other links open in a new tab.</p>
               </div>
             )}
 
@@ -175,7 +175,7 @@ export function LessonBlocksEditor({
             {b.kind === "file" && (
               <div className="space-y-2">
                 <div className="flex items-center gap-3 flex-wrap">
-                  {b.file_path && <span className="text-white/70 text-xs">{storedFileName(b.file_path)}</span>}
+                  {b.file_path && <span className="text-ink text-xs">{storedFileName(b.file_path)}</span>}
                   <FileUpload
                     scope="lessons"
                     label={b.file_path ? "Replace file" : "Upload file (up to 50 MB)"}
@@ -202,8 +202,8 @@ export function LessonBlocksEditor({
 
 function RequiredTick({ block, patch }: { block: DraftBlock; patch: (fields: Partial<DraftBlock>) => void }) {
   return (
-    <label className="flex items-center gap-1.5 text-xs text-white/60">
-      <input type="checkbox" checked={block.is_required} onChange={(e) => patch({ is_required: e.target.checked })} className="accent-[#3da3bc]" />
+    <label className="flex items-center gap-1.5 text-xs text-ink-muted">
+      <input type="checkbox" checked={block.is_required} onChange={(e) => patch({ is_required: e.target.checked })} className="accent-accent-500" />
       Required to complete the course
     </label>
   );
@@ -220,16 +220,16 @@ function QuizFields({ block, patch }: { block: DraftBlock; patch: (fields: Parti
         <input aria-label="Pass mark" type="number" min="1" max="100" value={block.pass_mark} onChange={(e) => patch({ pass_mark: e.target.value })} placeholder="Pass %" className={inputClass} />
       </div>
       {block.quiz.map((q, i) => (
-        <div key={i} data-question className="border border-white/[0.06] rounded-lg p-2 space-y-1.5">
+        <div key={i} data-question className="border border-surface-line rounded-lg p-2 space-y-1.5">
           <div className="flex items-center gap-2">
             <input aria-label={`Question ${i + 1}`} value={q.question} onChange={(e) => setQuestion(i, { question: e.target.value })} placeholder={`Question ${i + 1}`} className={inputClass} />
-            <button type="button" aria-label="Remove question" disabled={block.quiz.length === 1} onClick={() => patch({ quiz: block.quiz.filter((_, x) => x !== i) })} className="p-1.5 text-white/40 hover:text-white disabled:opacity-30">
+            <button type="button" aria-label="Remove question" disabled={block.quiz.length === 1} onClick={() => patch({ quiz: block.quiz.filter((_, x) => x !== i) })} className="p-1.5 text-ink-subtle hover:text-ink disabled:opacity-30">
               <Trash2 className="w-3 h-3" />
             </button>
           </div>
           {q.options.map((option, o) => (
             <div key={o} className="flex items-center gap-2 pl-2">
-              <input type="radio" aria-label={`Answer ${o + 1} is correct`} name={`${block.key}-${i}`} checked={q.correct === o} onChange={() => setQuestion(i, { correct: o })} className="accent-[#3da3bc]" />
+              <input type="radio" aria-label={`Answer ${o + 1} is correct`} name={`${block.key}-${i}`} checked={q.correct === o} onChange={() => setQuestion(i, { correct: o })} className="accent-accent-500" />
               <input
                 aria-label={`Answer ${o + 1}`}
                 value={option}
@@ -242,13 +242,13 @@ function QuizFields({ block, patch }: { block: DraftBlock; patch: (fields: Parti
                 aria-label="Remove answer"
                 disabled={q.options.length === 2}
                 onClick={() => setQuestion(i, { options: q.options.filter((_, y) => y !== o), correct: q.correct === o ? 0 : q.correct > o ? q.correct - 1 : q.correct })}
-                className="p-1.5 text-white/40 hover:text-white disabled:opacity-30"
+                className="p-1.5 text-ink-subtle hover:text-ink disabled:opacity-30"
               >
                 <Trash2 className="w-3 h-3" />
               </button>
             </div>
           ))}
-          <button type="button" disabled={q.options.length >= 8} onClick={() => setQuestion(i, { options: [...q.options, ""] })} className="pl-2 text-xs text-white/40 hover:text-white disabled:opacity-30">
+          <button type="button" disabled={q.options.length >= 8} onClick={() => setQuestion(i, { options: [...q.options, ""] })} className="pl-2 text-xs text-ink-subtle hover:text-ink disabled:opacity-30">
             + Add answer
           </button>
         </div>

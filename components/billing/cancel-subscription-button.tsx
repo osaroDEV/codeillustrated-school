@@ -30,12 +30,12 @@ export function CancelSubscriptionButton({ id }: { id: string }) {
       <button
         onClick={cancel}
         disabled={busy}
-        className="flex items-center gap-2 text-sm text-white/50 hover:text-red-400 border border-white/10 hover:border-red-500/30 px-4 py-2 rounded-xl transition-all disabled:opacity-60"
+        className="flex items-center gap-2 text-sm text-ink-muted hover:text-red-600 border border-surface-line hover:border-red-200 px-4 py-2 rounded-xl transition-all disabled:opacity-60"
       >
         {busy && <Loader2 className="w-3.5 h-3.5 animate-spin" />}
         Cancel subscription
       </button>
-      {error && <p className="text-red-400 text-xs mt-2">{error}</p>}
+      {error && <p className="text-red-600 text-xs mt-2">{error}</p>}
     </div>
   );
 }

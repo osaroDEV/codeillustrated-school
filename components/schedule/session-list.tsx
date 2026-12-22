@@ -7,9 +7,9 @@ import { joinState, JOIN_OPENS_BEFORE_MIN } from "@/lib/schedule";
 import type { LearnerSession } from "@/lib/cohorts";
 
 const ATTENDANCE_LABEL = {
-  present: { text: "Attended", className: "text-green-400", Icon: CheckCircle2 },
-  late: { text: "Attended (late)", className: "text-[#ffbd59]", Icon: Clock },
-  absent: { text: "Missed", className: "text-red-400", Icon: XCircle },
+  present: { text: "Attended", className: "text-green-700", Icon: CheckCircle2 },
+  late: { text: "Attended (late)", className: "text-secondary-700", Icon: Clock },
+  absent: { text: "Missed", className: "text-red-600", Icon: XCircle },
 } as const;
 
 /** Re-renders every 30 s so Join buttons open and close on time. */
@@ -36,7 +36,7 @@ export function UpcomingSessions({
 
   if (upcoming.length === 0) {
     return (
-      <div className="bg-white/[0.04] border border-white/[0.08] rounded-2xl p-6 text-center text-white/40 text-sm">
+      <div className="bg-white border border-surface-line rounded-2xl p-6 text-center text-ink-subtle text-sm">
         No upcoming classes scheduled.
       </div>
     );
@@ -49,23 +49,23 @@ export function UpcomingSessions({
         return (
           <div
             key={s.id}
-            className="flex items-center gap-4 p-4 bg-white/[0.04] border border-white/[0.08] rounded-2xl"
+            className="flex items-center gap-4 p-4 bg-white border border-surface-line rounded-2xl"
           >
-            <div className="w-10 h-10 rounded-xl bg-[#1a596c]/20 flex items-center justify-center flex-shrink-0">
-              <Video className="w-4 h-4 text-[#3da3bc]" />
+            <div className="w-10 h-10 rounded-xl bg-surface-teal flex items-center justify-center flex-shrink-0">
+              <Video className="w-4 h-4 text-accent-500" />
             </div>
             <div className="flex-1 min-w-0">
-              <p className="text-white text-sm font-semibold truncate">
+              <p className="text-ink text-sm font-semibold truncate">
                 {s.title || courseTitles[s.course_id] || "Live class"}
               </p>
-              <p className="text-white/40 text-xs truncate">
-                <LocalTime iso={s.starts_at} className="text-[#ffbd59]" /> · {s.duration_min} min · {s.cohort_name}
+              <p className="text-ink-subtle text-xs truncate">
+                <LocalTime iso={s.starts_at} className="text-secondary-700" /> · {s.duration_min} min · {s.cohort_name}
               </p>
             </div>
             {s.locked ? (
               <a
                 href="/dashboard/billing"
-                className="flex-shrink-0 text-[#ffbd59] text-xs border border-[#ffbd59]/30 px-3 py-2 rounded-xl hover:bg-[#ffbd59]/10"
+                className="flex-shrink-0 text-secondary-700 text-xs border border-surface-amber-line px-3 py-2 rounded-xl hover:bg-surface-amber"
               >
                 Renew to join
               </a>
@@ -74,13 +74,13 @@ export function UpcomingSessions({
                 href={`/api/sessions/${s.id}/join`}
                 target="_blank"
                 rel="noopener"
-                className="flex-shrink-0 bg-[#c31d24] hover:bg-[#b01a20] text-white text-xs font-semibold px-4 py-2 rounded-xl transition-colors"
+                className="flex-shrink-0 bg-primary-500 hover:bg-primary-700 text-white text-xs font-semibold px-4 py-2 rounded-full transition-colors"
               >
                 Join now
               </a>
             ) : (
               <span
-                className="flex-shrink-0 text-white/30 text-xs border border-white/10 px-3 py-2 rounded-xl"
+                className="flex-shrink-0 text-ink-subtle text-xs border border-surface-line px-3 py-2 rounded-xl"
                 title={`The Join button appears ${JOIN_OPENS_BEFORE_MIN} minutes before class`}
               >
                 {state === "open" ? "Link coming soon" : `Opens ${JOIN_OPENS_BEFORE_MIN} min before`}
@@ -105,7 +105,7 @@ export function PastSessions({
 
   if (past.length === 0) {
     return (
-      <div className="bg-white/[0.04] border border-white/[0.08] rounded-2xl p-6 text-center text-white/40 text-sm">
+      <div className="bg-white border border-surface-line rounded-2xl p-6 text-center text-ink-subtle text-sm">
         Past classes and their recordings will appear here.
       </div>
     );
@@ -118,13 +118,13 @@ export function PastSessions({
         return (
           <div
             key={s.id}
-            className="flex items-center gap-4 px-4 py-3 bg-white/[0.02] border border-white/[0.06] rounded-xl"
+            className="flex items-center gap-4 px-4 py-3 bg-surface-mist/60 border border-surface-line rounded-xl"
           >
             <div className="flex-1 min-w-0">
-              <p className="text-white/80 text-sm truncate">
+              <p className="text-ink text-sm truncate">
                 {s.title || courseTitles[s.course_id] || "Live class"}
               </p>
-              <p className="text-white/30 text-xs">
+              <p className="text-ink-subtle text-xs">
                 <LocalTime iso={s.starts_at} /> · {s.cohort_name}
               </p>
             </div>
@@ -138,12 +138,12 @@ export function PastSessions({
                 href={s.recording_url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-1.5 text-[#3da3bc] hover:text-white text-xs font-medium flex-shrink-0"
+                className="flex items-center gap-1.5 text-accent-500 hover:text-ink text-xs font-medium flex-shrink-0"
               >
                 <PlayCircle className="w-4 h-4" /> Recording
               </a>
             ) : (
-              <span className="text-white/20 text-xs flex-shrink-0">{s.locked ? "Renew to watch" : "No recording"}</span>
+              <span className="text-ink-subtle/40 text-xs flex-shrink-0">{s.locked ? "Renew to watch" : "No recording"}</span>
             )}
           </div>
         );
