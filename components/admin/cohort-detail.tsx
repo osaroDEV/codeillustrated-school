@@ -48,16 +48,16 @@ export function CohortDetail(props: Props) {
   return (
     <div className="space-y-8">
       <div>
-        <Link href="/admin/cohorts" className="inline-flex items-center gap-1.5 text-white/40 hover:text-white text-xs mb-3">
+        <Link href="/admin/cohorts" className="inline-flex items-center gap-1.5 text-ink-subtle hover:text-ink text-xs mb-3">
           <ArrowLeft className="w-3.5 h-3.5" /> All cohorts
         </Link>
         <div className="flex items-center gap-2 flex-wrap">
-          <h1 className="text-2xl font-bold text-white">{cohort.name}</h1>
+          <h1 className="font-heading text-2xl font-extrabold tracking-tight text-ink">{cohort.name}</h1>
           <span className={`text-[10px] font-medium px-2 py-0.5 rounded-full capitalize ${STATUS_BADGE[cohort.status]}`}>
             {cohort.status}
           </span>
         </div>
-        <p className="text-white/40 text-sm mt-1">
+        <p className="text-ink-subtle text-sm mt-1">
           {courseTitle} · {members.length}
           {cohort.capacity ? ` / ${cohort.capacity}` : ""} learners
         </p>
@@ -124,7 +124,7 @@ function CohortSettings({ cohort, staff }: Props) {
               label="Meeting link"
               value={
                 cohort.meeting_url ? (
-                  <a href={cohort.meeting_url} target="_blank" rel="noopener noreferrer" className="text-[#3da3bc] hover:text-white break-all">
+                  <a href={cohort.meeting_url} target="_blank" rel="noopener noreferrer" className="text-accent-500 hover:text-ink break-all">
                     {cohort.meeting_url}
                   </a>
                 ) : (
@@ -154,16 +154,16 @@ function CohortSettings({ cohort, staff }: Props) {
       </Field>
       <Field label="Status" id="c-status">
         <select id="c-status" value={form.status} onChange={set("status")} className={inputClass}>
-          <option value="planned" className="bg-[#0d0d14]">Planned</option>
-          <option value="running" className="bg-[#0d0d14]">Running</option>
-          <option value="finished" className="bg-[#0d0d14]">Finished</option>
+          <option value="planned" className="bg-white">Planned</option>
+          <option value="running" className="bg-white">Running</option>
+          <option value="finished" className="bg-white">Finished</option>
         </select>
       </Field>
       <Field label="Instructor" id="c-instructor">
         <select id="c-instructor" value={form.instructor_id} onChange={set("instructor_id")} className={inputClass}>
-          <option value="" className="bg-[#0d0d14]">Not assigned</option>
+          <option value="" className="bg-white">Not assigned</option>
           {staff.map((s) => (
-            <option key={s.id} value={s.id} className="bg-[#0d0d14]">{s.name}</option>
+            <option key={s.id} value={s.id} className="bg-white">{s.name}</option>
           ))}
         </select>
       </Field>
@@ -184,7 +184,7 @@ function CohortSettings({ cohort, staff }: Props) {
         <button type="submit" disabled={saving} className={primaryButtonClass}>
           {saving ? <Loader2 className="w-4 h-4 animate-spin" /> : <Check className="w-4 h-4" />} Save
         </button>
-        <button type="button" onClick={() => setEditing(false)} className="text-white/40 hover:text-white text-sm px-4">
+        <button type="button" onClick={() => setEditing(false)} className="text-ink-subtle hover:text-ink text-sm px-4">
           Cancel
         </button>
       </div>
@@ -212,8 +212,8 @@ function Members({ cohort, members, unassigned, isAdmin }: Props) {
 
   return (
     <section>
-      <h2 className="text-white font-semibold mb-3 flex items-center gap-2">
-        <Users className="w-4 h-4 text-[#3da3bc]" /> Learners
+      <h2 className="text-ink font-semibold mb-3 flex items-center gap-2">
+        <Users className="w-4 h-4 text-accent-500" /> Learners
       </h2>
 
       {isAdmin && (
@@ -227,7 +227,7 @@ function Members({ cohort, members, unassigned, isAdmin }: Props) {
                 className={`${inputClass} sm:max-w-sm`}
               >
                 {unassigned.map((m) => (
-                  <option key={m.enrollment_id} value={m.enrollment_id} className="bg-[#0d0d14]">
+                  <option key={m.enrollment_id} value={m.enrollment_id} className="bg-white">
                     {m.name}{m.email && m.email !== m.name ? ` (${m.email})` : ""}
                   </option>
                 ))}
@@ -243,7 +243,7 @@ function Members({ cohort, members, unassigned, isAdmin }: Props) {
               </button>
             </>
           ) : (
-            <p className="text-white/30 text-xs">
+            <p className="text-ink-subtle text-xs">
               Everyone enrolled in this course is already in a cohort. Enrol learners from the Learners page first.
             </p>
           )}
@@ -253,16 +253,16 @@ function Members({ cohort, members, unassigned, isAdmin }: Props) {
       {error && <div className={`${errorClass} mb-3`}>{error}</div>}
 
       {members.length === 0 ? (
-        <div className="text-center py-8 text-white/30 text-sm border border-white/[0.08] rounded-2xl">
+        <div className="text-center py-8 text-ink-subtle text-sm border border-surface-line rounded-2xl">
           No learners in this cohort yet.
         </div>
       ) : (
-        <div className={`${cardClass} divide-y divide-white/[0.06]`}>
+        <div className={`${cardClass} divide-y divide-surface-line`}>
           {members.map((m) => (
             <div key={m.enrollment_id} className="flex items-center gap-3 px-4 py-3">
               <div className="flex-1 min-w-0">
-                <p className="text-white text-sm truncate">{m.name}</p>
-                {m.email && m.email !== m.name && <p className="text-white/40 text-xs truncate">{m.email}</p>}
+                <p className="text-ink text-sm truncate">{m.name}</p>
+                {m.email && m.email !== m.name && <p className="text-ink-subtle text-xs truncate">{m.email}</p>}
               </div>
               {isAdmin && (
                 <button
@@ -335,17 +335,17 @@ function ScheduleSessions({ cohort, lessons }: Props) {
 
   return (
     <section>
-      <h2 className="text-white font-semibold mb-3 flex items-center gap-2">
-        <CalendarPlus className="w-4 h-4 text-[#ffbd59]" /> Schedule classes
+      <h2 className="text-ink font-semibold mb-3 flex items-center gap-2">
+        <CalendarPlus className="w-4 h-4 text-secondary-700" /> Schedule classes
       </h2>
       <form onSubmit={create} className={`${cardClass} p-5 space-y-4`}>
-        <div className="flex gap-1 bg-white/[0.04] border border-white/[0.08] rounded-xl p-1 w-fit">
+        <div className="flex gap-1 bg-white border border-surface-line rounded-xl p-1 w-fit">
           {(["weekly", "single"] as const).map((m) => (
             <button
               key={m}
               type="button"
               onClick={() => setMode(m)}
-              className={`px-4 py-1.5 rounded-lg text-xs font-medium ${mode === m ? "bg-white/10 text-white" : "text-white/40 hover:text-white"}`}
+              className={`px-4 py-1.5 rounded-lg text-xs font-medium ${mode === m ? "bg-surface-line text-ink" : "text-ink-subtle hover:text-ink"}`}
             >
               {m === "weekly" ? "Weekly schedule" : "One session"}
             </button>
@@ -377,8 +377,8 @@ function ScheduleSessions({ cohort, lessons }: Props) {
                     onClick={() => toggleDay(d)}
                     className={`px-3 py-1.5 rounded-lg text-xs font-medium border transition-all ${
                       weekdays.includes(d)
-                        ? "bg-[#1a596c]/40 border-[#3da3bc]/50 text-white"
-                        : "border-white/10 text-white/40 hover:text-white"
+                        ? "bg-surface-teal border-accent-500 text-ink"
+                        : "border-surface-line text-ink-subtle hover:text-ink"
                     }`}
                   >
                     {label}
@@ -400,9 +400,9 @@ function ScheduleSessions({ cohort, lessons }: Props) {
             </Field>
             <Field label="Lesson (optional)" id="s-lesson">
               <select id="s-lesson" value={lessonId} onChange={(e) => setLessonId(e.target.value)} className={inputClass}>
-                <option value="" className="bg-[#0d0d14]">None</option>
+                <option value="" className="bg-white">None</option>
                 {lessons.map((l) => (
-                  <option key={l.id} value={l.id} className="bg-[#0d0d14]">{l.title}</option>
+                  <option key={l.id} value={l.id} className="bg-white">{l.title}</option>
                 ))}
               </select>
             </Field>
@@ -410,13 +410,13 @@ function ScheduleSessions({ cohort, lessons }: Props) {
         )}
 
         {mode === "weekly" && starts.length > 0 && (
-          <p className="text-white/40 text-xs">
+          <p className="text-ink-subtle text-xs">
             {starts.length} classes from <LocalTime iso={starts[0].toISOString()} /> to{" "}
             <LocalTime iso={starts[starts.length - 1].toISOString()} />.
           </p>
         )}
         {error && <div className={errorClass}>{error}</div>}
-        {done && <p className="text-green-400 text-sm">{done}</p>}
+        {done && <p className="text-green-700 text-sm">{done}</p>}
 
         <button type="submit" disabled={saving || starts.length === 0} className={primaryButtonClass}>
           {saving ? <Loader2 className="w-4 h-4 animate-spin" /> : <CalendarPlus className="w-4 h-4" />}
@@ -435,11 +435,11 @@ function SessionList(props: Props) {
 
   return (
     <section>
-      <h2 className="text-white font-semibold mb-3 flex items-center gap-2">
-        <Video className="w-4 h-4 text-[#c31d24]" /> Classes ({sessions.length})
+      <h2 className="text-ink font-semibold mb-3 flex items-center gap-2">
+        <Video className="w-4 h-4 text-primary-500" /> Classes ({sessions.length})
       </h2>
       {sessions.length === 0 ? (
-        <div className="text-center py-8 text-white/30 text-sm border border-white/[0.08] rounded-2xl">
+        <div className="text-center py-8 text-ink-subtle text-sm border border-surface-line rounded-2xl">
           No classes scheduled yet.
         </div>
       ) : (
@@ -525,19 +525,19 @@ function SessionRow({
 
   return (
     <div className={`${cardClass} overflow-hidden`}>
-      <button onClick={onToggle} className="w-full flex items-center gap-4 px-4 py-3 text-left hover:bg-white/[0.02]">
+      <button onClick={onToggle} className="w-full flex items-center gap-4 px-4 py-3 text-left hover:bg-surface-mist/60">
         <div className="flex-1 min-w-0">
-          <p className="text-white text-sm">
-            <LocalTime iso={session.starts_at} /> <span className="text-white/30">· {session.duration_min} min</span>
+          <p className="text-ink text-sm">
+            <LocalTime iso={session.starts_at} /> <span className="text-ink-subtle">· {session.duration_min} min</span>
           </p>
-          <p className="text-white/40 text-xs truncate">
+          <p className="text-ink-subtle text-xs truncate">
             {session.title || lesson?.title || "Live class"}
-            {state === "open" && <span className="ml-2 text-green-400">● Live now</span>}
+            {state === "open" && <span className="ml-2 text-green-700">● Live now</span>}
           </p>
         </div>
-        <span className="hidden sm:flex items-center gap-3 text-xs text-white/40">
-          {session.recording_url && <span className="text-[#3da3bc]">Recording</span>}
-          {session.recording_url && session.shared_with_self_paced && <span className="text-[#ffbd59]">Shared</span>}
+        <span className="hidden sm:flex items-center gap-3 text-xs text-ink-subtle">
+          {session.recording_url && <span className="text-accent-500">Recording</span>}
+          {session.recording_url && session.shared_with_self_paced && <span className="text-secondary-700">Shared</span>}
           {state !== "upcoming" && (
             <span>
               {markedCount}/{members.length} marked
@@ -547,7 +547,7 @@ function SessionRow({
       </button>
 
       {open && (
-        <div className="border-t border-white/[0.06] p-4 space-y-5">
+        <div className="border-t border-surface-line p-4 space-y-5">
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <Field label="Recording link" id={`rec-${session.id}`}>
               <input id={`rec-${session.id}`} type="url" value={recording} onChange={(e) => setRecording(e.target.value)} placeholder="https://…" className={inputClass} />
@@ -558,17 +558,17 @@ function SessionRow({
           </div>
           {isAdmin && (
             <div>
-              <label className="flex items-center gap-2 text-sm text-white/70">
+              <label className="flex items-center gap-2 text-sm text-ink">
                 <input
                   type="checkbox"
                   checked={shared && recording.trim() !== ""}
                   disabled={recording.trim() === ""}
                   onChange={(e) => setShared(e.target.checked)}
-                  className="accent-[#3da3bc]"
+                  className="accent-accent-500"
                 />
                 Share recording with self-paced subscribers
               </label>
-              <p className="text-white/30 text-[11px] mt-1">Only share if everyone on the recording, or their parents, has agreed.</p>
+              <p className="text-ink-subtle text-[11px] mt-1">Only share if everyone on the recording, or their parents, has agreed.</p>
             </div>
           )}
           <div className="flex gap-2 flex-wrap">
@@ -579,7 +579,7 @@ function SessionRow({
               <ExternalLink className="w-3.5 h-3.5" /> Open meeting
             </a>
             {isAdmin && (
-              <button onClick={remove} className={`${secondaryButtonClass} hover:text-red-400`}>
+              <button onClick={remove} className={`${secondaryButtonClass} hover:text-red-600`}>
                 <Trash2 className="w-3.5 h-3.5" /> Delete class
               </button>
             )}
@@ -587,26 +587,26 @@ function SessionRow({
 
           <div>
             <div className="flex items-center justify-between gap-2 mb-2 flex-wrap">
-              <span className="text-white/60 text-xs font-medium uppercase tracking-wider flex items-center gap-1.5">
-                <ClipboardCheck className="w-3.5 h-3.5 text-[#ffbd59]" /> Attendance
+              <span className="text-ink-muted text-xs font-medium uppercase tracking-wider flex items-center gap-1.5">
+                <ClipboardCheck className="w-3.5 h-3.5 text-secondary-700" /> Attendance
               </span>
               {members.length > 0 && (
                 <div className="flex gap-1.5">
-                  <button onClick={() => markAll("present")} className="text-[11px] text-white/40 hover:text-green-400">All present</button>
-                  <span className="text-white/20">·</span>
-                  <button onClick={() => markAll("absent")} className="text-[11px] text-white/40 hover:text-red-400">All absent</button>
+                  <button onClick={() => markAll("present")} className="text-[11px] text-ink-subtle hover:text-green-700">All present</button>
+                  <span className="text-ink-subtle/40">·</span>
+                  <button onClick={() => markAll("absent")} className="text-[11px] text-ink-subtle hover:text-red-600">All absent</button>
                 </div>
               )}
             </div>
             {members.length === 0 ? (
-              <p className="text-white/30 text-xs">No learners in this cohort.</p>
+              <p className="text-ink-subtle text-xs">No learners in this cohort.</p>
             ) : (
               <div className="space-y-1.5">
                 {members.map((m) => {
                   const current = m.user_id in draft ? draft[m.user_id] : marks[m.user_id] ?? null;
                   return (
                     <div key={m.user_id} className="flex items-center justify-between gap-3">
-                      <span className="text-white/70 text-sm truncate">{m.name}</span>
+                      <span className="text-ink text-sm truncate">{m.name}</span>
                       <div className="flex gap-1">
                         {(["present", "late", "absent"] as const).map((st) => (
                           <button
@@ -617,11 +617,11 @@ function SessionRow({
                             className={`px-2.5 py-1 rounded-lg text-[11px] font-medium border capitalize transition-all ${
                               current === st
                                 ? st === "present"
-                                  ? "bg-green-500/20 border-green-500/40 text-green-400"
+                                  ? "bg-green-50 border-green-200 text-green-700"
                                   : st === "late"
-                                  ? "bg-[#ffbd59]/20 border-[#ffbd59]/40 text-[#ffbd59]"
-                                  : "bg-red-500/20 border-red-500/40 text-red-400"
-                                : "border-white/10 text-white/30 hover:text-white"
+                                  ? "bg-surface-amber border-surface-amber-line text-secondary-700"
+                                  : "bg-red-100 border-red-200 text-red-600"
+                                : "border-surface-line text-ink-subtle hover:text-ink"
                             }`}
                           >
                             {st}
@@ -643,7 +643,7 @@ function SessionRow({
           </div>
 
           {error && <div className={errorClass}>{error}</div>}
-          {saved && <p className="text-green-400 text-sm">{saved}</p>}
+          {saved && <p className="text-green-700 text-sm">{saved}</p>}
         </div>
       )}
     </div>
@@ -664,8 +664,8 @@ function Field({ label, id, children }: { label: string; id: string; children: R
 function Detail({ label, value }: { label: string; value: React.ReactNode }) {
   return (
     <div>
-      <dt className="text-white/40 text-xs">{label}</dt>
-      <dd className="text-white/80">{value}</dd>
+      <dt className="text-ink-subtle text-xs">{label}</dt>
+      <dd className="text-ink">{value}</dd>
     </div>
   );
 }

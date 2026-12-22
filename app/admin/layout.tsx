@@ -13,7 +13,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
   const { role } = await requireStaff();
 
   return (
-    <div className="min-h-screen bg-[#0a0a0f] text-white antialiased">
+    <div className="min-h-screen bg-surface-mist text-ink antialiased">
       <AdminShell role={role}>{children}</AdminShell>
     </div>
   );

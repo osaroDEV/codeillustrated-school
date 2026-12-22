@@ -34,15 +34,15 @@ export function GettingStarted() {
   return (
     <section
       aria-labelledby="getting-started-title"
-      className="relative overflow-hidden rounded-2xl border border-[#ffbd59]/20 bg-gradient-to-br from-[#ffbd59]/[0.07] via-white/[0.03] to-[#1a596c]/[0.12] p-6 sm:p-7"
+      className="relative overflow-hidden rounded-2xl border border-surface-amber-line bg-gradient-to-br from-surface-amber via-white to-surface-teal p-6 sm:p-7"
     >
-      <div aria-hidden className="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full bg-[#c31d24]/15 blur-3xl" />
+      <div aria-hidden className="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full bg-surface-crimson blur-3xl" />
       <div className="relative">
-        <p className="mb-1 text-xs font-semibold uppercase tracking-[0.14em] text-[#ffbd59]">Getting started</p>
-        <h2 id="getting-started-title" className="text-xl font-bold text-white">
+        <p className="mb-1 text-xs font-semibold uppercase tracking-[0.14em] text-secondary-700">Getting started</p>
+        <h2 id="getting-started-title" className="text-xl font-bold text-ink">
           Let&apos;s find your first course
         </h2>
-        <p className="mt-1 text-sm text-white/50">
+        <p className="mt-1 text-sm text-ink-muted">
           {steps.filter((s) => s.done).length} of {steps.length} steps done
         </p>
 
@@ -52,30 +52,30 @@ export function GettingStarted() {
               <span
                 className={`mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-xs font-bold ${
                   step.done
-                    ? "bg-green-500/20 text-green-400"
+                    ? "bg-green-500/20 text-green-700"
                     : i === next
-                      ? "bg-[#ffbd59] text-[#0a0a0f]"
-                      : "border border-white/15 text-white/40"
+                      ? "bg-secondary-400 text-ink"
+                      : "border border-accent-200 text-ink-subtle"
                 }`}
               >
                 {step.done ? <Check className="h-4 w-4" /> : i + 1}
               </span>
               <div className="min-w-0">
-                <p className={`text-sm font-semibold ${step.done ? "text-white/45 line-through decoration-white/20" : "text-white"}`}>
+                <p className={`text-sm font-semibold ${step.done ? "text-ink-muted line-through decoration-ink/20" : "text-ink"}`}>
                   {step.title}
                 </p>
-                {!step.done && <p className="mt-0.5 text-sm text-white/50">{step.body}</p>}
+                {!step.done && <p className="mt-0.5 text-sm text-ink-muted">{step.body}</p>}
                 {i === next && (
                   <div className="mt-3 flex flex-wrap gap-2">
                     <Link
                       href={COURSE_FINDER_PATH}
-                      className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#c31d24] to-[#e53535] px-4 py-2.5 text-sm font-semibold text-white shadow-lg shadow-[#c31d24]/25 transition-all hover:from-[#b01a20] hover:to-[#c31d24]"
+                      className="inline-flex items-center gap-2 rounded-full bg-primary-500 px-4 py-2.5 text-sm font-semibold text-white transition-all hover:bg-primary-700"
                     >
                       <Compass className="h-4 w-4" /> Find your course
                     </Link>
                     <Link
                       href="/courses"
-                      className="inline-flex items-center gap-2 rounded-xl border border-white/15 px-4 py-2.5 text-sm font-semibold text-white/80 transition-colors hover:bg-white/[0.06] hover:text-white"
+                      className="inline-flex items-center gap-2 rounded-xl border border-accent-200 px-4 py-2.5 text-sm font-semibold text-ink transition-colors hover:bg-surface-mist hover:text-ink"
                     >
                       Browse all courses <ArrowRight className="h-4 w-4" />
                     </Link>
@@ -94,13 +94,13 @@ export function GettingStarted() {
 export function AwaitingPlacement({ courseTitles }: { courseTitles: string[] }) {
   if (!courseTitles.length) return null;
   return (
-    <div className="flex gap-4 rounded-2xl border border-[#3da3bc]/25 bg-[#1a596c]/15 p-5">
-      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#1a596c]/30 text-[#7fd0e3]">
+    <div className="flex gap-4 rounded-2xl border border-accent-200 bg-surface-teal p-5">
+      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-surface-teal text-accent-600">
         <Hourglass className="h-4 w-4" />
       </span>
       <div className="min-w-0">
-        <p className="text-sm font-semibold text-white">You&apos;re in. We&apos;re placing you in a class.</p>
-        <p className="mt-0.5 text-sm text-white/55">
+        <p className="text-sm font-semibold text-ink">You&apos;re in. We&apos;re placing you in a class.</p>
+        <p className="mt-0.5 text-sm text-ink-muted">
           We&apos;ll email your class schedule for {courseTitles.join(" and ")} once you&apos;re placed. Your classes
           then appear under Schedule. Lessons you can open already are under My Courses.
         </p>

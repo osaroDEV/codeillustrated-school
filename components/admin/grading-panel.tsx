@@ -23,7 +23,7 @@ export function GradingPanel({ submissions, loadError }: { submissions: Submissi
             ["graded", `Graded (${graded.length})`],
           ] as const
         ).map(([key, label]) => (
-          <button key={key} onClick={() => setTab(key)} className={`text-sm px-4 py-2 rounded-xl transition-all ${tab === key ? "bg-white/10 text-white" : "text-white/40 hover:text-white"}`}>
+          <button key={key} onClick={() => setTab(key)} className={`text-sm px-4 py-2 rounded-xl transition-all ${tab === key ? "bg-surface-line text-ink" : "text-ink-subtle hover:text-ink"}`}>
             {label}
           </button>
         ))}
@@ -32,7 +32,7 @@ export function GradingPanel({ submissions, loadError }: { submissions: Submissi
       <div className="space-y-3">
         {shown.map((s) => <Submission key={s.id} submission={s} />)}
         {shown.length === 0 && !loadError && (
-          <div className="text-center py-12 text-white/30 text-sm border border-white/[0.08] rounded-2xl">
+          <div className="text-center py-12 text-ink-subtle text-sm border border-surface-line rounded-2xl">
             {tab === "waiting" ? "Nothing waiting to be graded." : "Nothing graded yet."}
           </div>
         )}
@@ -59,13 +59,13 @@ function Submission({ submission: s }: { submission: SubmissionRow }) {
 
   return (
     <article className={`${cardClass} p-5`}>
-      <p className="text-white font-semibold">{s.learner}</p>
-      <p className="text-white/40 text-xs mt-0.5">
+      <p className="text-ink font-semibold">{s.learner}</p>
+      <p className="text-ink-subtle text-xs mt-0.5">
         {s.course} · {s.lesson} · {s.assignment} · <LocalTime iso={s.submitted_at} />
       </p>
-      {s.body && <p className="text-white/80 text-sm mt-3 whitespace-pre-wrap break-words">{s.body}</p>}
+      {s.body && <p className="text-ink text-sm mt-3 whitespace-pre-wrap break-words">{s.body}</p>}
       {s.file_path && (
-        <a href={`/api/submissions/${s.id}/file`} className="inline-flex items-center gap-1.5 text-[#3da3bc] hover:text-white text-xs mt-3">
+        <a href={`/api/submissions/${s.id}/file`} className="inline-flex items-center gap-1.5 text-accent-500 hover:text-ink text-xs mt-3">
           <Paperclip className="w-3.5 h-3.5" /> {storedFileName(s.file_path)}
         </a>
       )}

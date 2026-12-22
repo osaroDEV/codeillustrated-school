@@ -31,7 +31,7 @@ export default async function DashboardLayout({
   const profile = await getProfile(user.id);
 
   return (
-    <div className="min-h-screen bg-[#0a0a0f] text-white antialiased">
+    <div className="min-h-screen bg-surface-mist text-ink antialiased">
       <DashboardSidebar
         userName={profile?.full_name || user.email?.split("@")[0]}
         userEmail={user.email}

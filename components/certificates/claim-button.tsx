@@ -34,7 +34,7 @@ export function ClaimCertificateButton({ courseId, price }: { courseId: string; 
       <button
         onClick={claim}
         disabled={busy}
-        className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold text-white bg-gradient-to-r from-[#c31d24] to-[#f5a623] hover:opacity-90 disabled:opacity-60"
+        className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-semibold text-white bg-primary-500 hover:bg-primary-700 disabled:opacity-60"
       >
         {busy ? <Loader2 className="w-4 h-4 animate-spin" /> : <Award className="w-4 h-4" />}
         {price ? (
@@ -45,7 +45,7 @@ export function ClaimCertificateButton({ courseId, price }: { courseId: string; 
           "Get your certificate"
         )}
       </button>
-      {error && <p className="text-red-400 text-xs mt-2">{error}</p>}
+      {error && <p className="text-red-600 text-xs mt-2">{error}</p>}
     </div>
   );
 }

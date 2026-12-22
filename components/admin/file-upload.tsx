@@ -56,7 +56,7 @@ export function FileUpload({
         {busy ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Upload className="w-3.5 h-3.5" />}
         {busy ? "Uploading…" : label}
       </button>
-      {error && <p className="text-red-400 text-xs mt-1.5">{error}</p>}
+      {error && <p className="text-red-600 text-xs mt-1.5">{error}</p>}
     </div>
   );
 }

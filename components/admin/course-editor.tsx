@@ -25,23 +25,23 @@ export function CourseEditor({ course }: { course: AdminCourse }) {
   return (
     <div className="space-y-8">
       <div>
-        <Link href="/admin/courses" className="inline-flex items-center gap-1.5 text-white/40 hover:text-white text-xs mb-3">
+        <Link href="/admin/courses" className="inline-flex items-center gap-1.5 text-ink-subtle hover:text-ink text-xs mb-3">
           <ArrowLeft className="w-3.5 h-3.5" /> All courses
         </Link>
         <div className="flex items-center gap-3 flex-wrap">
-          <h1 className="text-2xl font-bold text-white">{course.title}</h1>
+          <h1 className="font-heading text-2xl font-extrabold tracking-tight text-ink">{course.title}</h1>
           {course.is_published && (
             <a
               href={`/courses/${course.slug}`}
               target="_blank"
               rel="noopener"
-              className="inline-flex items-center gap-1 text-[#3da3bc] hover:text-white text-xs"
+              className="inline-flex items-center gap-1 text-accent-500 hover:text-ink text-xs"
             >
               View page <ExternalLink className="w-3 h-3" />
             </a>
           )}
         </div>
-        <p className="text-white/40 text-sm mt-1">/courses/{course.slug}</p>
+        <p className="text-ink-subtle text-sm mt-1">/courses/{course.slug}</p>
       </div>
       <CourseDetails course={course} />
       <Offerings course={course} />
@@ -117,7 +117,7 @@ function CourseDetails({ course }: { course: AdminCourse }) {
   return (
     <section>
       <div className="flex items-center justify-between mb-3 gap-2 flex-wrap">
-        <h2 className="text-white font-semibold">Details</h2>
+        <h2 className="text-ink font-semibold">Details</h2>
         <div className="flex gap-2">
           <button onClick={togglePublished} className={secondaryButtonClass}>
             {course.is_published ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
@@ -134,10 +134,10 @@ function CourseDetails({ course }: { course: AdminCourse }) {
         </Field>
         <Field label="Web address" id="d-slug" className="sm:col-span-3">
           <div className="flex items-center gap-2">
-            <span className="text-white/40 text-sm whitespace-nowrap">/courses/</span>
+            <span className="text-ink-subtle text-sm whitespace-nowrap">/courses/</span>
             <input id="d-slug" required value={form.slug} onChange={set("slug")} className={inputClass} />
           </div>
-          <p className="text-white/30 text-[11px] mt-1">
+          <p className="text-ink-subtle text-[11px] mt-1">
             Lowercase letters, numbers and dashes. If you change it, the old address redirects here.
             {course.course_slug_redirects.length > 0 &&
               ` Old addresses that redirect here: ${course.course_slug_redirects.map((r) => r.slug).join(", ")}.`}
@@ -161,7 +161,7 @@ function CourseDetails({ course }: { course: AdminCourse }) {
         <Field label="Icon" id="d-icon">
           <select id="d-icon" value={form.icon} onChange={set("icon")} className={inputClass}>
             {Object.keys(COURSE_ICONS).map((k) => (
-              <option key={k} value={k} className="bg-[#0d0d14]">{k}</option>
+              <option key={k} value={k} className="bg-white">{k}</option>
             ))}
           </select>
         </Field>
@@ -184,7 +184,7 @@ function CourseDetails({ course }: { course: AdminCourse }) {
           <button type="submit" disabled={saving} className={primaryButtonClass}>
             {saving ? <Loader2 className="w-4 h-4 animate-spin" /> : <Check className="w-4 h-4" />} Save details
           </button>
-          {saved && <span className="text-green-400 text-sm">Saved.</span>}
+          {saved && <span className="text-green-700 text-sm">Saved.</span>}
         </div>
         {error && <div className={`${errorClass} sm:col-span-3`}>{error}</div>}
       </form>
@@ -197,7 +197,7 @@ function CourseDetails({ course }: { course: AdminCourse }) {
 function Offerings({ course }: { course: AdminCourse }) {
   return (
     <section>
-      <h2 className="text-white font-semibold mb-3">Prices</h2>
+      <h2 className="text-ink font-semibold mb-3">Prices</h2>
       <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
         {(Object.keys(OFFERING_LABELS) as AdminOffering["kind"][]).map((kind) => (
           <OfferingCard key={kind} courseId={course.id} kind={kind} offering={course.offerings.find((o) => o.kind === kind)} />
@@ -248,9 +248,9 @@ function OfferingCard({
   return (
     <form onSubmit={save} className={`${cardClass} p-4 space-y-3`}>
       <div className="flex items-center justify-between">
-        <span className="text-white text-sm font-medium">{OFFERING_LABELS[kind]}</span>
-        <label className="flex items-center gap-1.5 text-xs text-white/50">
-          <input type="checkbox" checked={active} onChange={(e) => setActive(e.target.checked)} className="accent-[#3da3bc]" />
+        <span className="text-ink text-sm font-medium">{OFFERING_LABELS[kind]}</span>
+        <label className="flex items-center gap-1.5 text-xs text-ink-muted">
+          <input type="checkbox" checked={active} onChange={(e) => setActive(e.target.checked)} className="accent-accent-500" />
           On sale
         </label>
       </div>
@@ -262,7 +262,7 @@ function OfferingCard({
           <input id={`o-ngn-${kind}`} type="number" min="0" step="0.01" required value={ngn} onChange={(e) => setNgn(e.target.value)} className={inputClass} />
         </Field>
       </div>
-      <p className="text-white/30 text-[11px]">Prices are per month.</p>
+      <p className="text-ink-subtle text-[11px]">Prices are per month.</p>
       {selfPaced && (
         <>
           <div className="grid grid-cols-2 gap-2">
@@ -273,14 +273,14 @@ function OfferingCard({
               <input id="o-yearly-ngn" type="number" min="0" step="0.01" value={yearlyNgn} onChange={(e) => setYearlyNgn(e.target.value)} placeholder="Optional" className={inputClass} />
             </Field>
           </div>
-          <p className="text-white/30 text-[11px]">Lessons and shared recordings, no live classes. Leave both yearly prices empty to sell monthly only.</p>
+          <p className="text-ink-subtle text-[11px]">Lessons and shared recordings, no live classes. Leave both yearly prices empty to sell monthly only.</p>
         </>
       )}
       <div className="flex items-center gap-2">
         <button type="submit" disabled={saving} className={secondaryButtonClass}>
           {saving ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Check className="w-3.5 h-3.5" />} Save
         </button>
-        {saved && <span className="text-green-400 text-xs">Saved.</span>}
+        {saved && <span className="text-green-700 text-xs">Saved.</span>}
       </div>
       {error && <div className={errorClass}>{error}</div>}
     </form>
@@ -330,7 +330,7 @@ function Curriculum({ course }: { course: AdminCourse }) {
 
   return (
     <section>
-      <h2 className="text-white font-semibold mb-3">Curriculum</h2>
+      <h2 className="text-ink font-semibold mb-3">Curriculum</h2>
       {error && <div className={`${errorClass} mb-3`}>{error}</div>}
       <div className="space-y-4">
         {modules.map((m, i) => (
@@ -401,7 +401,7 @@ function ModuleCard({
   return (
     <div className={`${cardClass} p-4`}>
       <div className="flex items-center gap-2">
-        <span className="text-white/30 text-xs w-6">{index + 1}.</span>
+        <span className="text-ink-subtle text-xs w-6">{index + 1}.</span>
         {renaming ? (
           <form
             className="flex-1 flex gap-2"
@@ -414,7 +414,7 @@ function ModuleCard({
             <button type="submit" className={secondaryButtonClass}><Check className="w-3.5 h-3.5" /></button>
           </form>
         ) : (
-          <p className="flex-1 text-white font-medium">{module.title}</p>
+          <p className="flex-1 text-ink font-medium">{module.title}</p>
         )}
         <IconButton label="Move module up" disabled={first || busy} onClick={() => onMove(-1)}><ArrowUp className="w-3.5 h-3.5" /></IconButton>
         <IconButton label="Move module down" disabled={last || busy} onClick={() => onMove(1)}><ArrowDown className="w-3.5 h-3.5" /></IconButton>
@@ -525,22 +525,22 @@ function LessonRow({
   }
 
   return (
-    <div className="bg-white/[0.02] border border-white/[0.06] rounded-xl">
+    <div className="bg-surface-mist/60 border border-surface-line rounded-xl">
       <div className="flex items-center gap-2 px-3 py-2">
-        <p className={`flex-1 text-sm truncate ${lesson.is_published ? "text-white/80" : "text-white/30 line-through"}`}>
+        <p className={`flex-1 text-sm truncate ${lesson.is_published ? "text-ink" : "text-ink-subtle line-through"}`}>
           {lesson.title}
         </p>
-        <span className="text-[10px] text-white/30 uppercase">
+        <span className="text-[10px] text-ink-subtle uppercase">
           {[lesson.type === "live" ? "live" : null, `${lesson.lesson_blocks.length} block${lesson.lesson_blocks.length === 1 ? "" : "s"}`].filter(Boolean).join(" · ")}
         </span>
-        {lesson.is_preview && <span className="text-[10px] text-[#3da3bc]">preview</span>}
+        {lesson.is_preview && <span className="text-[10px] text-accent-500">preview</span>}
         <IconButton label="Move lesson up" disabled={first || busy} onClick={() => onMove(-1)}><ArrowUp className="w-3 h-3" /></IconButton>
         <IconButton label="Move lesson down" disabled={last || busy} onClick={() => onMove(1)}><ArrowDown className="w-3 h-3" /></IconButton>
         <IconButton label="Edit lesson" onClick={() => setEditing(!editing)}><Pencil className="w-3 h-3" /></IconButton>
         <IconButton label="Delete lesson" danger onClick={remove}><Trash2 className="w-3 h-3" /></IconButton>
       </div>
       {editing && (
-        <form onSubmit={save} className="border-t border-white/[0.06] p-3 grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <form onSubmit={save} className="border-t border-surface-line p-3 grid grid-cols-1 sm:grid-cols-3 gap-3">
           <Field label="Title" id={`l-title-${lesson.id}`} className="sm:col-span-3">
             <input id={`l-title-${lesson.id}`} required value={form.title} onChange={(e) => setForm({ ...form, title: e.target.value })} className={inputClass} />
           </Field>
@@ -551,17 +551,17 @@ function LessonRow({
             <p className={labelClass}>Lesson content</p>
             <LessonBlocksEditor blocks={blocks} onChange={setBlocks} />
           </div>
-          <div className="sm:col-span-3 flex items-center gap-5 text-xs text-white/60">
+          <div className="sm:col-span-3 flex items-center gap-5 text-xs text-ink-muted">
             <label className="flex items-center gap-1.5">
-              <input type="checkbox" checked={form.live} onChange={(e) => setForm({ ...form, live: e.target.checked })} className="accent-[#3da3bc]" />
+              <input type="checkbox" checked={form.live} onChange={(e) => setForm({ ...form, live: e.target.checked })} className="accent-accent-500" />
               Taught in a live class
             </label>
             <label className="flex items-center gap-1.5">
-              <input type="checkbox" checked={form.is_published} onChange={(e) => setForm({ ...form, is_published: e.target.checked })} className="accent-[#3da3bc]" />
+              <input type="checkbox" checked={form.is_published} onChange={(e) => setForm({ ...form, is_published: e.target.checked })} className="accent-accent-500" />
               Shown in curriculum
             </label>
             <label className="flex items-center gap-1.5">
-              <input type="checkbox" checked={form.is_preview} onChange={(e) => setForm({ ...form, is_preview: e.target.checked })} className="accent-[#3da3bc]" />
+              <input type="checkbox" checked={form.is_preview} onChange={(e) => setForm({ ...form, is_preview: e.target.checked })} className="accent-accent-500" />
               Free preview
             </label>
           </div>
@@ -569,7 +569,7 @@ function LessonRow({
             <button type="submit" disabled={saving} className={secondaryButtonClass}>
               {saving ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Check className="w-3.5 h-3.5" />} Save lesson
             </button>
-            <button type="button" onClick={() => setEditing(false)} className="text-white/40 hover:text-white text-xs px-3">
+            <button type="button" onClick={() => setEditing(false)} className="text-ink-subtle hover:text-ink text-xs px-3">
               Cancel
             </button>
           </div>
@@ -615,25 +615,25 @@ function Resources({ course }: { course: AdminCourse }) {
 
   return (
     <section>
-      <h2 className="text-white font-semibold mb-1">Resources</h2>
-      <p className="text-white/40 text-xs mb-3">Files and links for learners with a current place on this course. They appear under the course in My Courses.</p>
+      <h2 className="text-ink font-semibold mb-1">Resources</h2>
+      <p className="text-ink-subtle text-xs mb-3">Files and links for learners with a current place on this course. They appear under the course in My Courses.</p>
       <div className={`${cardClass} p-5 space-y-4`}>
         {course.course_resources.map((r) => (
           <div key={r.id} className="flex items-center gap-3">
             <div className="flex-1 min-w-0">
-              <p className="text-white/80 text-sm truncate">{r.title}</p>
-              <p className="text-white/30 text-xs truncate">
+              <p className="text-ink text-sm truncate">{r.title}</p>
+              <p className="text-ink-subtle text-xs truncate">
                 {r.kind === "file" && r.file_path ? storedFileName(r.file_path) : r.url}
               </p>
             </div>
             <IconButton label="Delete resource" danger onClick={() => remove(r)}><Trash2 className="w-3 h-3" /></IconButton>
           </div>
         ))}
-        <form onSubmit={add} className="grid grid-cols-1 sm:grid-cols-3 gap-3 border-t border-white/[0.06] pt-4">
+        <form onSubmit={add} className="grid grid-cols-1 sm:grid-cols-3 gap-3 border-t border-surface-line pt-4">
           <Field label="Type" id="r-kind">
             <select id="r-kind" value={form.kind} onChange={(e) => setForm({ ...form, kind: e.target.value as AdminResource["kind"] })} className={inputClass}>
-              <option value="link" className="bg-[#0d0d14]">Link</option>
-              <option value="file" className="bg-[#0d0d14]">File</option>
+              <option value="link" className="bg-white">Link</option>
+              <option value="file" className="bg-white">File</option>
             </select>
           </Field>
           <Field label="Title" id="r-title" className="sm:col-span-2">
@@ -649,7 +649,7 @@ function Resources({ course }: { course: AdminCourse }) {
           ) : (
             <Field label="File (up to 50 MB)" id="r-file" className="sm:col-span-3">
               <div className="flex items-center gap-3 flex-wrap">
-                {form.file_path && <span className="text-white/70 text-xs">{storedFileName(form.file_path)}</span>}
+                {form.file_path && <span className="text-ink text-xs">{storedFileName(form.file_path)}</span>}
                 <FileUpload
                   scope="resources"
                   label={form.file_path ? "Replace file" : "Upload file"}
@@ -711,8 +711,8 @@ function IconButton({
       title={label}
       onClick={onClick}
       disabled={disabled}
-      className={`p-1.5 rounded-lg text-white/30 transition-all disabled:opacity-30 disabled:pointer-events-none ${
-        danger ? "hover:text-red-400 hover:bg-red-500/10" : "hover:text-white hover:bg-white/[0.06]"
+      className={`p-1.5 rounded-lg text-ink-subtle transition-all disabled:opacity-30 disabled:pointer-events-none ${
+        danger ? "hover:text-red-600 hover:bg-red-50" : "hover:text-ink hover:bg-surface-mist"
       }`}
     >
       {children}

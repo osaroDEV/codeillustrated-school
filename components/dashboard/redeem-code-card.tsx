@@ -40,24 +40,24 @@ export function RedeemCodeCard() {
   }
 
   return (
-    <div className="bg-white/[0.04] border border-white/[0.08] rounded-2xl p-5">
+    <div className="bg-white border border-surface-line rounded-2xl p-5">
       <div className="flex items-center gap-3 mb-4">
-        <div className="w-9 h-9 bg-[#ffbd59]/10 rounded-xl flex items-center justify-center">
-          <Key className="w-4 h-4 text-[#ffbd59]" />
+        <div className="w-9 h-9 bg-surface-amber rounded-xl flex items-center justify-center">
+          <Key className="w-4 h-4 text-secondary-700" />
         </div>
         <div>
-          <h2 className="text-white text-sm font-semibold">Have an invite code?</h2>
-          <p className="text-white/40 text-xs">Redeem a scholarship or invite code to unlock a course</p>
+          <h2 className="text-ink text-sm font-semibold">Have an invite code?</h2>
+          <p className="text-ink-subtle text-xs">Redeem a scholarship or invite code to unlock a course</p>
         </div>
       </div>
 
       {error && (
-        <div className="mb-3 px-3 py-2 bg-red-500/10 border border-red-500/20 rounded-lg text-red-400 text-xs">
+        <div className="mb-3 px-3 py-2 bg-red-50 border border-red-200 rounded-lg text-red-600 text-xs">
           {error}
         </div>
       )}
       {success && (
-        <div className="mb-3 px-3 py-2 bg-green-500/10 border border-green-500/20 rounded-lg text-green-400 text-xs flex items-center gap-2">
+        <div className="mb-3 px-3 py-2 bg-green-50 border border-green-200 rounded-lg text-green-700 text-xs flex items-center gap-2">
           <CheckCircle2 className="w-3.5 h-3.5" /> Code redeemed. Your new course is now in My Courses.
         </div>
       )}
@@ -70,13 +70,13 @@ export function RedeemCodeCard() {
           onChange={(e) => setCode(e.target.value.toUpperCase())}
           placeholder="CILEARN-A1B2C3"
           maxLength={20}
-          className="flex-1 min-w-0 bg-white/[0.06] border border-white/10 rounded-xl px-4 py-2.5 text-white placeholder-white/25 text-sm tracking-widest font-mono focus:outline-none focus:border-[#ffbd59]/50 transition-all uppercase"
+          className="flex-1 min-w-0 bg-surface-mist border border-surface-line rounded-xl px-4 py-2.5 text-ink placeholder:text-ink-subtle/70 text-sm tracking-widest font-mono focus:outline-none focus:border-accent-500 transition-all uppercase"
         />
         <button
           id="redeem-code-btn"
           type="submit"
           disabled={loading || !code.trim()}
-          className="flex items-center gap-2 bg-gradient-to-r from-[#ffbd59] to-[#f5a623] hover:from-[#f5a623] hover:to-[#d9890a] text-black text-sm font-semibold px-4 py-2.5 rounded-xl transition-all disabled:opacity-60 disabled:cursor-not-allowed"
+          className="flex items-center gap-2 bg-accent-500 hover:bg-accent-700 text-white text-sm font-semibold px-5 py-2.5 rounded-full transition-all disabled:opacity-60 disabled:cursor-not-allowed"
         >
           {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : "Redeem"}
         </button>

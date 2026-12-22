@@ -47,7 +47,7 @@ export function MessagesPanel({ messages, loadError }: { messages: ContactMessag
             key={key}
             onClick={() => setTab(key)}
             className={`text-sm px-4 py-2 rounded-xl transition-all ${
-              tab === key ? "bg-white/10 text-white" : "text-white/40 hover:text-white"
+              tab === key ? "bg-surface-line text-ink" : "text-ink-subtle hover:text-ink"
             }`}
           >
             {label} ({messages.filter((m) => m.status === key).length})
@@ -62,8 +62,8 @@ export function MessagesPanel({ messages, loadError }: { messages: ContactMessag
           <article key={m.id} className={`${cardClass} p-5`}>
             <div className="flex items-start justify-between gap-3 flex-wrap">
               <div className="min-w-0">
-                <p className="text-white font-semibold">{m.name}</p>
-                <p className="text-white/40 text-xs mt-0.5">
+                <p className="text-ink font-semibold">{m.name}</p>
+                <p className="text-ink-subtle text-xs mt-0.5">
                   {m.course} · <LocalTime iso={m.created_at} />
                 </p>
               </div>
@@ -88,21 +88,21 @@ export function MessagesPanel({ messages, loadError }: { messages: ContactMessag
               </div>
             </div>
 
-            <p className="text-white/80 text-sm mt-3 whitespace-pre-wrap break-words">{m.message}</p>
+            <p className="text-ink text-sm mt-3 whitespace-pre-wrap break-words">{m.message}</p>
 
             <div className="flex gap-4 flex-wrap mt-3 text-xs">
-              <a href={`mailto:${m.email}`} className="inline-flex items-center gap-1.5 text-[#3da3bc] hover:text-white">
+              <a href={`mailto:${m.email}`} className="inline-flex items-center gap-1.5 text-accent-500 hover:text-ink">
                 <Mail className="w-3.5 h-3.5" /> {m.email}
               </a>
-              <a href={`tel:${m.phone}`} className="inline-flex items-center gap-1.5 text-[#3da3bc] hover:text-white">
+              <a href={`tel:${m.phone}`} className="inline-flex items-center gap-1.5 text-accent-500 hover:text-ink">
                 <Phone className="w-3.5 h-3.5" /> {m.phone}
               </a>
-              {!m.email_sent && <span className="text-[#ffbd59]">Email to the school failed; this is the only copy.</span>}
+              {!m.email_sent && <span className="text-secondary-700">Email to the school failed; this is the only copy.</span>}
             </div>
           </article>
         ))}
         {shown.length === 0 && !loadError && (
-          <div className="text-center py-12 text-white/30 text-sm border border-white/[0.08] rounded-2xl">
+          <div className="text-center py-12 text-ink-subtle text-sm border border-surface-line rounded-2xl">
             {tab === "new" ? "No new messages." : "Nothing handled yet."}
           </div>
         )}
