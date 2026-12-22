@@ -33,11 +33,11 @@ export function ResendVerification({ email }: { email: string }) {
 
   return (
     <div className="space-y-2">
-      {error && <p className="text-red-400 text-xs">{error}</p>}
+      {error && <p className="text-red-600 text-xs">{error}</p>}
       {state !== "sent" && captcha.widget}
-      {captcha.error && <p className="text-red-400 text-xs">{captcha.error}</p>}
+      {captcha.error && <p className="text-red-600 text-xs">{captcha.error}</p>}
       {state === "sent" ? (
-        <p className="flex items-center justify-center gap-2 text-green-400 text-sm">
+        <p className="flex items-center justify-center gap-2 text-green-700 text-sm">
           <MailCheck className="w-4 h-4" /> New link sent to {email}
         </p>
       ) : (
@@ -46,7 +46,7 @@ export function ResendVerification({ email }: { email: string }) {
           type="button"
           onClick={handleResend}
           disabled={state === "sending" || !email || !captcha.ready}
-          className="w-full flex items-center justify-center gap-2 border border-white/15 hover:border-white/30 text-white/70 hover:text-white text-sm font-medium py-3 rounded-xl transition-all disabled:opacity-50"
+          className="w-full flex items-center justify-center gap-2 border border-accent-200 hover:border-accent-500 text-ink hover:text-ink text-sm font-medium py-3 rounded-xl transition-all disabled:opacity-50"
         >
           {state === "sending" && <Loader2 className="w-4 h-4 animate-spin" />}
           Resend verification link

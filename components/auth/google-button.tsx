@@ -31,20 +31,20 @@ export function GoogleButton({ redirectTo }: { redirectTo?: string | null }) {
         type="button"
         onClick={start}
         disabled={loading}
-        className="flex min-h-[48px] w-full items-center justify-center gap-3 rounded-xl bg-white px-4 font-semibold text-[#1f1f1f] transition-colors hover:bg-white/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ffbd59] disabled:opacity-60"
+        className="flex min-h-[48px] w-full items-center justify-center gap-3 rounded-xl border border-surface-line bg-white px-4 font-semibold text-[#1f1f1f] transition-colors hover:bg-surface-mist focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 disabled:opacity-60"
       >
         {loading ? <Loader2 className="h-5 w-5 animate-spin" aria-hidden="true" /> : <GoogleLogo />}
         Continue with Google
       </button>
       {error && (
-        <p role="alert" className="mt-3 text-center text-sm text-red-400">
+        <p role="alert" className="mt-3 text-center text-sm text-red-600">
           {error}
         </p>
       )}
-      <div className="mt-6 flex items-center gap-3 text-xs text-white/50">
-        <span className="h-px flex-1 bg-white/10" />
+      <div className="mt-6 flex items-center gap-3 text-xs text-ink-muted">
+        <span className="h-px flex-1 bg-surface-line" />
         or use your email
-        <span className="h-px flex-1 bg-white/10" />
+        <span className="h-px flex-1 bg-surface-line" />
       </div>
     </div>
   );

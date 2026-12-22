@@ -49,51 +49,51 @@ export default function ResetPasswordPage() {
   }
 
   const inputClass =
-    "w-full bg-white/[0.06] border border-white/10 rounded-xl px-4 py-3 text-white placeholder-white/25 text-sm focus:outline-none focus:border-[#c31d24]/60 focus:bg-white/[0.08] transition-all";
+    "w-full bg-surface-mist border border-surface-line rounded-xl px-4 py-3 text-ink placeholder:text-ink-subtle/70 text-sm focus:outline-none focus:border-primary-500 focus:bg-surface-mist transition-all";
 
   return (
     <div className="min-h-screen flex items-center justify-center px-4 relative overflow-hidden">
       <div className="absolute inset-0 pointer-events-none">
-        <div className="absolute -top-40 -left-40 w-96 h-96 bg-[#c31d24]/20 rounded-full blur-3xl" />
-        <div className="absolute -bottom-40 -right-40 w-96 h-96 bg-[#1a596c]/20 rounded-full blur-3xl" />
+        <div className="absolute -top-40 -left-40 w-96 h-96 bg-surface-crimson rounded-full blur-3xl" />
+        <div className="absolute -bottom-40 -right-40 w-96 h-96 bg-surface-teal rounded-full blur-3xl" />
       </div>
 
       <div className="w-full max-w-md relative z-10">
         <div className="text-center mb-8">
-          <BrandLogo href="/" size={56} priority />
+          <BrandLogo href="/" size={56} tone="light" priority />
         </div>
 
-        <div className="bg-white/[0.04] border border-white/10 rounded-2xl p-8 backdrop-blur-sm shadow-2xl">
-          <div className="w-16 h-16 bg-[#ffbd59]/15 rounded-full flex items-center justify-center mx-auto mb-6">
-            <KeyRound className="w-8 h-8 text-[#ffbd59]" />
+        <div className="bg-white border border-surface-line rounded-2xl p-8 backdrop-blur-sm shadow-2xl">
+          <div className="w-16 h-16 bg-surface-amber rounded-full flex items-center justify-center mx-auto mb-6">
+            <KeyRound className="w-8 h-8 text-secondary-700" />
           </div>
 
           {hasSession === null ? (
             <div className="flex justify-center py-6">
-              <Loader2 className="w-6 h-6 text-[#c31d24] animate-spin" />
+              <Loader2 className="w-6 h-6 text-primary-500 animate-spin" />
             </div>
           ) : !hasSession ? (
             <div className="text-center">
-              <h1 className="text-2xl font-bold text-white mb-2">Link expired</h1>
-              <p className="text-white/50 text-sm mb-6">
+              <h1 className="text-2xl font-bold text-ink mb-2">Link expired</h1>
+              <p className="text-ink-muted text-sm mb-6">
                 This password-reset link is invalid or has expired. Request a new one to continue.
               </p>
               <Link
                 href={FORGOT_PASSWORD_PATH}
-                className="inline-block w-full bg-gradient-to-r from-[#c31d24] to-[#e53535] text-white font-semibold py-3 rounded-xl"
+                className="inline-block w-full bg-primary-500 text-white font-semibold py-3 rounded-full"
               >
                 Send a new link
               </Link>
             </div>
           ) : (
             <>
-              <h1 className="text-2xl font-bold text-white mb-1 text-center">Choose a new password</h1>
-              <p className="text-white/50 text-sm mb-8 text-center">
+              <h1 className="text-2xl font-bold text-ink mb-1 text-center">Choose a new password</h1>
+              <p className="text-ink-muted text-sm mb-8 text-center">
                 You&apos;ll use it the next time you sign in.
               </p>
 
               {error && (
-                <div className="mb-6 px-4 py-3 bg-red-500/10 border border-red-500/20 rounded-lg text-red-400 text-sm">
+                <div className="mb-6 px-4 py-3 bg-red-50 border border-red-200 rounded-lg text-red-600 text-sm">
                   {error}
                 </div>
               )}
@@ -113,7 +113,7 @@ export default function ResetPasswordPage() {
                   <button
                     type="button"
                     onClick={() => setShowPassword(!showPassword)}
-                    className="absolute right-4 top-1/2 -translate-y-1/2 text-white/40 hover:text-white/70 transition-colors"
+                    className="absolute right-4 top-1/2 -translate-y-1/2 text-ink-subtle hover:text-ink transition-colors"
                   >
                     {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                   </button>
@@ -132,7 +132,7 @@ export default function ResetPasswordPage() {
                   id="reset-password-submit"
                   type="submit"
                   disabled={saving}
-                  className="w-full bg-gradient-to-r from-[#c31d24] to-[#e53535] hover:from-[#b01a20] hover:to-[#c31d24] text-white font-semibold py-3 rounded-xl transition-all duration-200 flex items-center justify-center gap-2 shadow-lg shadow-[#c31d24]/25 disabled:opacity-60 disabled:cursor-not-allowed"
+                  className="w-full bg-primary-500 hover:bg-primary-700 text-white font-semibold py-3 rounded-full transition-all duration-200 flex items-center justify-center gap-2 disabled:opacity-60 disabled:cursor-not-allowed"
                 >
                   {saving && <Loader2 className="w-4 h-4 animate-spin" />}
                   Save password
