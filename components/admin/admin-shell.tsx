@@ -57,16 +57,18 @@ export function AdminShell({
           <div className="flex items-center gap-5">
             <Link
               href="/dashboard"
+              aria-label="Dashboard"
               className="flex items-center gap-2 text-ink-subtle hover:text-ink text-sm transition-colors"
             >
-              <LayoutDashboard className="w-4 h-4" /> <span className="hidden sm:inline">Dashboard</span>
+              <LayoutDashboard className="w-4 h-4" aria-hidden="true" /> <span className="hidden sm:inline">Dashboard</span>
             </Link>
             <button
               id="admin-signout-btn"
               onClick={handleSignOut}
-              className="flex items-center gap-2 text-ink-subtle hover:text-red-600 text-sm transition-colors"
+              type="button"
+              className="flex min-h-[40px] items-center gap-2 rounded-full border border-surface-line bg-white px-4 text-sm font-medium text-ink transition-colors hover:border-red-200 hover:bg-red-50 hover:text-red-700"
             >
-              <LogOut className="w-4 h-4" /> <span className="hidden sm:inline">Sign out</span>
+              <LogOut className="w-4 h-4" aria-hidden="true" /> Log out
             </button>
           </div>
         </div>

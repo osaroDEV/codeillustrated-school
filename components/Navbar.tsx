@@ -1,10 +1,10 @@
 "use client";
 
-import { Menu, X } from "lucide-react";
+import { LogOut, Menu, X } from "lucide-react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
-import { getSession } from "@/lib/auth";
+import { getSession, signOut } from "@/lib/auth";
 import { supabase } from "@/lib/supabase";
 import { BrandLogo } from "@/components/brand-logo";
 import { buttonClass } from "@/components/marketing/ui";
@@ -24,7 +24,9 @@ const isCoursePage = (pathname: string | null) => !!pathname && /^\/courses\/[^/
 
 export function Navbar() {
   const pathname = usePathname();
+  const router = useRouter();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [loggingOut, setLoggingOut] = useState(false);
   // Public pages are cached, so this is only known in the browser. Until then
   // show the signed-out links, which are also what search engines should see.
   const [signedIn, setSignedIn] = useState(false);
@@ -42,6 +44,19 @@ export function Navbar() {
       data.subscription.unsubscribe();
     };
   }, []);
+
+  // Logs out and stays on the same public page.
+  async function handleLogOut() {
+    setLoggingOut(true);
+    try {
+      await signOut();
+      setSignedIn(false);
+      setIsMenuOpen(false);
+      router.refresh();
+    } finally {
+      setLoggingOut(false);
+    }
+  }
 
   const action = signedIn
     ? { href: "/dashboard", label: "My Dashboard" }
@@ -65,7 +80,12 @@ export function Navbar() {
         </nav>
 
         <div className="hidden items-center gap-5 lg:flex" data-testid="nav-actions">
-          {!signedIn && (
+          {signedIn ? (
+            <button type="button" onClick={handleLogOut} disabled={loggingOut} className={cn(linkClass, "flex items-center gap-2 py-3 disabled:opacity-60")}>
+              <LogOut className="h-4 w-4" aria-hidden="true" />
+              Log out
+            </button>
+          ) : (
             <Link href={LOGIN_PATH} className={cn(linkClass, "py-3")}>
               Log in
             </Link>
@@ -100,7 +120,17 @@ export function Navbar() {
                 {item.label}
               </Link>
             ))}
-            {!signedIn && (
+            {signedIn ? (
+              <button
+                type="button"
+                onClick={handleLogOut}
+                disabled={loggingOut}
+                className={cn(linkClass, "flex min-h-[48px] items-center gap-2 text-left disabled:opacity-60")}
+              >
+                <LogOut className="h-4 w-4" aria-hidden="true" />
+                Log out
+              </button>
+            ) : (
               <Link
                 href={LOGIN_PATH}
                 className={cn(linkClass, "flex min-h-[48px] items-center")}
