@@ -138,7 +138,7 @@ export function DashboardSidebar({ userName, userEmail, avatarUrl, role }: Sideb
           </Link>
         </div>
 
-        <div className="flex items-center gap-3 rounded-xl bg-white px-3 py-3">
+        <div className="flex items-center gap-3 rounded-xl bg-white px-3 pt-2">
           <div className="flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-full bg-accent-500 text-xs font-bold text-white ring-2 ring-white">
             {avatarUrl ? (
               // eslint-disable-next-line @next/next/no-img-element
@@ -151,16 +151,16 @@ export function DashboardSidebar({ userName, userEmail, avatarUrl, role }: Sideb
             <p className="truncate text-sm font-medium text-ink">{userName || "Learner"}</p>
             <p className="truncate text-xs text-ink-subtle">{userEmail}</p>
           </div>
-          <button
-            id="dashboard-signout-btn"
-            onClick={handleSignOut}
-            title="Sign out"
-            aria-label="Sign out"
-            className="rounded-lg p-2 text-ink-muted transition-colors hover:bg-red-50 hover:text-red-600"
-          >
-            <LogOut className="h-4 w-4" />
-          </button>
         </div>
+        <button
+          id="dashboard-signout-btn"
+          type="button"
+          onClick={handleSignOut}
+          className="flex min-h-[44px] w-full items-center justify-center gap-2 rounded-full border border-surface-line bg-white text-sm font-medium text-ink transition-colors hover:border-red-200 hover:bg-red-50 hover:text-red-700"
+        >
+          <LogOut className="h-4 w-4" aria-hidden="true" />
+          Log out
+        </button>
       </div>
     </div>
   );

@@ -8,15 +8,16 @@ import { Navbar } from "@/components/Navbar";
 const act = (React as unknown as { act: (fn: () => unknown) => Promise<void> }).act;
 
 const { auth, nav } = vi.hoisted(() => ({
-  nav: { pathname: "/" as string | null },
+  nav: { pathname: "/" as string | null, refresh: vi.fn() },
   auth: {
     session: null as object | null,
     listener: null as null | ((event: string, session: object | null) => void),
     unsubscribe: vi.fn(),
+    signOut: vi.fn(async () => {}),
   },
 }));
 
-vi.mock("@/lib/auth", () => ({ getSession: async () => auth.session }));
+vi.mock("@/lib/auth", () => ({ getSession: async () => auth.session, signOut: auth.signOut }));
 vi.mock("@/lib/supabase", () => ({
   supabase: {
     auth: {
@@ -28,7 +29,7 @@ vi.mock("@/lib/supabase", () => ({
   },
 }));
 vi.mock("next/image", () => ({ default: () => null }));
-vi.mock("next/navigation", () => ({ usePathname: () => nav.pathname }));
+vi.mock("next/navigation", () => ({ usePathname: () => nav.pathname, useRouter: () => ({ refresh: nav.refresh }) }));
 
 (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
 
@@ -39,6 +40,8 @@ const links = (scope: string) =>
   Array.from(host.querySelectorAll<HTMLAnchorElement>(`${scope} a`)).map((a) => [a.textContent?.trim(), a.getAttribute("href")]);
 const desktop = () => links('[data-testid="nav-actions"]');
 const mobile = () => links('nav[aria-label="Mobile navigation"]');
+const buttons = (scope: string) =>
+  Array.from(host.querySelectorAll<HTMLButtonElement>(`${scope} button`)).map((b) => b.textContent?.trim());
 
 async function render() {
   await act(async () => root.render(<Navbar />));
@@ -55,6 +58,8 @@ beforeEach(() => {
   auth.session = null;
   auth.listener = null;
   auth.unsubscribe.mockClear();
+  auth.signOut.mockClear();
+  nav.refresh.mockClear();
   host = document.createElement("div");
   document.body.appendChild(host);
   root = createRoot(host);
@@ -112,14 +117,45 @@ describe("Navbar account links", () => {
     expect(host.innerHTML).not.toContain("wa.me");
   });
 
-  it("shows signed-in people only My Dashboard", async () => {
+  it("shows signed-in people My Dashboard and a Log out button", async () => {
     auth.session = { user: { id: "u1" } };
     await render();
     await openMobileMenu();
     expect(desktop()).toEqual([["My Dashboard", "/dashboard"]]);
+    expect(buttons('[data-testid="nav-actions"]')).toEqual(["Log out"]);
     expect(mobile()).toContainEqual(["My Dashboard", "/dashboard"]);
+    expect(buttons('nav[aria-label="Mobile navigation"]')).toEqual(["Log out"]);
     expect(host.textContent).not.toContain("Log in");
     expect(host.textContent).not.toContain("Find your course");
+  });
+
+  it("logs out from the top bar and stays on the page", async () => {
+    auth.session = { user: { id: "u1" } };
+    await render();
+    await act(async () => {
+      host.querySelector<HTMLButtonElement>('[data-testid="nav-actions"] button')!.click();
+    });
+    expect(auth.signOut).toHaveBeenCalledTimes(1);
+    expect(nav.refresh).toHaveBeenCalledTimes(1);
+    expect(desktop()[0]).toEqual(["Log in", "/login"]);
+    expect(host.textContent).not.toContain("Log out");
+  });
+
+  it("logs out from the mobile menu and closes it", async () => {
+    auth.session = { user: { id: "u1" } };
+    await render();
+    await openMobileMenu();
+    await act(async () => {
+      host.querySelector<HTMLButtonElement>('nav[aria-label="Mobile navigation"] button')!.click();
+    });
+    expect(auth.signOut).toHaveBeenCalledTimes(1);
+    expect(host.querySelector("#mobile-menu")).toBeNull();
+  });
+
+  it("offers visitors no Log out button", async () => {
+    await render();
+    await openMobileMenu();
+    expect(host.textContent).not.toContain("Log out");
   });
 
   it("switches when someone signs in or out", async () => {
