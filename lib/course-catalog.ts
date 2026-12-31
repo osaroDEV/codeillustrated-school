@@ -9,6 +9,76 @@ import type { Course } from "./course-types";
 // web address differs from the id.
 const CATALOGUE: (Omit<Course, "slug"> & { slug?: string })[] = [
   {
+    id: "scratch-game-makers",
+    title: "Scratch Game Makers",
+    age: "Age 8-10",
+    description:
+      "Kids snap code blocks together to make animations, stories and their own games, and publish three games to share with family and friends.",
+    icon: "puzzle",
+    color: "text-secondary-500",
+    bg: "bg-secondary-500/10",
+    fullDescription:
+      "Scratch Game Makers is the perfect first coding course for ages 8 to 10. Using Scratch, the free block-coding tool from MIT, children drag and snap code together, so there is no typing to slow them down. They learn the ideas behind all programming, such as loops, decisions and variables, while making animations, stories and games. A tutor guides every class, and learners finish with three games published on the Scratch website. It leads on to Junior Web Creator. No coding experience needed.",
+    curriculum: [
+      {
+        module: "Module 1: Meet Scratch",
+        lessons: [
+          "Finding your way around Scratch",
+          "Sprites, costumes and backdrops",
+          "Making things move",
+          "Project: an animated name",
+        ],
+      },
+      {
+        module: "Module 2: Stories in Scratch",
+        lessons: [
+          "Talking sprites and timing",
+          "Changing scenes",
+          "Project: an animated story",
+        ],
+      },
+      {
+        module: "Module 3: Making Games",
+        lessons: [
+          "Keyboard controls",
+          "Touching and scoring",
+          "Project: game 1, a catch game",
+        ],
+      },
+      {
+        module: "Module 4: Smarter Games",
+        lessons: [
+          "Variables for score and lives",
+          "Timers and levels",
+          "Project: game 2, a maze game",
+        ],
+      },
+      {
+        module: "Module 5: Sound and Art",
+        lessons: [
+          "Drawing your own sprites",
+          "Music and sound effects",
+          "Clones for lots of objects",
+          "Project: remix and improve a game",
+        ],
+      },
+      {
+        module: "Module 6: My Big Game",
+        lessons: [
+          "Planning your own game",
+          "Testing with friends and fixing bugs",
+          "Project: game 3, published on the Scratch website",
+          "Show-and-tell demo day",
+        ],
+      },
+    ],
+    duration: "12 Weeks",
+    level: "Beginner",
+    price: {
+      group: { usd: 45, ngn: 65000 },
+    },
+  },
+  {
     id: "junior-web-creator",
     title: "Junior Web Creator",
     age: "Age 10-12",
@@ -279,6 +349,83 @@ const CATALOGUE: (Omit<Course, "slug"> & { slug?: string })[] = [
     },
   },
   {
+    id: "web-and-app-builder",
+    title: "Web & App Builder",
+    age: "Age 13-17",
+    description:
+      "Teens build and publish their own website with HTML, CSS and JavaScript, then turn their skills into a real app on their phone.",
+    icon: "smartphone",
+    color: "text-accent-500",
+    bg: "bg-accent-500/10",
+    fullDescription:
+      "Web & App Builder takes teens from their first line of HTML to a website live on the internet and an app running on their own phone. They learn HTML, CSS and JavaScript, put their site online with GitHub, then use Expo and React Native, the tools many real apps are built with, to make a phone app. Every module ends with a project, and the capstone is a website and app built for a real need, shown at a demo day. No coding experience needed.",
+    curriculum: [
+      {
+        module: "Module 1: How the Web Works",
+        lessons: [
+          "Websites, browsers and servers",
+          "HTML structure",
+          "Project: a page about your hobby",
+        ],
+      },
+      {
+        module: "Module 2: Styling with CSS",
+        lessons: [
+          "Colours, fonts and spacing",
+          "Flexbox layouts",
+          "Making it work on phones",
+          "Project: a fan site or club page",
+        ],
+      },
+      {
+        module: "Module 3: JavaScript Basics",
+        lessons: [
+          "Variables and functions",
+          "Buttons and events",
+          "Project: a quiz or tip calculator",
+        ],
+      },
+      {
+        module: "Module 4: Publishing Your Website",
+        lessons: [
+          "Git and GitHub",
+          "Putting your site online",
+          "Project: your own website, live online",
+        ],
+      },
+      {
+        module: "Module 5: From Website to App",
+        lessons: [
+          "How phone apps work",
+          "Getting started with Expo and React Native",
+          "Screens and buttons",
+          "Project: a pocket profile app",
+        ],
+      },
+      {
+        module: "Module 6: Building Your App",
+        lessons: [
+          "Lists and saving data",
+          "Using the camera or location",
+          "Project: a to-do or habit app on your phone",
+        ],
+      },
+      {
+        module: "Module 7: Capstone",
+        lessons: [
+          "Planning a website and app for a real need",
+          "Testing with real users",
+          "Capstone and demo day",
+        ],
+      },
+    ],
+    duration: "16 Weeks",
+    level: "Beginner",
+    price: {
+      group: { usd: 60, ngn: 90000 },
+    },
+  },
+  {
     id: "frontend-beginner",
     title: "Frontend Developer",
     age: "Ages 16+",
@@ -423,6 +570,78 @@ const CATALOGUE: (Omit<Course, "slug"> & { slug?: string })[] = [
     level: "Intermediate",
     price: {
       group: { usd: 100, ngn: 150000 },
+    },
+  },
+  {
+    id: "ui-ux-product-design",
+    title: "UI/UX Product Design",
+    age: "Ages 16+",
+    description:
+      "Learn to design apps and websites people love using Figma, user research and prototypes, and build a portfolio that gets you hired.",
+    icon: "pen",
+    color: "text-primary-500",
+    bg: "bg-primary-500/10",
+    fullDescription:
+      "Product designers decide how apps and websites look, feel and work. This career course takes complete beginners through the whole design process used by real product teams: understanding users, sketching ideas, designing polished screens in Figma, building clickable prototypes and testing them with real people. Every module ends with a project your tutor reviews. You finish with portfolio case studies, help with your CV and interviews, and the know-how to work alongside developers. No design or coding experience needed.",
+    curriculum: [
+      {
+        module: "Module 1: What Product Designers Do",
+        lessons: [
+          "UX and UI explained",
+          "How design teams work",
+          "Getting started in Figma",
+          "Project: redesign a screen from an app you use",
+        ],
+      },
+      {
+        module: "Module 2: Understanding Users",
+        lessons: [
+          "User interviews",
+          "Personas and user journeys",
+          "Project: research a real problem",
+        ],
+      },
+      {
+        module: "Module 3: Ideas and Wireframes",
+        lessons: [
+          "Sketching ideas",
+          "Organising screens and content",
+          "Wireframes in Figma",
+          "Project: wireframes for a mobile app",
+        ],
+      },
+      {
+        module: "Module 4: Visual Design",
+        lessons: [
+          "Layout, grids and spacing",
+          "Colour, type and accessibility",
+          "Design systems and components",
+          "Project: a polished app design",
+        ],
+      },
+      {
+        module: "Module 5: Prototypes and Testing",
+        lessons: [
+          "Clickable prototypes",
+          "Testing with real users",
+          "Improving from feedback",
+          "Project: a tested prototype",
+        ],
+      },
+      {
+        module: "Module 6: Portfolio and Career",
+        lessons: [
+          "Writing a case study",
+          "Handing designs to developers",
+          "Portfolio, CV and interview practice",
+          "Capstone: a portfolio case study and demo day",
+        ],
+      },
+    ],
+    duration: "12 Weeks",
+    level: "Beginner",
+    price: {
+      group: { usd: 75, ngn: 100000 },
     },
   },
   {

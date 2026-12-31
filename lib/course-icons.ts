@@ -7,6 +7,9 @@ import {
   Globe,
   Layout,
   LucideIcon,
+  PenTool,
+  Puzzle,
+  Smartphone,
   Sparkles,
   Workflow,
 } from "lucide-react";
@@ -22,6 +25,9 @@ export const COURSE_ICONS: Record<string, LucideIcon> = {
   gamepad: Gamepad2,
   globe: Globe,
   layout: Layout,
+  pen: PenTool,
+  puzzle: Puzzle,
+  smartphone: Smartphone,
   sparkles: Sparkles,
   workflow: Workflow,
 };
