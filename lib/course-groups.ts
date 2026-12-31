@@ -37,6 +37,19 @@ export function displayAge(age: string): string {
     .replace(/(\d)\s*-\s*(\d)/g, "$1–$2");
 }
 
+const isBeginner = (level: string) => /beginner|intro/i.test(level);
+
+/** The browser-tab and search title for a course page: "Full-Stack Developer – Intermediate Online Course". */
+export function courseSeoTitle(course: Pick<Course, "title" | "level">): string {
+  const level = course.level.trim();
+  return `${course.title} – ${level ? `${level} ` : ""}Online Course`;
+}
+
+/** What search engines are told a learner needs before starting. */
+export function coursePrerequisites(course: Pick<Course, "level">): string {
+  return isBeginner(course.level) ? "No prior coding experience required" : "Some coding experience recommended";
+}
+
 /** "Module 1: Web Foundation" → "Web Foundation", for cards that number modules themselves. */
 export function moduleName(title: string): string {
   return title.replace(/^module\s*\d+\s*[:.\-–]\s*/i, "").trim() || title;

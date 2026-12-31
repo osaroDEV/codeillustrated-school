@@ -1,11 +1,14 @@
 import {
   BookOpen,
+  ChartColumn,
+  Code2,
   Database,
   Gamepad2,
   Globe,
   Layout,
   LucideIcon,
   Sparkles,
+  Workflow,
 } from "lucide-react";
 
 // Courses store an icon key (courses.icon in the database) because React
@@ -13,11 +16,14 @@ import {
 // boundary. Add new keys here before using them in the admin course editor.
 export const COURSE_ICONS: Record<string, LucideIcon> = {
   book: BookOpen,
+  chart: ChartColumn,
+  code: Code2,
   database: Database,
   gamepad: Gamepad2,
   globe: Globe,
   layout: Layout,
   sparkles: Sparkles,
+  workflow: Workflow,
 };
 
 export function getCourseIcon(key: string | null | undefined): LucideIcon {
