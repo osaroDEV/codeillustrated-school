@@ -971,7 +971,7 @@ export default function ResourcesPageClient() {
                     },
                     {
                       q: "What age group is the Junior Web Creator course for?",
-                      a: "It's designed for students aged 8–12, but any young beginner can benefit. Tutors keep groups small so they can adapt to each student's level.",
+                      a: "It's designed for students aged 10–12. Younger children can start with AI Explorers, for ages 8–12. Tutors keep groups small so they can adapt to each student's level.",
                     },
                     {
                       q: "How do parents track their child's progress?",

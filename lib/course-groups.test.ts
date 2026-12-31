@@ -13,6 +13,21 @@ describe("ageGroup", () => {
 
   it("keeps 13–17 courses with the teens", () => {
     expect(ageGroup(byId("game-dev-pro"))).toBe("teens");
+    expect(ageGroup(byId("ai-builders"))).toBe("teens");
+  });
+
+  it("gives every course a tight range: kids under 13, teens 13–17, career courses 16+", () => {
+    const groups = Object.fromEntries(STATIC_COURSES.map((c) => [c.id, ageGroup(c)]));
+    expect(groups).toEqual({
+      "junior-web-creator": "kids",
+      "generative-ai-mastery": "kids",
+      "game-dev-pro": "teens",
+      "ai-builders": "teens",
+      "frontend-beginner": "adults",
+      "frontend-advanced": "adults",
+      "data-science-intro": "adults",
+    });
+    expect(STATIC_COURSES.map((c) => c.age)).not.toContain("Teens & Adults");
   });
 
   it("puts teens & adults courses, and anything unreadable, with the adults", () => {

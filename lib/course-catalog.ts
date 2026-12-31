@@ -5,11 +5,13 @@ import type { Course } from "./course-types";
 // scripts/generate-course-seed.mjs) is now the source of truth; this copy is
 // the fallback lib/courses.ts serves when Supabase is unreachable or not yet
 // migrated, so the marketing site never renders an empty catalogue.
-const CATALOGUE: Omit<Course, "slug">[] = [
+// In site order: kids, then teens, then adults. `slug` is only set where the
+// web address differs from the id.
+const CATALOGUE: (Omit<Course, "slug"> & { slug?: string })[] = [
   {
     id: "junior-web-creator",
     title: "Junior Web Creator",
-    age: "Age 8-12",
+    age: "Age 10-12",
     description:
       "Master HTML, CSS, and basic JavaScript by building interactive websites and mini-games.",
     icon: "globe",
@@ -47,6 +49,58 @@ const CATALOGUE: Omit<Course, "slug">[] = [
     level: "Beginner",
     price: {
       group: { usd: 50, ngn: 75000 },
+    },
+  },
+  {
+    id: "generative-ai-mastery",
+    slug: "ai-explorers",
+    title: "AI Explorers",
+    age: "Age 8-12",
+    description:
+      "A fun, safe first look at AI. Kids learn how AI works and use it to make stories, art and their own chatbot. No coding needed.",
+    icon: "sparkles",
+    color: "text-violet-500",
+    bg: "bg-violet-500/10",
+    fullDescription:
+      "AI Explorers shows children aged 8 to 12 what artificial intelligence is and how to use it wisely. A tutor guides every step with kid-safe tools as learners discover how AI learns, practise giving it clear instructions and learn to spot when it gets things wrong. Each module ends with something to show family and friends: an illustrated storybook, AI art and a simple chatbot of their own.",
+    curriculum: [
+      {
+        module: "Module 1: Meet AI",
+        lessons: [
+          "What is artificial intelligence?",
+          "How AI learns from examples",
+          "AI in everyday life",
+        ],
+      },
+      {
+        module: "Module 2: Talking to AI",
+        lessons: [
+          "Giving clear instructions",
+          "When AI gets things wrong",
+          "Staying safe and kind online",
+        ],
+      },
+      {
+        module: "Module 3: Stories and Art",
+        lessons: [
+          "Planning a story with AI",
+          "Making pictures with AI",
+          "Project: my illustrated storybook",
+        ],
+      },
+      {
+        module: "Module 4: My First Chatbot",
+        lessons: [
+          "How chatbots work",
+          "Building a chatbot with no-code tools",
+          "Project: show-and-tell demo day",
+        ],
+      },
+    ],
+    duration: "10 Weeks",
+    level: "Beginner",
+    price: {
+      group: { usd: 55, ngn: 80000 },
     },
   },
   {
@@ -89,63 +143,199 @@ const CATALOGUE: Omit<Course, "slug">[] = [
     },
   },
   {
+    id: "ai-builders",
+    title: "AI Builders",
+    age: "Age 13-17",
+    description:
+      "Teens learn to use AI well, then code their own AI chatbots and tools with Python and a real AI API.",
+    icon: "sparkles",
+    color: "text-violet-500",
+    bg: "bg-violet-500/10",
+    fullDescription:
+      "AI Builders takes teens from using AI to building with it. Learners master prompting, learn how large language models work and where they fail, then write Python to connect to a real AI API. They build a study helper, a custom chatbot and an AI tool of their own design, and learn to use AI honestly at school and online. No coding experience needed: we teach the Python you need.",
+    curriculum: [
+      {
+        module: "Module 1: How AI Works",
+        lessons: [
+          "Large language models in plain words",
+          "Strengths, limits and bias",
+          "Using AI honestly at school",
+        ],
+      },
+      {
+        module: "Module 2: Prompt Skills",
+        lessons: [
+          "Clear prompts and examples",
+          "Getting structured answers",
+          "Project: an AI study helper",
+        ],
+      },
+      {
+        module: "Module 3: Python for AI",
+        lessons: [
+          "Python basics",
+          "Calling an AI API",
+          "Project: a chatbot you can talk to",
+        ],
+      },
+      {
+        module: "Module 4: Build Your AI Tool",
+        lessons: [
+          "Giving a chatbot a personality and rules",
+          "Adding a simple web page",
+          "Capstone: your own AI tool and demo day",
+        ],
+      },
+    ],
+    duration: "12 Weeks",
+    level: "Beginner",
+    price: {
+      group: { usd: 55, ngn: 80000 },
+    },
+  },
+  {
     id: "frontend-beginner",
     title: "Frontend Developer",
-    age: "Teens & Adults",
+    age: "Ages 16+",
     description:
-      "Learn React, Next.js, and how to build professional-grade applications.",
+      "A fun, safe first look at AI. Kids learn how AI works and use it to make stories, art and their own chatbot. No coding needed.",
     icon: "layout",
     color: "text-primary-500",
     bg: "bg-primary-500/10",
     fullDescription:
-      "Perfect for older students and adults looking to start a career or build their own products. This course covers everything from the user interface to the database, ensuring a complete understanding of modern application development.",
+      "AI Explorers shows children aged 8 to 12 what artificial intelligence is and how to use it wisely. A tutor guides every step with kid-safe tools as learners discover how AI learns, practise giving it clear instructions and learn to spot when it gets things wrong. Each module ends with something to show family and friends: an illustrated storybook, AI art and a simple chatbot of their own.",
     curriculum: [
       {
-        module: "Module 1: Frontend Mastery",
-        lessons: ["React Basics", "State Management", "Component Architecture"],
+        module: "Module 1: Web Foundations",
+        lessons: [
+          "How websites work",
+          "HTML structure",
+          "CSS layouts with Flexbox and Grid",
+          "Project: a personal profile page",
+        ],
       },
       {
-        module: "Module 2: Next.js",
-        lessons: ["Next.js Basics", "API Design", "Authentication"],
+        module: "Module 2: Responsive Design and Tools",
+        lessons: [
+          "Mobile-first responsive design",
+          "Git and GitHub",
+          "Accessibility basics",
+          "Project: a business landing page, live online",
+        ],
       },
       {
-        module: "Module 3: Deployment",
-        lessons: ["PostgreSQL/MongoDB", "Cloud Hosting", "CI/CD Pipelines"],
+        module: "Module 3: JavaScript Essentials",
+        lessons: [
+          "Variables, functions and arrays",
+          "The DOM and events",
+          "Getting data from APIs",
+          "Project: a live weather app",
+        ],
+      },
+      {
+        module: "Module 4: React",
+        lessons: [
+          "Components and props",
+          "State and hooks",
+          "Forms and lists",
+          "Project: a task manager app",
+        ],
+      },
+      {
+        module: "Module 5: Next.js",
+        lessons: [
+          "Pages and routing",
+          "Server and client components",
+          "Fetching data and SEO",
+          "Project: a multi-page portfolio site",
+        ],
+      },
+      {
+        module: "Module 6: Job-Ready Portfolio",
+        lessons: [
+          "Testing and debugging",
+          "Speed and deploying on Vercel",
+          "CV, LinkedIn and GitHub review",
+          "Capstone and demo day",
+        ],
       },
     ],
     duration: "24 Weeks",
-    level: "Intermediate",
+    level: "Beginner",
     price: {
       group: { usd: 75, ngn: 100000 },
     },
   },
   {
     id: "frontend-advanced",
-    title: "Frontend Architect",
-    age: "Teens & Adults",
+    slug: "full-stack-developer",
+    title: "Full-Stack Developer",
+    age: "Ages 16+",
     description:
-      "Master React, Next.js, and advanced architecture patterns.",
+      "A fun, safe first look at AI. Kids learn how AI works and use it to make stories, art and their own chatbot. No coding needed.",
     icon: "layout",
     color: "text-primary-500",
     bg: "bg-primary-500/10",
     fullDescription:
-      "Perfect for older students and adults looking to start a career or build their own products. This course covers everything from the user interface to the database, ensuring a complete understanding of modern application development.",
+      "AI Explorers shows children aged 8 to 12 what artificial intelligence is and how to use it wisely. A tutor guides every step with kid-safe tools as learners discover how AI learns, practise giving it clear instructions and learn to spot when it gets things wrong. Each module ends with something to show family and friends: an illustrated storybook, AI art and a simple chatbot of their own.",
     curriculum: [
       {
-        module: "Module 1: Frontend Architecture",
-        lessons: ["Advanced React Patterns", "State Management", "Component Architecture"],
+        module: "Module 1: Modern JavaScript and TypeScript",
+        lessons: [
+          "TypeScript essentials",
+          "Async code and APIs",
+          "Project setup and tools",
+          "Project: a typed API client",
+        ],
       },
       {
-        module: "Module 2: Next.js & Scalability",
-        lessons: ["Advanced Next.js Features", "API Design", "Authentication"],
+        module: "Module 2: Next.js App Router",
+        lessons: [
+          "Layouts and routing",
+          "Server actions and forms",
+          "Checking input and handling errors",
+          "Project: a notes app",
+        ],
       },
       {
-        module: "Module 3: Advanced Deployment",
-        lessons: ["Advanced PostgreSQL/MongoDB", "Advanced Cloud Hosting", "Advanced CI/CD Pipelines"],
+        module: "Module 3: Databases with Prisma",
+        lessons: [
+          "Designing tables and relations",
+          "Postgres with Prisma",
+          "Creating, reading, updating and deleting data",
+          "Project: an inventory tracker",
+        ],
+      },
+      {
+        module: "Module 4: Sign-in and Security",
+        lessons: [
+          "Sign-up, sign-in and sessions",
+          "Roles and permissions",
+          "Keeping apps secure",
+          "Project: a members-only dashboard",
+        ],
+      },
+      {
+        module: "Module 5: Payments",
+        lessons: [
+          "How online payments work",
+          "Paystack and Flutterwave checkout",
+          "Webhooks and receipts",
+          "Project: a shop with a working test checkout",
+        ],
+      },
+      {
+        module: "Module 6: Launch",
+        lessons: [
+          "Testing",
+          "Deploying with a hosted database",
+          "Monitoring and fixing bugs",
+          "Capstone: a real business app and demo day",
+        ],
       },
     ],
     duration: "24 Weeks",
-    level: "Advanced",
+    level: "Intermediate",
     price: {
       group: { usd: 100, ngn: 150000 },
     },
@@ -153,7 +343,7 @@ const CATALOGUE: Omit<Course, "slug">[] = [
   {
     id: "data-science-intro",
     title: "Data Science Intro",
-    age: "Teens & Adults",
+    age: "Ages 18+",
     description:
       "Understand data visualization and automation with Python. Perfect for curious minds.",
     icon: "database",
@@ -189,50 +379,7 @@ const CATALOGUE: Omit<Course, "slug">[] = [
       group: { usd: 65, ngn: 90000 },
     },
   },
-  {
-    id: "generative-ai-mastery",
-    title: "Generative AI Mastery",
-    age: "Age 8-20",
-    description:
-      "Explore the world of AI — from talking to chatbots to building your own AI-powered projects. No coding experience needed!",
-    icon: "sparkles",
-    color: "text-violet-500",
-    bg: "bg-violet-500/10",
-    fullDescription:
-      "Generative AI Mastery for Beginners is a fun, hands-on course that demystifies artificial intelligence for young learners aged 8 to 20. Students will discover how AI models think, learn to craft powerful prompts, and use tools like ChatGPT, image generators, and AI coding assistants to build real creative projects — all without needing prior programming experience.",
-    curriculum: [
-      {
-        module: "Module 1: Understanding AI",
-        lessons: [
-          "What is Artificial Intelligence?",
-          "How Generative AI works",
-          "AI in everyday life",
-        ],
-      },
-      {
-        module: "Module 2: Prompt Engineering",
-        lessons: [
-          "Talking to AI: Basics of Prompting",
-          "Advanced Prompt Techniques",
-          "Using AI for Writing & Storytelling",
-        ],
-      },
-      {
-        module: "Module 3: AI-Powered Projects",
-        lessons: [
-          "Creating Art with AI Image Generators",
-          "Building a Chatbot with AI Tools",
-          "Your Personal AI Project Showcase",
-        ],
-      },
-    ],
-    duration: "10 Weeks",
-    level: "Beginner",
-    price: {
-      group: { usd: 55, ngn: 80000 },
-    },
-  },
 ];
 
 // Before the database existed, each course's address was its ID.
-export const STATIC_COURSES: Course[] = CATALOGUE.map((course) => ({ ...course, slug: course.id }));
+export const STATIC_COURSES: Course[] = CATALOGUE.map((course) => ({ ...course, slug: course.slug ?? course.id }));
