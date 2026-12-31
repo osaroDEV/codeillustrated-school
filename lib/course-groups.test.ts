@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { STATIC_COURSES } from "./course-catalog";
-import { ageGroup, displayAge, isPlayful, lowestMonthlyPrice, lowestPriceKind, moduleName, monthlyPrice } from "./course-groups";
+import { ageGroup, coursePrerequisites, courseSeoTitle, displayAge, isPlayful, lowestMonthlyPrice, lowestPriceKind, moduleName, monthlyPrice } from "./course-groups";
 import type { Course } from "./course-types";
 
 const byId = (id: string) => STATIC_COURSES.find((c) => c.id === id)!;
@@ -21,11 +21,14 @@ describe("ageGroup", () => {
     expect(groups).toEqual({
       "junior-web-creator": "kids",
       "generative-ai-mastery": "kids",
+      "python-for-teens": "teens",
       "game-dev-pro": "teens",
       "ai-builders": "teens",
       "frontend-beginner": "adults",
       "frontend-advanced": "adults",
+      "data-analyst": "adults",
       "data-science-intro": "adults",
+      "ai-automation-for-work": "adults",
     });
     expect(STATIC_COURSES.map((c) => c.age)).not.toContain("Teens & Adults");
   });
@@ -52,6 +55,19 @@ describe("display helpers", () => {
   it("drops the module number from module titles", () => {
     expect(moduleName("Module 1: Web Foundation")).toBe("Web Foundation");
     expect(moduleName("Getting started")).toBe("Getting started");
+  });
+});
+
+describe("search details", () => {
+  it("names each course's real level in its page title", () => {
+    expect(courseSeoTitle(byId("frontend-advanced"))).toBe("Full-Stack Developer – Intermediate Online Course");
+    expect(courseSeoTitle(byId("junior-web-creator"))).toBe("Junior Web Creator – Beginner Online Course");
+    expect(courseSeoTitle({ title: "New Course", level: "" })).toBe("New Course – Online Course");
+  });
+
+  it("only promises no experience is needed for beginner courses", () => {
+    expect(coursePrerequisites(byId("frontend-beginner"))).toBe("No prior coding experience required");
+    expect(coursePrerequisites(byId("frontend-advanced"))).toBe("Some coding experience recommended");
   });
 });
 

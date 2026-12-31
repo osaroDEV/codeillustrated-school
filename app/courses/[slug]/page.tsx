@@ -1,5 +1,6 @@
 import CourseDetailClient from "@/components/CourseDetailClient";
 import { findCourseRedirect, getCourseBySlug, getCourses, type Course } from "@/lib/courses";
+import { coursePrerequisites, courseSeoTitle } from "@/lib/course-groups";
 import {
   BASE_PATH,
   getCanonicalUrl,
@@ -27,7 +28,7 @@ export async function generateMetadata({
     };
   }
 
-  const title = `${course.title} – Beginner Coding Course`;
+  const title = courseSeoTitle(course);
   const description = `${course.fullDescription.slice(0, 140)}…`;
 
   return {
@@ -69,7 +70,7 @@ function CourseSchema({ course }: { course: Course }) {
       url: `${SITE_URL}${BASE_PATH}`,
     },
     url: `${SITE_URL}${BASE_PATH}/courses/${course.slug}`,
-    coursePrerequisites: "No prior coding experience required",
+    coursePrerequisites: coursePrerequisites(course),
     educationalLevel: course.level,
     timeRequired: course.duration,
     offers: {
