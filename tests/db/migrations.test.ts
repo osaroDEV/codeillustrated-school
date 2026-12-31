@@ -549,9 +549,15 @@ describe("course addresses", () => {
       await sql<{ slug: string }>(`select slug from public.course_slug_redirects where course_id = '${id}' order by slug`)
     ).map((r) => r.slug);
 
-  it("start out as the course ID", async () => {
-    const rows = await sql<{ n: number }>("select count(*)::int as n from public.courses where slug <> id");
-    expect(rows[0].n).toBe(0);
+  it("start out as the course ID, apart from the courses renamed in the age line-up", async () => {
+    const rows = await sql<{ id: string; slug: string }>("select id, slug from public.courses where slug <> id order by id");
+    expect(rows).toEqual([
+      { id: "frontend-advanced", slug: "full-stack-developer" },
+      { id: "generative-ai-mastery", slug: "ai-explorers" },
+    ]);
+    // Their old addresses still lead to them.
+    expect(await redirects("frontend-advanced")).toEqual(["frontend-advanced"]);
+    expect(await redirects("generative-ai-mastery")).toEqual(["generative-ai-mastery"]);
   });
 
   it("keep the old address as a redirect when one changes", async () => {
@@ -575,7 +581,8 @@ describe("course addresses", () => {
   });
 
   it("refuse an address another course has, or a badly formed one", async () => {
-    await expect(sql(`update public.courses set slug = '${c2}' where id = '${c1}'`)).rejects.toThrow(/courses_slug_key/);
+    const [other] = await sql<{ slug: string }>(`select slug from public.courses where id = '${c2}'`);
+    await expect(sql(`update public.courses set slug = '${other.slug}' where id = '${c1}'`)).rejects.toThrow(/courses_slug_key/);
     await expect(sql(`update public.courses set slug = 'Has Spaces' where id = '${c1}'`)).rejects.toThrow(
       /courses_slug_format/
     );

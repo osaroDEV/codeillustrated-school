@@ -63,10 +63,11 @@ describe("static course catalogue integrity", () => {
     expect(course?.title).toBe("Junior Web Creator");
   });
 
-  it("includes the frontend-advanced course with expected id and title", () => {
+  it("keeps the frontend-advanced id for Full-Stack Developer, at its new address", () => {
     const course = courses.find((c) => c.id === "frontend-advanced");
     expect(course).toBeDefined();
-    expect(course?.title).toBe("Frontend Architect");
+    expect(course?.title).toBe("Full-Stack Developer");
+    expect(course?.slug).toBe("full-stack-developer");
   });
 
   it("every course has a non-empty color and background class name", () => {
