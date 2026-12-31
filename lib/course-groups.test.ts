@@ -19,13 +19,16 @@ describe("ageGroup", () => {
   it("gives every course a tight range: kids under 13, teens 13–17, career courses 16+", () => {
     const groups = Object.fromEntries(STATIC_COURSES.map((c) => [c.id, ageGroup(c)]));
     expect(groups).toEqual({
+      "scratch-game-makers": "kids",
       "junior-web-creator": "kids",
       "generative-ai-mastery": "kids",
       "python-for-teens": "teens",
       "game-dev-pro": "teens",
       "ai-builders": "teens",
+      "web-and-app-builder": "teens",
       "frontend-beginner": "adults",
       "frontend-advanced": "adults",
+      "ui-ux-product-design": "adults",
       "data-analyst": "adults",
       "data-science-intro": "adults",
       "ai-automation-for-work": "adults",
